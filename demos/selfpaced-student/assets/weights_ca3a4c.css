@@ -1,0 +1,24 @@
+/* Heavier weights loaded lazily */
+@font-face {
+  font-family: 'Somarrounded';
+  src: url("SomarRounded-Medium_8f5233.ttf") format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Somarrounded';
+  src: url("SomarRounded-SemiBold_e07d34.ttf") format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Somarrounded';
+  src: url("SomarRounded-Bold_66b557.ttf") format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

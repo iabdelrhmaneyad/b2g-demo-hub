@@ -29,6 +29,7 @@ Built with a **100% client-side architecture**, all demos run directly in the br
 | 9 | **Student Profile – Contact Change Request** | `demos/student-profile-contact/` | Self-service student portal enabling students and guardians to submit email and mobile number change requests with bilingual Egyptian number validation and security notices. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/student-profile-contact/index.html) |
 | 10 | **Student Profile – Redesigned V2** | `demos/student-profile-v2/` | Next-generation student profile experience with streamlined student and parent details, full Arabic RTL localization, and integrated contact change wizard. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/student-profile-v2/index.html) |
 | 11 | **iSchool-Pedia Prototype V5** | `demos/ischool-pedia-v5/` | Advanced multi-screen knowledge base and curriculum operations platform with Agent & Admin views, interactive guides, instant triage, and live updates. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/ischool-pedia-v5/index.html) |
+| 12 | **DECI Self-paced – Student Account** | `demos/selfpaced-student/` | Full offline copy of the DECI self-paced student platform: dashboard, weekly lessons (video, reading materials, knowledge checks), learning map, webinars, projects, community, help desk and profile. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-student/index.html) |
 
 ---
 
