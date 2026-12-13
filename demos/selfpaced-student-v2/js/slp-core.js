@@ -7,21 +7,30 @@
   'use strict';
 
   /* ---------------- Demo clock ----------------
-     The demo is frozen to Sun 13 Dec 2026 10:40 (Cairo) so every persona
-     is in Week 11 / Month 3. The clock still ticks from page load so the
-     countdowns move. */
-  const DEMO_START = new Date('2026-12-13T10:40:00+02:00').getTime();
+     The demo is frozen to Mon 22 Mar 2027 10:40 (Cairo): Week 9 / Month 3 of the
+     MCIT master plan (DECI-SL Master Plan 6-12-2026), right after Revoke #2.
+     The clock still ticks from page load so the countdowns move. */
+  const DEMO_START = new Date(2027, 2, 22, 10, 40).getTime();
   const LOADED = Date.now();
   let offset = 0; // presenter "time travel" in ms
   function now() { return new Date(DEMO_START + (Date.now() - LOADED) + offset); }
   function setOffsetTo(target) { offset = target.getTime() - (DEMO_START + (Date.now() - LOADED)); }
 
-  /* ---------------- Program calendar ---------------- */
+  /* ---------------- Program calendar (from the MCIT master plan) ---------------- */
+  const D = (y, m, d, h, mi) => new Date(y, m - 1, d, h || 0, mi || 0); // local time, month 1-12
+  // Self-paced week start dates (Saturday). Weeks run Sat -> Fri. Gaps are "Days off" / webinar / freeze periods.
+  const WEEK_STARTS = [
+    D(2027, 1, 2), D(2027, 1, 9), D(2027, 1, 23), D(2027, 1, 30),          // Month 1 (days off 16 – 22 Jan)
+    D(2027, 2, 13), D(2027, 2, 20), D(2027, 2, 27), D(2027, 3, 6),         // Month 2
+    D(2027, 3, 20), D(2027, 3, 27), D(2027, 4, 3), D(2027, 4, 10),         // Month 3
+    D(2027, 4, 24), D(2027, 5, 1), D(2027, 5, 8), D(2027, 6, 5),           // Month 4 (days off 15 May – 4 Jun)
+    D(2027, 7, 3), D(2027, 7, 10), D(2027, 7, 17), D(2027, 7, 24)          // Month 5 (days off 12 – 25 Jun before Webinar 4)
+  ];
   const PROGRAM = {
     name: 'Computer Fundamentals',
     level: 'Level 1',
-    cohort: 'DECI Self-Learning 2026/27',
-    start: new Date(2026, 9, 3), // Saturday, local midnight
+    cohort: 'DECI Self-Learning 2027 · Batch 1',
+    start: WEEK_STARTS[0],
     weeks: [
       'Introduction to Computers and Hardware Basics', 'Inside the Computer',
       'Software Basics and Operating Systems', 'Algorithms and Problem-Solving',
@@ -33,32 +42,54 @@
       'Networking and Internet', 'Google Sheets Basics', 'Google Docs and Slides',
       'Final Level Project'
     ],
+    // Webinar dates from the plan (Saturdays after each month); 7 PM is a demo assumption
     webinars: [
-      { n: 1, title: 'Kick-off & Month 1 summary', at: '2026-10-23T19:00:00+03:00', host: 'Eng. Nour El-Din', mins: 60 },
-      { n: 2, title: 'From blocks to text-based code', at: '2026-11-20T19:00:00+02:00', host: 'Eng. Salma Fathy', mins: 60 },
-      { n: 3, title: 'Building your first mobile app', at: '2026-12-15T19:00:00+02:00', host: 'Eng. Nour El-Din', mins: 60 },
-      { n: 4, title: 'AI around us: live Q&A', at: '2027-01-15T19:00:00+02:00', host: 'Dr. Hany Mostafa', mins: 60 },
-      { n: 5, title: 'Final project clinic', at: '2027-02-12T19:00:00+02:00', host: 'Eng. Salma Fathy', mins: 75 }
+      { n: 1, title: 'Month 1 wrap-up: computers & problem-solving', at: D(2027, 2, 6, 19), host: 'Eng. Nour El-Din', mins: 60 },
+      { n: 2, title: 'From blocks to text-based code', at: D(2027, 3, 13, 19), host: 'Eng. Salma Fathy', mins: 60 },
+      { n: 3, title: 'Building your first mobile app', at: D(2027, 4, 17, 19), host: 'Eng. Nour El-Din', mins: 60 },
+      { n: 4, title: 'AI around us: live Q&A', at: D(2027, 6, 26, 19), host: 'Dr. Hany Mostafa', mins: 60 },
+      { n: 5, title: 'Final project clinic', at: D(2027, 7, 31, 19), host: 'Eng. Salma Fathy', mins: 75 }
     ],
+    // Exam #1 and #2 are in the plan; the third exam has no date in the plan yet (TBC)
     exams: [
-      { n: 1, title: 'Exam 1', cover: 'Weeks 1 – 7', at: '2026-11-21T11:00:00+02:00', mins: 45, questions: 30 },
-      { n: 2, title: 'Exam 2', cover: 'Weeks 8 – 14', at: '2027-01-16T11:00:00+02:00', mins: 45, questions: 30 },
-      { n: 3, title: 'Final Exam', cover: 'Weeks 1 – 19', at: '2027-02-13T11:00:00+02:00', mins: 60, questions: 40 }
+      { n: 1, title: 'Exam 1', cover: 'Weeks 1 – 8', at: D(2027, 3, 15, 11), mins: 45, questions: 30 },
+      { n: 2, title: 'Exam 2', cover: 'Weeks 9 – 16', at: D(2027, 6, 28, 11), mins: 45, questions: 30 },
+      { n: 3, title: 'Final Exam', cover: 'Weeks 1 – 20', at: D(2027, 8, 7, 11), mins: 60, questions: 40, tbc: true }
     ],
-    projectDue: new Date('2027-02-19T23:59:00+02:00'),
-    lockAfterDays: 14,      // points for a month can be earned until 14 days after it ends; content stays open
+    // "Platform Freeze & Progress Validation" — a month's points close here (content stays available)
+    freezes: [D(2027, 2, 7), D(2027, 3, 16), D(2027, 4, 18), D(2027, 6, 29), D(2027, 8, 15)],
+    // Revoke decisions (Revoke #1 – #4) and the final graduation status
+    revokes: [D(2027, 2, 11), D(2027, 3, 18), D(2027, 4, 22), D(2027, 7, 1), D(2027, 8, 26)],
+    events: [
+      { at: D(2026, 12, 27), kind: 'info', label: 'Orientation recorded session (Week 0)' },
+      { at: D(2027, 1, 16), end: D(2027, 1, 22), kind: 'off', label: 'Days off' },
+      { at: D(2027, 5, 15), end: D(2027, 6, 4), kind: 'off', label: 'Days off' },
+      { at: D(2027, 6, 12), end: D(2027, 6, 25), kind: 'off', label: 'Days off' },
+      { at: D(2027, 8, 14), kind: 'project', label: 'Final project submission' },
+      { at: D(2027, 8, 26), kind: 'grad', label: 'MCIT graduation status' }
+    ],
+    projectDue: D(2027, 8, 14, 23, 59),
     revokeGraceDays: 7      // revoked students keep help-desk access for 7 days
   };
-  PROGRAM.webinars.forEach(w => w.at = new Date(w.at));
-  PROGRAM.exams.forEach(e => e.at = new Date(e.at));
 
   const DAY = 864e5;
-  function weekStart(n) { return new Date(2026, 9, 3 + (n - 1) * 7); }
-  function weekEnd(n) { return new Date(2026, 9, 3 + (n - 1) * 7 + 6, 23, 59); } // Friday 11:59 PM
+  function weekStart(n) { return WEEK_STARTS[n - 1]; }
+  function weekEnd(n) { const s = WEEK_STARTS[n - 1]; return new Date(s.getFullYear(), s.getMonth(), s.getDate() + 6, 23, 59); } // Friday 11:59 PM
   function monthOfWeek(n) { return Math.ceil(n / 4); }
   function monthStart(m) { return weekStart((m - 1) * 4 + 1); }
   function monthEnd(m) { return weekEnd(m * 4); }
-  function monthLock(m) { const e = monthEnd(m); return new Date(e.getFullYear(), e.getMonth(), e.getDate() + PROGRAM.lockAfterDays, 23, 59); } // points deadline (content stays available)
+  function monthLock(m) { return new Date(PROGRAM.freezes[m - 1].getTime() - 60000); } // points close when the platform freeze starts
+  function monthRevoke(m) { return PROGRAM.revokes[m - 1]; }
+  function monthEvents(m) { // everything that happens from the month's first week to the next month's first week
+    const a = monthStart(m), b = m < 5 ? monthStart(m + 1) : D(2027, 9, 1);
+    const ev = [];
+    PROGRAM.webinars.forEach(w => { if (w.at >= a && w.at < b) ev.push({ at: w.at, kind: 'web', label: 'Webinar ' + w.n }); });
+    PROGRAM.exams.forEach(e => { if (e.at >= a && e.at < b) ev.push({ at: e.at, kind: 'exam', label: e.title + (e.tbc ? ' (date TBC)' : '') }); });
+    ev.push({ at: PROGRAM.freezes[m - 1], kind: 'freeze', label: m < 5 ? 'Platform freeze & progress validation' : 'Platform freeze & graduation validation' });
+    if (m < 5) ev.push({ at: PROGRAM.revokes[m - 1], kind: 'revoke', label: 'Revoke #' + m + ' decisions' });
+    PROGRAM.events.forEach(e => { if ((m === 1 && e.kind === 'info') || (e.at >= a && e.at < b)) ev.push(e); });
+    return ev.sort((x, y) => x.at - y.at);
+  }
   function currentWeek(d) { d = d || now(); let n = 1; while (n < 20 && weekStart(n + 1) <= d) n++; return n; }
   function currentMonth(d) { return monthOfWeek(currentWeek(d)); }
 
@@ -217,7 +248,6 @@
     // the current week counts only if any work was done on it
     // only weeks whose deadline has passed count; in a month's first week, use that week's activity
     let counted = weeks.filter(n => n < cw);
-    if (!counted.length) counted = weeks.filter(n => raw.weeks[n - 1] && (raw.weeks[n - 1].v || raw.weeks[n - 1].r || raw.weeks[n - 1].q != null));
     if (!counted.length) return { m, weeks, videos: 0, reading: 0, quizzes: 0, score: 0, status: 'pending', done: false, lock: monthLock(m), locked: monthLock(m) < at, empty: true };
     const base = counted.length || 1;
     let v = 0, r = 0, q = 0;
@@ -250,7 +280,7 @@
   function frontierWeek(raw, at) { const cw = currentWeek(at); let n = 1; while (n < cw && weekComplete(raw, n)) n++; return n; } // the week the student must finish next
   function weeksCompleted(raw, at) { let k = 0; for (let n = 1; n <= currentWeek(at); n++) if (weekComplete(raw, n)) k++; return k; }
 
-  const STATUS_TXT = { great: 'Great performance', improve: 'Needs improvement', risk: 'At risk', pending: 'Not started' };
+  const STATUS_TXT = { great: 'Great performance', improve: 'Needs improvement', risk: 'At risk', pending: 'First week in progress' };
 
   function badgeProgress(raw) {
     const out = {};
@@ -320,13 +350,13 @@ ${decisionBlock}
 <section class="rp-sec"><h3>Exams</h3><table class="rp-table"><tbody>${erows}</tbody></table></section></div>
 <section class="rp-sec"><h3>Badges earned</h3><div class="rp-badges">${earned.map(b => `<figure>${badgeSVG(b.id, { size: 44 })}<figcaption>${b.name}</figcaption></figure>`).join('') || '<p class="muted">No badges earned yet.</p>'}</div></section>
 <section class="rp-sec"><h3>Warnings history</h3>${warns ? `<ul class="rp-timeline">${warns}</ul>` : '<p class="muted">No warnings.</p>'}${missed.length ? `<p class="muted">Weeks with no lesson or reading activity: ${missed.map(n => 'W' + n).join(', ')}</p>` : ''}</section>
-<footer class="rp-foot">DECI Self-Learning Program 2026/27 · iSchool for MCIT · This report is generated automatically from platform activity.</footer>
+<footer class="rp-foot">DECI Self-Learning Program 2027 · iSchool for MCIT · This report is generated automatically from platform activity.</footer>
 </article>`;
   }
 
   window.SLP = {
     now, setOffsetTo, DAY, PROGRAM, weekStart, weekEnd, monthOfWeek, monthStart, monthEnd, monthLock,
     currentWeek, currentMonth, monthLabel, monthRange, fmt, BADGES, BADGE, badgeSVG, slpLogo, CATS, WEB_PTS,
-    computeScore, monthStats, monthPoints, weekComplete, weekUnlocked, frontierWeek, weeksCompleted, STATUS_TXT, badgeProgress, renderReport, esc
+    computeScore, monthStats, monthPoints, monthRevoke, monthEvents, weekComplete, weekUnlocked, frontierWeek, weeksCompleted, STATUS_TXT, badgeProgress, renderReport, esc
   };
 })();

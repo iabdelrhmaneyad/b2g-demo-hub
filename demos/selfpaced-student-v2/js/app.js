@@ -237,6 +237,7 @@ ${bl ? `<div style="font-size:11.5px;color:#C42B2B;margin-top:6px">Locked · fin
     let call = '';
     if (ms && !ms.done && ms.status === 'risk') call = `<div class="callout risk"><span class="ci">⚠️</span><div><b>You are at risk this month (${Math.round(ms.score)}%)</b>Finish Week ${cw} by ${F.wd(S.weekEnd(cw))} to get back above 70%. Points for Month ${m} close on ${F.wdy(ms.lock)} — we’ll remind you 7 days and 2 days before. The content stays available after that.</div></div>`;
     else if (ms && !ms.done && ms.status === 'improve') call = `<div class="callout warn"><span class="ci">💡</span><div><b>Almost there</b>You need 90% this month for “Great performance”.</div></div>`;
+    else if (ms && ms.empty) call = `<div class="callout info"><span class="ci">🗓</span><div><b>Month ${m} started on ${F.wd(S.monthStart(m))}</b>Your monthly progress is calculated once Week ${(m - 1) * 4 + 1} is due on ${F.wd(S.weekEnd((m - 1) * 4 + 1))}. Points for this month close on ${F.wd(ms.lock)}, and the Revoke #${m} review is on ${F.wd(S.monthRevoke(m))}.</div></div>`;
     else if (ms && ms.status === 'great') call = `<div class="callout good"><span class="ci">🎉</span><div><b>Great performance in Month ${m}</b>Keep the weekly rhythm going.</div></div>`;
     else if (ms && ms.done && ms.status === 'risk') call = `<div class="callout risk"><span class="ci">📉</span><div><b>Month ${m} closed at ${Math.round(ms.score)}%</b>${ms.locked ? 'Points closed on ' + F.dy(ms.lock) + '. Unfinished items scored 0, but you can still review all the content.' : 'You can still earn points until ' + F.dy(ms.lock) + ' — finish what you can before then.'}</div></div>`;
 
@@ -251,16 +252,17 @@ ${bl ? `<div style="font-size:11.5px;color:#C42B2B;margin-top:6px">Locked · fin
   <div style="margin-top:34px;border:1.5px solid var(--blue);border-radius:16px;padding:16px 16px 18px">
     <div style="display:flex;align-items:center;gap:10px"><b style="font-size:15px">Month ${m}</b><span class="muted">${S.monthRange(m)} · class dates for each week</span></div>
     <div class="path" style="margin-top:34px"><span class="fill" style="width:${fillPct * 0.75}%"></span>${steps}</div>
+    <div class="milestones"><b>Month ${m} milestones <small>from the MCIT master plan</small></b><div>${S.monthEvents(m).map(e => { const past = (e.end || e.at) < t; const ico = { web: '🎥', exam: '📝', freeze: '🧊', revoke: '⚖️', off: '🌴', info: '🎬', project: '🧩', grad: '🎓' }[e.kind]; return `<span class="ms ${e.kind} ${past ? 'past' : ''}">${ico} <em>${e.end ? F.d(e.at) + ' – ' + F.d(e.end) : F.wd(e.at)}</em> ${esc(e.label)}${past ? ' ✓' : ''}</span>`; }).join('')}</div></div>
   </div>
 </div>
 
 <div class="card"><h3>Month ${m} progress <span class="r">Calculated for this month only — not the whole program</span></h3>
 ${ms ? `${call}
-  <div class="mstatus"><span class="big" style="color:${{ great: '#12804A', improve: '#A86A00', risk: '#C42B2B', pending: '#7A86A8' }[ms.status]}">${Math.round(ms.score)}%</span><span class="pill ${ms.status}">${S.STATUS_TXT[ms.status]}</span>
+  <div class="mstatus"><span class="big" style="color:${{ great: '#12804A', improve: '#A86A00', risk: '#C42B2B', pending: '#7A86A8' }[ms.status]}">${ms.empty ? '—' : Math.round(ms.score) + '%'}</span><span class="pill ${ms.status}">${S.STATUS_TXT[ms.status]}</span>
   ${(() => { const mp = S.monthPoints(ST, m); return `<div class="mpts"><span>Points this month</span><b>${F.n(mp.earned, 2)}</b> / ${F.n(mp.avail, 2)} released${mp.bonus ? ` <em>+${F.n(mp.bonus)} bonus</em>` : ''}${!ms.done && S.monthOfWeek(cw) === m ? `<small>Includes Week ${cw}, still open until ${F.wd(S.weekEnd(cw))}. The % on the left counts finished weeks only.</small>` : ''}</div>`; })()}
-  <div class="lock">${ms.locked ? 'Points closed on' : 'Points close on'}<b>${F.wdy(ms.lock)}</b>${ms.locked ? '' : `${lockIn.d} days left`}</div></div>
+  <div class="lock">${ms.locked ? 'Points closed on' : 'Points close on'}<b>${F.wdy(ms.lock)}</b>${ms.locked ? '' : `${lockIn.d} days left`}<br><span style="font-size:11.5px">Revoke #${m < 5 ? m : '—'} review: ${m < 5 ? F.wd(S.monthRevoke(m)) : '—'}</span></div></div>
   <div class="mprog">
-   ${[['Watched videos', 'videos', '▶️'], ['Completed reading', 'reading', '📖'], ['Quiz average', 'quizzes', '✅']].map(([l, k, e]) => `<div class="mp"><div class="h"><span class="icw">${e}</span>${l}</div><div class="bar ${cls(ms[k])}"><i style="width:${ms[k]}%"></i></div><div class="f"><span class="pill ${cls(ms[k])}" style="padding:0;background:none">${S.STATUS_TXT[cls(ms[k])]}</span><b>${Math.round(ms[k])}%</b></div></div>`).join('')}
+   ${[['Watched videos', 'videos', '▶️'], ['Completed reading', 'reading', '📖'], ['Quiz average', 'quizzes', '✅']].map(([l, k, e]) => `<div class="mp"><div class="h"><span class="icw">${e}</span>${l}</div>${ms.empty ? `<div class="bar"><i style="width:0"></i></div><div class="f"><span class="pill grey" style="padding:0;background:none">Not due yet</span><b>—</b></div>` : `<div class="bar ${cls(ms[k])}"><i style="width:${ms[k]}%"></i></div><div class="f"><span class="pill ${cls(ms[k])}" style="padding:0;background:none">${S.STATUS_TXT[cls(ms[k])]}</span><b>${Math.round(ms[k])}%</b></div>`}</div>`).join('')}
   </div>
   <div class="legend"><div><span class="great">● Great performance</span><small>90%+ this month</small></div><div><span class="improve">● Needs improvement</span><small>70% – 89% this month</small></div><div><span class="risk">● At risk</span><small>Below 70% this month · warning sent</small></div></div>`
         : `<div class="empty">Month ${m} starts on ${F.wdy(S.monthStart(m))}.</div>`}
@@ -312,7 +314,7 @@ ${nx ? `<div class="presenter" style="margin-bottom:14px">🎬 Presenter: <butto
       const past = w.at.getTime() + w.mins * 6e4 < t, isNext = nx && nx.n === w.n, s = ST.webinars[i];
       const st = past ? stTxt[s || 'missed'] : null;
       return `<div class="tl-i ${past ? 'past' : ''} ${isNext ? 'next' : ''}"><div class="date"><span>${w.at.toLocaleDateString('en-GB', { weekday: 'short' })}</span><b>${w.at.getDate()}</b><span>${w.at.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}</span></div><div class="rail"><i></i></div>
-<div class="tl-card"><div class="top"><span class="muted">Webinar ${w.n} · Week ${S.currentWeek(w.at)}</span>${past ? `<span class="pill ${st[1]}">${st[0]}</span><span class="pill info nodot">+${st[2]} pts</span>` : isNext ? '<span class="pill improve">Next up</span>' : '<span class="pill grey">Scheduled</span>'}</div>
+<div class="tl-card"><div class="top"><span class="muted">Webinar ${w.n} · after Month ${w.n}</span>${past ? `<span class="pill ${st[1]}">${st[0]}</span><span class="pill info nodot">+${st[2]} pts</span>` : isNext ? '<span class="pill improve">Next up</span>' : '<span class="pill grey">Scheduled</span>'}</div>
 <h4>${esc(w.title)}</h4>
 <div class="meta"><span>🕖 ${F.t(w.at)} (GMT+2)</span><span>⏱ ${w.mins} min</span><span>👤 ${esc(w.host)}</span><span>🔗 Zoom webinar</span></div>
 <div class="acts">${past ? `<div class="rec"><span class="thumb">▶</span><div><b>Recording · ${w.mins - 4} min</b><small>${s === 'live' || s === 'rec' || s === 'late' ? 'Watched' : 'Not watched yet — watch for +1'}</small></div></div><button class="btn sec sm" data-rec="${w.n}">Watch recording</button>`
@@ -412,7 +414,7 @@ ${next ? `<div class="card" style="text-align:center"><span class="muted">Next e
       const done = e.at.getTime() + e.mins * 6e4 < t, val = ST.exams[i], isNext = next && next.n === e.n;
       const res = done ? (typeof val === 'number' ? `<span class="pill ${cls(val)}">Score ${val}% · +${F.n(10 / 3 * val / 100, 2)} pts</span>` : '<span class="pill risk">Absent · 0 pts</span>') : isNext ? '<span class="pill improve">Upcoming</span>' : '<span class="pill grey">Scheduled</span>';
       return `<div class="ex ${isNext ? 'next' : ''}"><div class="top"><span class="muted">${e.cover}</span>${res}</div><h4>${e.title}</h4>
-<div class="dl"><span>Date</span><b>${F.wdy(e.at)}</b><span>Time</span><b>${F.t(e.at)} (GMT+2)</b><span>Duration</span><b>${e.mins} minutes · ${e.questions} questions</b><span>Where</span><b>Virtual exam room (link on this page)</b><span>Points</span><b>Up to 3.33 · scaled by score</b></div>
+<div class="dl"><span>Date</span><b>${e.tbc ? 'To be confirmed by MCIT' : F.wdy(e.at)}</b><span>Time</span><b>${e.tbc ? 'TBC' : F.t(e.at) + ' (Cairo time)'}</b><span>Duration</span><b>${e.mins} minutes · ${e.questions} questions</b><span>Where</span><b>Virtual exam room (link on this page)</b><span>Points</span><b>Up to 3.33 · scaled by score</b></div>
 ${done && typeof val === 'number' && val >= 85 ? `<div style="display:flex;align-items:center;gap:8px">${S.badgeSVG('bossbreaker', { size: 34 })}<small>Boss Breaker badge earned</small></div>` : ''}
 ${!done ? `<button class="btn ghost sm" onclick="window.__slpToast('Reminder set for ${F.wd(e.at)}')">Remind me</button>` : ''}</div>`;
     }).join('')}</div>`;

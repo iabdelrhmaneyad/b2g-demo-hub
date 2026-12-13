@@ -375,3 +375,11 @@ h1.pg { font-size: 26px; font-weight: 600; margin: 6px 0 16px; display: flex; al
 .step.blocked .node { background: #F1F4F9; border-color: #D5DDEA; font-size: 16px; }
 .lockbig { width: 72px; height: 72px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; margin: 4px auto 10px; }
 .prog-strip .dots i.lockd { background: repeating-linear-gradient(45deg, #E3EAF4 0 4px, #CBD5E4 4px 8px); }
+.milestones { margin-top: 18px; border-top: 1px dashed #DCE6F4; padding-top: 12px; }
+.milestones > b { font-size: 13.5px; display: block; margin-bottom: 8px; } .milestones > b small { color: var(--muted); font-weight: 400; }
+.milestones > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.milestones .ms { font-size: 12.5px; border-radius: 10px; padding: 5px 10px; background: #F2F7FE; color: var(--navy); }
+.milestones .ms em { font-style: normal; font-weight: 700; margin-right: 2px; }
+.milestones .ms.web { background: #FFF1E0; } .milestones .ms.exam { background: #EFEAFF; } .milestones .ms.freeze { background: #E8F6FB; }
+.milestones .ms.revoke { background: #FDECEC; } .milestones .ms.off { background: #EEF7EA; } .milestones .ms.project, .milestones .ms.grad { background: #FFF6D6; }
+.milestones .ms.past { opacity: .6; }

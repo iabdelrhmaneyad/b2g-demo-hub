@@ -20,11 +20,13 @@
   const GOV = ['Cairo', 'Giza', 'Alexandria', 'Dakahlia', 'Sharqia', 'Qalyubia', 'Gharbia', 'Minya', 'Assiut', 'Sohag', 'Aswan', 'Ismailia'];
   const GROUPS = ['SP-Cairo-A', 'SP-Cairo-B', 'SP-Giza-A', 'SP-Alex-A', 'SP-Delta-A', 'SP-Upper-A'];
   const cw = S.currentWeek();
+  const SM = (cw - 1) % 4 === 0 && cw > 1 ? S.currentMonth() - 1 : S.currentMonth(); // month whose progress is shown as status
+  const SM_TXT = SM < S.currentMonth() ? `Month ${SM} (validated ${F.d(S.monthRevoke(SM))})` : `Month ${SM}`;
 
   function gen(i, type) {
     const pr = { strong: [.99, .97, 94], avg: [.93, .84, 82], weak: [.6, .35, 58], ghost: [.25, .08, 40] }[type];
     // weeks unlock one at a time: every week before the student's "frontier" is complete, the frontier is partial, later weeks are locked (0)
-    const fr = { strong: () => cw - (rnd() < .25 ? 1 : 0), avg: () => cw - (rnd() < .65 ? 0 : 1), weak: () => 6 + Math.floor(rnd() * 5), ghost: () => 2 + Math.floor(rnd() * 3) }[type]();
+    const fr = { strong: () => cw - (rnd() < .25 ? 1 : 0), avg: () => cw - (rnd() < .65 ? 0 : 1), weak: () => 3 + Math.floor(rnd() * 5), ghost: () => 2 + Math.floor(rnd() * 3) }[type]();
     const weeks = [];
     for (let n = 1; n <= cw; n++) {
       if (n < fr) weeks.push({ v: 1, r: 1, q: Math.max(25, Math.min(100, Math.round(pr[2] + (rnd() - .5) * 30))) });
@@ -43,23 +45,23 @@
     const add = (id, d) => st.badges.push({ id, date: d });
     const full = weeks.slice(0, cw - 1).map(w => w.v && w.r);
     let run = 0, best = 0; full.forEach(f => { run = f ? run + 1 : 0; best = Math.max(best, run); });
-    if (best >= 8 && type === 'strong' && rnd() < .6) add('unstoppable', '2026-11-27');
-    if ((full.slice(0, 4).every(Boolean) || full.slice(4, 8).every(Boolean)) && rnd() < (type === 'strong' ? .8 : .35)) add('cleansweep', '2026-10-30');
-    if (weeks.filter(w => w.q === 100).length >= 3) add('bullseye', '2026-11-07');
-    if (typeof ex === 'number' && ex >= 85) add('bossbreaker', '2026-11-21');
-    if (type === 'strong' && rnd() < .8) add('speedrunner', '2026-10-24');
-    if ((type === 'strong' && rnd() < .6) || (type === 'avg' && rnd() < .25)) add('deepdiver', '2026-12-05');
-    if ((type !== 'ghost') && rnd() < .3) add('rewind', '2026-12-02');
-    if (webinars.filter(w => w === 'live').length === 2 && rnd() < .5) add('micdrop', '2026-11-20');
-    if (rnd() < .12) add('carry', '2026-11-30');
-    if (rnd() < .06) add('glitch', '2026-11-12');
-    if (type === 'weak' && rnd() < .3) add('comeback', '2026-12-11');
-    if (st.badges.length >= 3) add('hattrick', '2026-11-30');
+    if (best >= 8 && type === 'strong' && rnd() < .6) add('unstoppable', '2027-03-12');
+    if ((full.slice(0, 4).every(Boolean) || full.slice(4, 8).every(Boolean)) && rnd() < (type === 'strong' ? .8 : .35)) add('cleansweep', '2027-02-05');
+    if (weeks.filter(w => w.q === 100).length >= 3) add('bullseye', '2027-02-20');
+    if (typeof ex === 'number' && ex >= 85) add('bossbreaker', '2027-03-15');
+    if (type === 'strong' && rnd() < .8) add('speedrunner', '2027-01-30');
+    if ((type === 'strong' && rnd() < .6) || (type === 'avg' && rnd() < .25)) add('deepdiver', '2027-03-05');
+    if ((type !== 'ghost') && rnd() < .3) add('rewind', '2027-03-01');
+    if (webinars.filter(w => w === 'live').length === 2 && rnd() < .5) add('micdrop', '2027-02-06');
+    if (rnd() < .12) add('carry', '2027-02-28');
+    if (rnd() < .06) add('glitch', '2027-02-03');
+    if (type === 'weak' && rnd() < .3) add('comeback', '2027-03-19');
+    if (st.badges.length >= 3) add('hattrick', '2027-02-28');
     // warnings & decision
     const m1 = S.monthStats(st, 1), m2 = S.monthStats(st, 2);
-    if (m1.status === 'risk') st.warnings.push({ date: '2026-11-01', title: `Warning — Month 1 progress at risk (${Math.round(m1.score)}%)` });
-    if (m2.status === 'risk') st.warnings.push({ date: '2026-11-29', title: `Warning — Month 2 progress at risk (${Math.round(m2.score)}%)` });
-    if (type === 'ghost' && st.warnings.length >= 2 && rnd() < .6) st.decision = { type: 'revoked', date: '2026-12-10', reasons: autoReasons(st) };
+    if (m1.status === 'risk') st.warnings.push({ date: '2027-02-11', title: `Warning — Month 1 progress at risk (${Math.round(m1.score)}%)` });
+    if (m2.status === 'risk') st.warnings.push({ date: '2027-03-18', title: `Warning — Month 2 progress at risk (${Math.round(m2.score)}%)` });
+    if (type === 'ghost' && st.warnings.length >= 2 && rnd() < .6) st.decision = { type: 'revoked', date: '2027-03-18', reasons: autoReasons(st) };
     else if (st.warnings.length) st.decision = { type: 'warning', date: st.warnings[st.warnings.length - 1].date, reasons: autoReasons(st) };
     return st;
   }
@@ -68,7 +70,7 @@
     const risk = ms.filter(m => m.status === 'risk');
     if (risk.length >= 2) out.push(`Monthly progress below 70% for ${risk.length} months (${risk.map(m => 'Month ' + m.m + ': ' + Math.round(m.score) + '%').join(', ')}).`);
     else if (risk.length) out.push(`Month ${risk[0].m} progress below 70% (${Math.round(risk[0].score)}%).`);
-    if (st.exams[0] === 'missed') out.push('Absent from Exam 1 (Sat 21 Nov) without an accepted excuse.');
+    if (st.exams[0] === 'missed') out.push('Absent from Exam 1 (Mon 15 Mar) without an accepted excuse.');
     else if (typeof st.exams[0] === 'number' && st.exams[0] < 50) out.push(`Exam 1 score below 50% (${st.exams[0]}%).`);
     const fw = S.frontierWeek(st);
     if (cw - fw >= 3) out.push(`Stuck on Week ${fw} — Weeks ${fw + 1} – ${cw} are released but still locked (${cw - fw} weeks behind).`);
@@ -78,7 +80,7 @@
   }
 
   const P3 = window.SLP_STUDENTS;
-  const students = [P3.good, P3.bad, P3.revoked].map(s => ({ ...JSON.parse(JSON.stringify(s)), group: 'SP-Giza-A', reg: new Date('2026-09-20'), gender: s.key === 'good' ? 'Female' : 'Male', grade: { good: 'Grade 6', bad: 'Grade 7', revoked: 'Grade 7' }[s.key], track: 'Computer Fundamentals' }));
+  const students = [P3.good, P3.bad, P3.revoked].map(s => ({ ...JSON.parse(JSON.stringify(s)), group: 'SP-Giza-A', reg: new Date('2026-12-20'), gender: s.key === 'good' ? 'Female' : 'Male', grade: { good: 'Grade 6', bad: 'Grade 7', revoked: 'Grade 7' }[s.key], track: 'Computer Fundamentals' }));
   const types = ['strong', 'strong', 'strong', 'strong', 'avg', 'avg', 'avg', 'avg', 'weak', 'weak', 'ghost'];
   for (let i = 0; i < 57; i++) students.push(gen(i, types[Math.floor(rnd() * types.length)]));
   students.forEach((s, i) => { s.n = i + 1; derive(s); });
@@ -93,7 +95,7 @@
       quiz: due.reduce((a, w) => a + (w.q || 0), 0) / due.length,
       exam: typeof s.exams[0] === 'number' ? s.exams[0] : null,
       project: s.project, total: sc.total, pace: sc.pace * 100, bonus: sc.bonus,
-      month: S.monthStats(s, S.currentMonth()), m2: S.monthStats(s, 2),
+      month: S.monthStats(s, SM), m2: S.monthStats(s, Math.max(1, SM - 1)),
       badges: s.badges.length, warnings: (s.warnings || []).length,
       frontier: S.frontierWeek(s), done: S.weeksCompleted(s)
     };
@@ -105,8 +107,8 @@
   const ST_TXT = { great: 'Great', improve: 'Needs improvement', risk: 'At risk', pending: 'Not started' };
   const COLS = [
     { k: 'decision', l: 'Decision', t: 'cat', g: s => DEC[s.decision.type], r: s => `<span class="tag ${s.decision.type}">${DEC[s.decision.type]}</span>` },
-    { k: 'mstatus', l: 'Month 3 status', t: 'cat', g: s => ST_TXT[s.d.month.status], r: s => `<span class="tag ${s.d.month.status}">${ST_TXT[s.d.month.status]} · ${Math.round(s.d.month.score)}%</span>`, grp: 'Monthly' },
-    { k: 'm2', l: 'Month 2', t: 'num', g: s => Math.round(s.d.m2.score), r: s => pct(s.d.m2.score), grp: 'Monthly' },
+    { k: 'mstatus', l: `Month ${SM} status`, t: 'cat', g: s => ST_TXT[s.d.month.status], r: s => `<span class="tag ${s.d.month.status}">${ST_TXT[s.d.month.status]} · ${Math.round(s.d.month.score)}%</span>`, grp: 'Monthly' },
+    { k: 'm2', l: `Month ${Math.max(1, SM - 1)}`, t: 'num', g: s => Math.round(s.d.m2.score), r: s => pct(s.d.m2.score), grp: 'Monthly' },
     { k: 'week', l: 'Current week', t: 'num', g: s => s.d.frontier, r: s => { const behind = cw - s.d.frontier; return `W${s.d.frontier} <small style="color:${behind >= 2 ? '#C42B2B' : behind ? '#A86A00' : '#7A86A8'}">${behind ? behind + ' behind' : 'on time'}</small>`; }, grp: 'Progress criteria' },
     { k: 'videos', l: 'Recorded sessions', t: 'num', g: s => Math.round(s.d.videos), r: s => pct(s.d.videos), grp: 'Progress criteria' },
     { k: 'reading', l: 'Reading content', t: 'num', g: s => Math.round(s.d.reading), r: s => pct(s.d.reading), grp: 'Progress criteria' },
@@ -176,10 +178,10 @@
 <div class="tabs"><button class="${state.tab === 'students' ? 'on' : ''}" data-tab="students">Students <span class="cnt">${students.length}</span></button><button class="${state.tab === 'badges' ? 'on' : ''}" data-tab="badges">🏅 Badges dashboard <span class="cnt">${withB}</span></button></div>
 ${state.tab === 'students' ? `
 <div class="kpis">
- <div class="kpi" data-k="all"><span>All students</span><b>${counts.all}</b><small>Week ${cw} · Month ${S.currentMonth()}</small></div>
- <div class="kpi" data-k="great"><span><i class="d" style="background:#12A05C"></i>Great this month</span><b>${counts.great || 0}</b><small>90%+</small></div>
+ <div class="kpi" data-k="all"><span>All students</span><b>${counts.all}</b><small>Week ${cw} · Month ${S.currentMonth()} · status = ${SM_TXT}</small></div>
+ <div class="kpi" data-k="great"><span><i class="d" style="background:#12A05C"></i>Great · Month ${SM}</span><b>${counts.great || 0}</b><small>90%+</small></div>
  <div class="kpi" data-k="improve"><span><i class="d" style="background:#F2B01E"></i>Needs improvement</span><b>${counts.improve || 0}</b><small>70 – 89%</small></div>
- <div class="kpi" data-k="risk"><span><i class="d" style="background:#E23B3B"></i>At risk this month</span><b>${counts.risk || 0}</b><small>below 70%</small></div>
+ <div class="kpi" data-k="risk"><span><i class="d" style="background:#E23B3B"></i>At risk · Month ${SM}</span><b>${counts.risk || 0}</b><small>below 70%</small></div>
  <div class="kpi" data-k="warning"><span>⚠️ Under warning</span><b>${counts.warning}</b><small>decision = Warning</small></div>
  <div class="kpi" data-k="revoked"><span>⛔ Revoked</span><b>${counts.revoked}</b><small>7-day help-desk access</small></div>
 </div>
@@ -379,10 +381,10 @@ ${type === 'revoked' ? `<div style="background:#FFF6F6;border:1px solid #F5C2C2;
     const counts = { great: 0, improve: 0, risk: 0, warning: 0, revoked: 0 };
     students.forEach(s => { counts[s.d.month.status] = (counts[s.d.month.status] || 0) + 1; if (s.decision.type !== 'continue') counts[s.decision.type]++; });
     const kpis = `<div class="kpis">
- <div class="kpi" data-k="all"><span>All students</span><b>${students.length}</b><small>Week ${cw} · Month ${S.currentMonth()}</small></div>
- <div class="kpi" data-k="great"><span><i class="d" style="background:#12A05C"></i>Great this month</span><b>${counts.great}</b><small>90%+</small></div>
+ <div class="kpi" data-k="all"><span>All students</span><b>${students.length}</b><small>Week ${cw} · Month ${S.currentMonth()} · status = ${SM_TXT}</small></div>
+ <div class="kpi" data-k="great"><span><i class="d" style="background:#12A05C"></i>Great · Month ${SM}</span><b>${counts.great}</b><small>90%+</small></div>
  <div class="kpi" data-k="improve"><span><i class="d" style="background:#F2B01E"></i>Needs improvement</span><b>${counts.improve}</b><small>70 – 89%</small></div>
- <div class="kpi" data-k="risk"><span><i class="d" style="background:#E23B3B"></i>At risk this month</span><b>${counts.risk}</b><small>below 70%</small></div>
+ <div class="kpi" data-k="risk"><span><i class="d" style="background:#E23B3B"></i>At risk · Month ${SM}</span><b>${counts.risk}</b><small>below 70%</small></div>
  <div class="kpi" data-k="warning"><span>⚠️ Under warning</span><b>${counts.warning}</b><small>status = Warning</small></div>
  <div class="kpi" data-k="revoked"><span>⛔ Revoked</span><b>${counts.revoked}</b><small>7-day help-desk access</small></div></div>`;
     const kpiClicks = () => $$('.kpi').forEach(k => k.onclick = () => {
@@ -396,11 +398,11 @@ ${type === 'revoked' ? `<div style="background:#FFF6F6;border:1px solid #F5C2C2;
       kpiClicks(); renderTable();
     } else if (page === 'dashboard') {
       root.innerHTML = `<h2 class="dh">Dashboard</h2><p class="dsub">${P.cohort} · ${P.name} ${P.level} · Week ${cw} of 20</p>${kpis}
-<div class="two"><div class="panel p"><h3>Month ${S.currentMonth()} status by governorate</h3>${govTable()}</div><div class="panel p"><h3>Weekly progress — where students are</h3>${weekDist()}</div></div>
+<div class="two"><div class="panel p"><h3>${SM_TXT} status by governorate</h3>${govTable()}</div><div class="panel p"><h3>Weekly progress — where students are</h3>${weekDist()}</div></div>
 <h3 class="dh" style="font-size:18px;margin-top:6px">Badges</h3><div id="bdash"></div>`;
       kpiClicks(); renderBadges();
     } else if (page === 'support') {
-      const tk = [['T-21877', 'Youssef Adel', 'Video won’t play', 'Open', '8 Dec'], ['T-22014', 'Omar Khaled', 'Appeal revocation decision', 'Open', '11 Dec'], ['T-21950', 'Nour Fathy', 'Exam room access', 'In progress', '10 Dec'], ['T-21802', 'Ali Saeed', 'Week locked — finished but not unlocking', 'In progress', '7 Dec'], ['T-20431', 'Mariam Hassan', 'Quiz not submitting', 'Resolved', '3 Nov']];
+      const tk = [['T-21877', 'Youssef Adel', 'Video won’t play', 'Open', '10 Mar'], ['T-22014', 'Omar Khaled', 'Appeal revocation decision', 'Open', '19 Mar'], ['T-21950', 'Nour Fathy', 'Exam room access', 'In progress', '20 Mar'], ['T-21802', 'Ali Saeed', 'Week locked — finished but not unlocking', 'In progress', '17 Mar'], ['T-20431', 'Mariam Hassan', 'Quiz not submitting', 'Resolved', '2 Feb']];
       root.innerHTML = `<h2 class="dh">Customer Support</h2><p class="dsub">Tickets from self-learning students</p><div class="panel dpanel"><table class="grid" style="min-width:0"><thead><tr><th>Ticket</th><th>Student</th><th>Category</th><th>Created</th><th>Status</th></tr></thead><tbody>${tk.map(t => `<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}${t[2].startsWith('Appeal') ? ' <span class="tag revoked nodot">Revoke appeal</span>' : ''}</td><td>${t[4]}</td><td><span class="tag ${t[3] === 'Resolved' ? 'continue' : t[3] === 'Open' ? 'pending' : 'warning'}">${t[3]}</span></td></tr>`).join('')}</tbody></table></div>`;
     } else if (page === 'reports') {
       const sent = students.filter(s => s.decision.type !== 'continue');
