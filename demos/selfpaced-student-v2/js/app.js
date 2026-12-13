@@ -245,6 +245,7 @@ ${n <= cw ? `<div style="font-size:11.5px;color:#5B6789;margin-top:6px">${p}% co
 <div class="card"><h3>Month ${m} progress <span class="r">Calculated for this month only — not the whole program</span></h3>
 ${ms ? `${call}
   <div class="mstatus"><span class="big" style="color:${{ great: '#12804A', improve: '#A86A00', risk: '#C42B2B', pending: '#7A86A8' }[ms.status]}">${Math.round(ms.score)}%</span><span class="pill ${ms.status}">${S.STATUS_TXT[ms.status]}</span>
+  ${(() => { const mp = S.monthPoints(ST, m); return `<div class="mpts"><span>Points this month</span><b>${F.n(mp.earned, 2)}</b> / ${F.n(mp.avail, 2)} released${mp.bonus ? ` <em>+${F.n(mp.bonus)} bonus</em>` : ''}${!ms.done && S.monthOfWeek(cw) === m ? `<small>Includes Week ${cw}, still open until ${F.wd(S.weekEnd(cw))}. The % on the left counts finished weeks only.</small>` : ''}</div>`; })()}
   <div class="lock">${ms.locked ? 'Points closed on' : 'Points close on'}<b>${F.wdy(ms.lock)}</b>${ms.locked ? '' : `${lockIn.d} days left`}</div></div>
   <div class="mprog">
    ${[['Watched videos', 'videos', '▶️'], ['Completed reading', 'reading', '📖'], ['Quiz average', 'quizzes', '✅']].map(([l, k, e]) => `<div class="mp"><div class="h"><span class="icw">${e}</span>${l}</div><div class="bar ${cls(ms[k])}"><i style="width:${ms[k]}%"></i></div><div class="f"><span class="pill ${cls(ms[k])}" style="padding:0;background:none">${S.STATUS_TXT[cls(ms[k])]}</span><b>${Math.round(ms[k])}%</b></div></div>`).join('')}
@@ -258,12 +259,13 @@ ${ms ? `${call}
     <div class="ring"><svg viewBox="0 0 220 220" width="220" height="220"><circle cx="110" cy="110" r="${R}" fill="none" stroke="#E8EEF7" stroke-width="18"/>
       <circle cx="110" cy="110" r="${R}" fill="none" stroke="url(#rg)" stroke-width="18" stroke-linecap="round" stroke-dasharray="${Cc}" stroke-dashoffset="${Cc * (1 - ringPct)}" transform="rotate(-90 110 110)"/>
       <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2D8CFF"/><stop offset="1" stop-color="#FFBB1C"/></linearGradient></defs></svg>
-      <div class="c"><div><b>${F.n(sc.total)}</b><span>of 70 points</span><br><em class="pill ${cls(sc.pace * 100)} nodot">${Math.round(sc.pace * 100)}% of points available so far</em></div></div></div>
+      <div class="c"><div><b>${F.n(sc.total)}</b><span>of 70 points</span><br><em class="pill ${cls(sc.pace * 100)} nodot">${Math.round(sc.pace * 100)}% of released points</em></div></div></div>
     <div>
       ${sc.cats.map(c => `<div class="cat"><span class="ci" style="background:${catIco[c.key][1]}">${catIco[c.key][0]}</span><div class="nm"><b>${c.label}</b><small>${c.rule}</small></div>
         <div class="bar ${c.avail ? cls(100 * c.earned / c.avail) : ''}"><i style="width:${c.earned * 10}%"></i>${c.avail ? `<span class="av" style="left:${c.avail * 10}%" title="Available so far"></span>` : ''}</div>
-        <div class="v"><b>${F.n(c.earned, 2)}</b> / 10<br><small>${c.avail ? F.n(c.avail, 2) + ' available so far' : 'not started'}</small></div></div>`).join('')}
+        <div class="v"><b>${F.n(c.earned, 2)}</b> / 10<br><small>${c.avail ? F.n(c.avail, 2) + ' released so far · ' + Math.round(100 * c.earned / c.avail) + '%' : 'not released yet'}</small></div></div>`).join('')}
       <div class="cat"><span class="ci" style="background:#FFF6D6">⭐</span><div class="nm"><b>Bonus</b><small>Up to 2 a month, 10 in total</small></div><div class="bar great"><i style="width:${sc.bonus * 10}%"></i></div><div class="v"><b>${F.n(sc.bonus, 2)}</b> / 10</div></div>
+      <div class="cat tot"><span></span><div class="nm"><b>Total</b><small>Core + bonus</small></div><div class="muted" style="font-size:12.5px">Core ${F.n(sc.core, 2)} of ${F.n(sc.coreAvail, 2)} released (${Math.round(sc.pace * 100)}%) · max 60 core + 10 bonus</div><div class="v"><b>${F.n(sc.total, 2)}</b> / 70</div></div>
     </div>
   </div>
   <div class="grid2" style="margin-top:18px">

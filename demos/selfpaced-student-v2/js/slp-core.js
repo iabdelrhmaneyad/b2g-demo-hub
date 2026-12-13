@@ -173,7 +173,7 @@
   function computeScore(raw, at) {
     at = at || now();
     const cw = currentWeek(at);
-    const dueWeeks = Math.max(0, cw - 1); // weeks whose deadline has passed
+    const released = cw; // weeks released so far (current week included, so earned can never exceed available)
     const s = { videos: 0, reading: 0, quizzes: 0, webinars: 0, exams: 0, project: 0 };
     const avail = { videos: 0, reading: 0, quizzes: 0, webinars: 0, exams: 0, project: 0 };
     raw.weeks.forEach((w, i) => {
@@ -181,7 +181,7 @@
       s.videos += (w.v || 0) * 0.5; s.reading += (w.r || 0) * 0.5;
       s.quizzes += w.q == null ? 0 : 0.5 * w.q / 100;
     });
-    avail.videos = avail.reading = avail.quizzes = dueWeeks * 0.5;
+    avail.videos = avail.reading = avail.quizzes = released * 0.5;
     PROGRAM.webinars.forEach((wb, i) => {
       const st = raw.webinars[i];
       if (wb.at < at) avail.webinars += 2;
@@ -227,6 +227,21 @@
     const status = score >= 90 ? 'great' : score >= 70 ? 'improve' : 'risk';
     const done = m < currentMonth(at);
     return { m, weeks, videos, reading, quizzes, score, status, done, lock: monthLock(m), locked: monthLock(m) < at };
+  }
+
+  /* points earned / released inside one month (lessons, reading, quizzes + webinars and exams held that month) */
+  function monthPoints(raw, m, at) {
+    at = at || now();
+    const cw = currentWeek(at), ms = monthStart(m), me = monthEnd(m);
+    let earned = 0, avail = 0;
+    for (let n = (m - 1) * 4 + 1; n <= Math.min(m * 4, cw); n++) {
+      const w = raw.weeks[n - 1] || {};
+      earned += (w.v || 0) * .5 + (w.r || 0) * .5 + (w.q == null ? 0 : .5 * w.q / 100); avail += 1.5;
+    }
+    PROGRAM.webinars.forEach((wb, i) => { if (wb.at >= ms && wb.at <= me && wb.at < at) { avail += 2; earned += WEB_PTS[raw.webinars[i]] || 0; } });
+    PROGRAM.exams.forEach((ex, i) => { if (ex.at >= ms && ex.at <= me && ex.at < at) { avail += 10 / 3; const v = raw.exams[i]; if (typeof v === 'number') earned += (10 / 3) * v / 100; } });
+    const bonus = Math.min(2, (raw.bonus || []).filter(b => b.month === m).reduce((a, b) => a + b.pts, 0));
+    return { earned, avail, bonus };
   }
 
   const STATUS_TXT = { great: 'Great performance', improve: 'Needs improvement', risk: 'At risk', pending: 'Not started' };
@@ -287,7 +302,7 @@ ${dec.note ? `<p class="rp-note"><b>Note from the program team:</b> ${esc(dec.no
 <section class="rp-sec rp-info"><div><span>Email</span><b>${esc(st.email)}</b></div><div><span>Phone</span><b>${esc(st.phone || '—')}</b></div><div><span>Governorate</span><b>${esc(st.gov || '—')}</b></div><div><span>Joined</span><b>${fmt.dy(PROGRAM.start)}</b></div></section>
 <section class="rp-kpis">
 <div><span>Total score</span><b>${fmt.n(sc.total)}<small> / 70</small></b><em>${fmt.n(sc.core)} core + ${fmt.n(sc.bonus)} bonus</em></div>
-<div><span>Pace</span><b class="${statusCls(sc.pace * 100)}">${Math.round(sc.pace * 100)}%</b><em>of ${fmt.n(sc.coreAvail)} points available so far</em></div>
+<div><span>Pace</span><b class="${statusCls(sc.pace * 100)}">${Math.round(sc.pace * 100)}%</b><em>of ${fmt.n(sc.coreAvail)} points released so far</em></div>
 <div><span>Badges</span><b>${earned.length}<small> / 16</small></b><em>${earned.slice(0, 3).map(b => b.name).join(', ') || 'None yet'}</em></div>
 <div><span>Warnings</span><b class="${(st.warnings || []).length ? 'risk' : 'great'}">${(st.warnings || []).length}</b><em>${missed.length} week(s) with no activity</em></div>
 </section>
@@ -306,6 +321,6 @@ ${decisionBlock}
   window.SLP = {
     now, setOffsetTo, DAY, PROGRAM, weekStart, weekEnd, monthOfWeek, monthStart, monthEnd, monthLock,
     currentWeek, currentMonth, monthLabel, monthRange, fmt, BADGES, BADGE, badgeSVG, slpLogo, CATS, WEB_PTS,
-    computeScore, monthStats, STATUS_TXT, badgeProgress, renderReport, esc
+    computeScore, monthStats, monthPoints, STATUS_TXT, badgeProgress, renderReport, esc
   };
 })();
