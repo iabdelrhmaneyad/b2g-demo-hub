@@ -48,9 +48,9 @@
       decision: { type: 'warning', date: '2026-11-29', reasons: ['Month 2 progress below 70% (33%)', 'Exam 1 score below 50% (48%)'] },
       notifications: [
         { type: 'risk', title: 'Month 3 is at risk', body: 'You are at 69% this month. Finish Week 11 by Fri 18 Dec to get back on track.', when: 'Today' },
-        { type: 'risk', title: 'Month 2 content was removed', body: 'Unfinished items in Weeks 6 and 8 now score 0.', when: '11 Dec' },
-        { type: 'warn', title: 'Month 2 content will be removed in 2 days', body: '5 items unfinished: W6 video, W6 reading, W6 quiz, W8 video, W8 reading.', when: '9 Dec' },
-        { type: 'warn', title: 'Month 2 content will be removed in 7 days', body: 'Finish your unfinished items before Fri 11 Dec.', when: '4 Dec' },
+        { type: 'risk', title: 'Month 2 points are now closed', body: 'Unfinished items in Weeks 6 and 8 scored 0. You can still review the content.', when: '11 Dec' },
+        { type: 'warn', title: 'Month 2 points close in 2 days', body: '5 items unfinished: W6 video, W6 reading, W6 quiz, W8 video, W8 reading.', when: '9 Dec' },
+        { type: 'warn', title: 'Month 2 points close in 7 days', body: 'Finish your unfinished items before Fri 11 Dec.', when: '4 Dec' },
         { type: 'risk', title: 'Warning issued', body: 'Month 2 progress is below 70%. Finish the next 2 weeks on time to clear it.', when: '29 Nov' }
       ],
       tickets: [

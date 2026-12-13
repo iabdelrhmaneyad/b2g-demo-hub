@@ -21,7 +21,7 @@
     name: 'Computer Fundamentals',
     level: 'Level 1',
     cohort: 'DECI Self-Learning 2026/27',
-    start: new Date('2026-10-03T00:00:00+02:00'), // Saturday
+    start: new Date(2026, 9, 3), // Saturday, local midnight
     weeks: [
       'Introduction to Computers and Hardware Basics', 'Inside the Computer',
       'Software Basics and Operating Systems', 'Algorithms and Problem-Solving',
@@ -46,20 +46,20 @@
       { n: 3, title: 'Final Exam', cover: 'Weeks 1 – 19', at: '2027-02-13T11:00:00+02:00', mins: 60, questions: 40 }
     ],
     projectDue: new Date('2027-02-19T23:59:00+02:00'),
-    lockAfterDays: 14,      // a month's content is removed 14 days after the month ends
+    lockAfterDays: 14,      // points for a month can be earned until 14 days after it ends; content stays open
     revokeGraceDays: 7      // revoked students keep help-desk access for 7 days
   };
   PROGRAM.webinars.forEach(w => w.at = new Date(w.at));
   PROGRAM.exams.forEach(e => e.at = new Date(e.at));
 
   const DAY = 864e5;
-  function weekStart(n) { return new Date(PROGRAM.start.getTime() + (n - 1) * 7 * DAY); }
-  function weekEnd(n) { return new Date(weekStart(n).getTime() + 7 * DAY - 60000); }
+  function weekStart(n) { return new Date(2026, 9, 3 + (n - 1) * 7); }
+  function weekEnd(n) { return new Date(2026, 9, 3 + (n - 1) * 7 + 6, 23, 59); } // Friday 11:59 PM
   function monthOfWeek(n) { return Math.ceil(n / 4); }
   function monthStart(m) { return weekStart((m - 1) * 4 + 1); }
   function monthEnd(m) { return weekEnd(m * 4); }
-  function monthLock(m) { return new Date(monthEnd(m).getTime() + PROGRAM.lockAfterDays * DAY); }
-  function currentWeek(d) { d = d || now(); return Math.max(1, Math.min(20, Math.floor((d - PROGRAM.start) / (7 * DAY)) + 1)); }
+  function monthLock(m) { const e = monthEnd(m); return new Date(e.getFullYear(), e.getMonth(), e.getDate() + PROGRAM.lockAfterDays, 23, 59); } // points deadline (content stays available)
+  function currentWeek(d) { d = d || now(); let n = 1; while (n < 20 && weekStart(n + 1) <= d) n++; return n; }
   function currentMonth(d) { return monthOfWeek(currentWeek(d)); }
 
   const fmt = {

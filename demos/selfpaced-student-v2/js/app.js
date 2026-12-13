@@ -47,11 +47,10 @@
     const sc = S.computeScore(ST);
     document.body.innerHTML = `
 <aside class="side" id="side">
-  <button class="toggle" id="tgl" aria-label="Expand menu">${icon('menu', 24)}${icon('arrow-forward-ios', 14)}</button>
+  <button class="toggle" id="tgl" aria-label="Toggle menu">${icon('menu', 24)}<span class="lbl">Menu</span><span class="chev">${icon('arrow-forward-ios', 14)}</span></button>
   ${REVOKED ? `<a class="nav-i" data-r="revoked" href="#revoked"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="#E23B3B"/><path d="M12 6.5v7M12 16.8v.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span class="lbl">Revocation notice</span></a>` : ''}
   ${NAV.map(n => `<a class="nav-i ${allowed(n.r) ? '' : 'locked'}" data-r="${n.r}" href="#${n.r}" data-tip="${n.l}">${n.i === '__exam' ? examIcon(24) : icon(n.i, 24)}<span class="lbl">${n.l}</span>${n.isNew ? '<span class="new">NEW</span>' : ''}</a>`).join('')}
-  <div class="spacer"></div>
-  <a class="nav-i" href="index.html" data-tip="Log out">${icon('logout', 24, '')}<span class="lbl" style="color:#C42B2B">Log out</span></a>
+  <a class="nav-i logout" href="index.html" data-tip="Logout"><svg class="ic" viewBox="${I.logout.vb}" width="24" height="24" style="color:#C42B2B">${I.logout.inner}</svg><span class="lbl">Logout</span></a>
 </aside>
 <div class="main">
   <div class="topwrap">
@@ -82,7 +81,10 @@
   <a href="?s=revoked${location.hash}" class="${key === 'revoked' ? 'on' : ''}"><i style="background:#E23B3B"></i>Revoked</a>
   <span class="sep"></span><a href="../selfpaced-admin/index.html" target="_blank">Admin ↗</a>
 </div>`;
-    $('#tgl').onclick = () => $('#side').classList.toggle('open');
+    let navOpen = false; try { navOpen = localStorage.getItem('slpNav') === '1'; } catch (e) { }
+    const setNav = o => { document.body.classList.toggle('nav-open', o); $('#side').classList.toggle('open', o); try { localStorage.setItem('slpNav', o ? '1' : '0'); } catch (e) { } };
+    setNav(navOpen);
+    $('#tgl').onclick = () => setNav(!document.body.classList.contains('nav-open'));
     $('#bell').onclick = e => { e.stopPropagation(); toggleNotif(); };
     document.addEventListener('click', e => { const p = $('.notif-pop'); if (p && !p.contains(e.target)) p.remove(); });
     $$('.nav-i').forEach(a => {
@@ -158,15 +160,15 @@ ${months.map(m => monthBlock(m)).join('')}`;
   function monthBlock(m) {
     const t = S.now(), cw = S.currentWeek(), lock = S.monthLock(m), locked = lock < t;
     const ms = S.monthStats(ST, m);
-    const right = locked ? `<span class="pill grey nodot">Content removed ${F.d(lock)}</span>`
+    const right = locked ? `<span class="pill grey nodot">Month closed · available for review</span>${ms ? `<span class="pill ${ms.status}">Final: ${Math.round(ms.score)}%</span>` : ''}`
       : S.monthStart(m) > t ? `<span class="pill grey nodot">Opens ${F.wd(S.monthStart(m))}</span>`
-        : `<span>Content available until <b style="color:var(--navy)">${F.dy(lock)}</b></span>${ms ? `<span class="pill ${ms.status}">${S.STATUS_TXT[ms.status]} · ${Math.round(ms.score)}%</span>` : ''}`;
+        : `<span>Earn points until <b style="color:var(--navy)">${F.dy(lock)}</b></span>${ms ? `<span class="pill ${ms.status}">${S.STATUS_TXT[ms.status]} · ${Math.round(ms.score)}%</span>` : ''}`;
     const weeks = [1, 2, 3, 4].map(k => (m - 1) * 4 + k);
     return `<div class="month-head"><h3>Month ${m}</h3><span class="muted">${S.monthRange(m)}</span><div class="r">${right}</div></div>
 <div class="weeks">${weeks.map(n => {
       const future = n > cw, pct = weekPct(n), cur = n === cw;
-      return `<div class="wk ${future ? 'lk' : ''} ${locked ? 'arch' : ''}" data-w="${n}">
-  <div class="th"><img src="assets/w${n}.png" alt="">${cur ? '<span class="cur">This week</span>' : ''}${future ? `<span class="lock">${icon('lock', 36)}</span>` : ''}${locked && !future ? `<span class="archtag">Content removed<br><small>${F.d(lock)}</small></span>` : ''}</div>
+      return `<div class="wk ${future ? 'lk' : ''}" data-w="${n}">
+  <div class="th"><img src="assets/w${n}.png" alt="">${cur ? '<span class="cur">This week</span>' : ''}${future ? `<span class="lock">${icon('lock', 36)}</span>` : ''}${locked && !future ? `<span class="archtag">Review</span>` : ''}</div>
   <div class="wn"><span>Week ${n}</span>${n === 20 ? '<span class="pill info nodot">Project</span>' : ''}</div>
   <div class="dates">📅 ${F.wd(S.weekStart(n))} → due ${F.wd(S.weekEnd(n))}</div>
   <h4>${esc(P.weeks[n - 1])}</h4>
@@ -182,13 +184,13 @@ ${months.map(m => monthBlock(m)).join('')}`;
     const it = (e, title, sub, done, pts) => `<div class="wk-item"><span class="e">${e}</span><div><b>${title}</b><small>${sub}</small></div><span class="pill ${done ? 'great' : 'grey'}">${done ? '+' + pts + ' pts' : 'Not done'}</span></div>`;
     modal(`<h3>Week ${n} · ${esc(P.weeks[n - 1])}</h3>
 <p class="muted" style="margin-top:-6px">Released ${F.wdy(S.weekStart(n))} · due ${F.wdy(S.weekEnd(n))}</p>
-${locked ? `<div class="callout warn"><span class="ci">🔒</span><div><b>This month’s content was removed on ${F.dy(S.monthLock(m))}</b>Unfinished items now score 0. Your earned points are kept.</div></div>` : ''}
+${locked ? `<div class="callout info"><span class="ci">📚</span><div><b>Review mode</b>You can still watch, read and practise everything. The points deadline for Month ${m} was ${F.dy(S.monthLock(m))}, so new activity here no longer adds points.</div></div>` : ''}
 <div class="wk-items">
 ${it('▶️', 'Recorded lesson', 'Watch to at least 90% · ½ point', w.v, 0.5)}
 ${it('📖', 'Reading content', 'Open and finish the reading · ½ point', w.r, 0.5)}
 ${it('✅', 'Weekly quiz', w.q != null ? 'Score ' + w.q + '% · ½ point scaled by score' : '½ point scaled by score', w.q != null, F.n(0.5 * (w.q || 0) / 100, 2))}
 </div>
-<div style="display:flex;gap:10px;margin-top:16px">${locked ? '' : `<a class="btn pri" href="../selfpaced-student/w1-l1.html" target="_blank">Open lesson</a>`}<button class="btn sec" onclick="this.closest('.modal-bg').remove()">Close</button></div>`);
+<div style="display:flex;gap:10px;margin-top:16px"><a class="btn pri" href="../selfpaced-student/w1-l1.html" target="_blank">${locked ? 'Review lesson' : 'Open lesson'}</a><button class="btn sec" onclick="this.closest('.modal-bg').remove()">Close</button></div>`);
   }
 
   /* ---------- 2. LEARNING JOURNEY ---------- */
@@ -221,10 +223,10 @@ ${n <= cw ? `<div style="font-size:11.5px;color:#5B6789;margin-top:6px">${p}% co
     }).join('');
     const lockIn = ms ? parts(ms.lock - t) : null;
     let call = '';
-    if (ms && !ms.done && ms.status === 'risk') call = `<div class="callout risk"><span class="ci">⚠️</span><div><b>You are at risk this month (${Math.round(ms.score)}%)</b>Finish Week ${cw} by ${F.wd(S.weekEnd(cw))} to get back above 70%. Month ${m} content will be removed on ${F.wdy(ms.lock)} — we’ll remind you 7 days and 2 days before.</div></div>`;
+    if (ms && !ms.done && ms.status === 'risk') call = `<div class="callout risk"><span class="ci">⚠️</span><div><b>You are at risk this month (${Math.round(ms.score)}%)</b>Finish Week ${cw} by ${F.wd(S.weekEnd(cw))} to get back above 70%. Points for Month ${m} close on ${F.wdy(ms.lock)} — we’ll remind you 7 days and 2 days before. The content stays available after that.</div></div>`;
     else if (ms && !ms.done && ms.status === 'improve') call = `<div class="callout warn"><span class="ci">💡</span><div><b>Almost there</b>You need 90% this month for “Great performance”.</div></div>`;
     else if (ms && ms.status === 'great') call = `<div class="callout good"><span class="ci">🎉</span><div><b>Great performance in Month ${m}</b>Keep the weekly rhythm going.</div></div>`;
-    else if (ms && ms.done && ms.status === 'risk') call = `<div class="callout risk"><span class="ci">📉</span><div><b>Month ${m} closed at ${Math.round(ms.score)}%</b>${ms.locked ? 'Its content was removed on ' + F.dy(ms.lock) + '. Unfinished items scored 0.' : 'Content is removed on ' + F.dy(ms.lock) + ' — finish what you can before then.'}</div></div>`;
+    else if (ms && ms.done && ms.status === 'risk') call = `<div class="callout risk"><span class="ci">📉</span><div><b>Month ${m} closed at ${Math.round(ms.score)}%</b>${ms.locked ? 'Points closed on ' + F.dy(ms.lock) + '. Unfinished items scored 0, but you can still review all the content.' : 'You can still earn points until ' + F.dy(ms.lock) + ' — finish what you can before then.'}</div></div>`;
 
     const ringPct = sc.total / 70, R = 92, Cc = 2 * Math.PI * R;
     const catIco = { videos: ['▶️', '#E8F3FC'], reading: ['📖', '#EAF7F0'], quizzes: ['✅', '#FFF4DC'], webinars: ['🎥', '#FFF1E0'], exams: ['📝', '#EFEAFF'], project: ['🧩', '#FDEAF3'] };
@@ -243,7 +245,7 @@ ${n <= cw ? `<div style="font-size:11.5px;color:#5B6789;margin-top:6px">${p}% co
 <div class="card"><h3>Month ${m} progress <span class="r">Calculated for this month only — not the whole program</span></h3>
 ${ms ? `${call}
   <div class="mstatus"><span class="big" style="color:${{ great: '#12804A', improve: '#A86A00', risk: '#C42B2B', pending: '#7A86A8' }[ms.status]}">${Math.round(ms.score)}%</span><span class="pill ${ms.status}">${S.STATUS_TXT[ms.status]}</span>
-  <div class="lock">${ms.locked ? 'Content removed on' : 'Content will be removed on'}<b>${F.wdy(ms.lock)}</b>${ms.locked ? '' : `${lockIn.d} days left`}</div></div>
+  <div class="lock">${ms.locked ? 'Points closed on' : 'Points close on'}<b>${F.wdy(ms.lock)}</b>${ms.locked ? '' : `${lockIn.d} days left`}</div></div>
   <div class="mprog">
    ${[['Watched videos', 'videos', '▶️'], ['Completed reading', 'reading', '📖'], ['Quiz average', 'quizzes', '✅']].map(([l, k, e]) => `<div class="mp"><div class="h"><span class="icw">${e}</span>${l}</div><div class="bar ${cls(ms[k])}"><i style="width:${ms[k]}%"></i></div><div class="f"><span class="pill ${cls(ms[k])}" style="padding:0;background:none">${S.STATUS_TXT[cls(ms[k])]}</span><b>${Math.round(ms[k])}%</b></div></div>`).join('')}
   </div>
@@ -419,7 +421,7 @@ ${!done ? `<button class="btn ghost sm" onclick="window.__slpToast('Reminder set
       v.innerHTML = `<div class="exam-bar" id="ebar"><div><b>${ex.title}</b><div style="font-size:12px;opacity:.8">${ex.cover} · showing 5 of ${ex.questions} questions (demo)</div></div><div class="tb"><i id="tbf"></i></div><span class="timer" id="etimer"></span></div>
 <div style="display:grid;grid-template-columns:1fr 220px;gap:16px;align-items:start"><div>${QUESTIONS.map((q, i) => `<div class="q"><h4>${i + 1}. ${q.q}</h4>${q.a.map((a, k) => `<label><input type="radio" name="q${i}" value="${k}" data-q="${i}"> ${a}</label>`).join('')}</div>`).join('')}
 <button class="btn pri" id="esubmit">Submit exam</button></div>
-<div class="card" style="position:sticky;top:170px"><b>Questions</b><div class="qdots" style="margin-top:10px">${Array.from({ length: 5 }, (_, i) => `<i id="qd${i}">${i + 1}</i>`).join('')}</div><p class="muted" style="font-size:12px;margin-top:12px">The exam submits automatically when the timer reaches 00:00. You’ll get a warning at 5 minutes.</p>
+<div class="card" style="position:sticky;top:220px"><b>Questions</b><div class="qdots" style="margin-top:10px">${Array.from({ length: 5 }, (_, i) => `<i id="qd${i}">${i + 1}</i>`).join('')}</div><p class="muted" style="font-size:12px;margin-top:12px">The exam submits automatically when the timer reaches 00:00. You’ll get a warning at 5 minutes.</p>
 <div class="presenter" style="margin-top:6px">🎬 <button id="fast">Skip to last 5 min</button></div></div></div>`;
       $$('input[data-q]').forEach(r => r.onchange = () => { state.exam.answers[r.dataset.q] = r.value; $('#qd' + r.dataset.q).classList.add('a'); });
       $('#esubmit').onclick = () => finishExam(v, false);
