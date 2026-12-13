@@ -30,6 +30,8 @@ Built with a **100% client-side architecture**, all demos run directly in the br
 | 10 | **Student Profile – Redesigned V2** | `demos/student-profile-v2/` | Next-generation student profile experience with streamlined student and parent details, full Arabic RTL localization, and integrated contact change wizard. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/student-profile-v2/index.html) |
 | 11 | **iSchool-Pedia Prototype V5** | `demos/ischool-pedia-v5/` | Advanced multi-screen knowledge base and curriculum operations platform with Agent & Admin views, interactive guides, instant triage, and live updates. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/ischool-pedia-v5/index.html) |
 | 12 | **DECI Self-paced – Student Account** | `demos/selfpaced-student/` | Full offline copy of the DECI self-paced student platform: dashboard, weekly lessons (video, reading materials, knowledge checks), learning map, webinars, projects, community, help desk and profile. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-student/index.html) |
+| 13 | **DECI Self-Learning – Student V2** | `demos/selfpaced-student-v2/` | New SLP journey: months, monthly progress, 70-point score, 16 badges, webinars timeline, timed exams, revoked flow. Good / at-risk / revoked students. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-student-v2/index.html) |
+| 14 | **DECI Self-Learning – Admin** | `demos/selfpaced-admin/` | Students management with all progress criteria, Excel-style filters, bulk continue/warning/revoke, revoke report and badges dashboard. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-admin/index.html) |
 
 ---
 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Students · iSchool Admin</title>
+<link rel="icon" href="../../favicon.png">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="../selfpaced-student-v2/css/slp-report.css">
+</head>
+<body>
+<aside class="side">
+  <div class="logo"><span id="isch"></span><span style="color:#7A86A8">▣</span></div>
+  <a>🌐 All organizations <span style="margin-left:auto">⌄</span></a>
+  <div class="org"><span id="slpmini"></span><div><b>Self-Paced Pro…</b><small>B2G</small></div></div>
+  <div class="srch">🔍 Search pages</div>
+  <a>ⓘ Overview</a><a>▦ Dashboard</a><a>🗓 Operations</a><a>📘 Content</a>
+  <a class="grp">👥 Users <span style="margin-left:auto">⌃</span></a>
+  <div class="sub"><a>Trainees</a><a>Tutors</a><a class="on">Students</a><a>Facilitators</a><a>School Managers</a></div>
+  <a>📊 Reports</a><a>🗓 Sessions</a><a>🎥 Meetings</a><a>👥 Groups</a><a>💬 Community</a><a>❓ General Support</a><a>💼 HR</a>
+</aside>
+<div class="main">
+  <div class="topbar"><span class="crumb">Users ⌄ &nbsp;›&nbsp; <b>Students ⌄</b></span><div class="r"><span style="border:1px solid #E3E9F3;border-radius:10px;padding:5px 12px;color:#7A86A8">🔍 Search pages and or… <small>Ctrl K</small></span><span class="av">YS</span><b style="color:#16215B;font-weight:500">Youmna Samir</b></div></div>
+  <div class="wrap" id="app"></div>
+</div>
+<div class="demo-back">Demo · <a href="../selfpaced-student-v2/index.html">← Student views</a></div>
+<script src="../selfpaced-student-v2/js/icons.js"></script>
+<script src="../selfpaced-student-v2/js/slp-core.js"></script>
+<script src="../selfpaced-student-v2/js/students.js"></script>
+<script src="js/admin.js"></script>
+<script>
+  const L = SLP_ICONS['ischool-main']; document.getElementById('isch').innerHTML = `<svg viewBox="${L.vb}" style="height:28px;width:auto">${L.inner}</svg>`;
+  document.getElementById('slpmini').innerHTML = SLP.slpLogo(30).replace('viewBox="0 0 196 60"','viewBox="0 0 58 60"');
+</script>
+</body>
+</html>
