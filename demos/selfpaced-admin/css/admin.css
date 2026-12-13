@@ -127,3 +127,8 @@ textarea.inp, input.inp, select.inp { width: 100%; border: 1px solid #C9D7EE; bo
 .lb li b { color: var(--navy); } .lb li .r { margin-left: auto; }
 .demo-back { position: fixed; right: 18px; bottom: 18px; z-index: 90; background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(22, 33, 91, .18); padding: 8px 12px; font-size: 12.5px; }
 .demo-back a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.pop.wide { width: 290px; }
+.pop .seg { display: flex; background: #F1F5FB; border-radius: 9px; padding: 3px; margin-bottom: 8px; }
+.pop .seg button { flex: 1; border: 0; background: none; border-radius: 7px; padding: 5px; font-size: 12px; color: #5B6789; }
+.pop .seg button.on { background: #fff; color: var(--blue); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.pop label svg { flex-shrink: 0; }

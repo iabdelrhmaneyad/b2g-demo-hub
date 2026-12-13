@@ -110,7 +110,7 @@
     { k: 'project', l: 'Final project', t: 'cat', g: s => s.d.project == null ? 'Not submitted' : 'Submitted', r: s => s.d.project == null ? '<span style="color:#9AA6C2">Due 19 Feb</span>' : s.d.project + '/10', grp: 'Progress criteria' },
     { k: 'total', l: 'Total score', t: 'num', g: s => +s.d.total.toFixed(1), r: s => `<b style="color:#16215B">${F.n(s.d.total)}</b><small style="color:#7A86A8"> / 70</small>`, grp: 'Score', cls: 'n' },
     { k: 'pace', l: 'Pace', t: 'num', g: s => Math.round(s.d.pace), r: s => pct(s.d.pace), grp: 'Score' },
-    { k: 'badges', l: 'Badges', t: 'num', g: s => s.d.badges, r: s => s.badges.length ? `<span class="bdgs">${s.badges.slice(0, 4).map(b => S.badgeSVG(b.id, { size: 20 })).join('')}<em>${s.badges.length}</em></span>` : '<span style="color:#9AA6C2">—</span>', grp: 'Score' },
+    { k: 'badges', l: 'Badges', t: 'badge', g: s => s.d.badges, r: s => s.badges.length ? `<span class="bdgs">${s.badges.slice(0, 4).map(b => S.badgeSVG(b.id, { size: 20 })).join('')}<em>${s.badges.length}</em></span>` : '<span style="color:#9AA6C2">—</span>', grp: 'Score' },
     { k: 'warnings', l: 'Warnings', t: 'num', g: s => s.d.warnings, r: s => s.d.warnings ? `<span class="tag warning nodot">${s.d.warnings}</span>` : '0', cls: 'c' },
     { k: 'group', l: 'Group', t: 'cat', g: s => s.group, r: s => s.group },
     { k: 'gov', l: 'Governorate', t: 'cat', g: s => s.gov, r: s => s.gov },
@@ -123,10 +123,15 @@
   function filtered() {
     let out = students.filter(s => {
       if (state.q && !(s.name + s.id + s.email).toLowerCase().includes(state.q.toLowerCase())) return false;
-      if (state.badge && !s.badges.some(b => b.id === state.badge)) return false;
       for (const [k, f] of Object.entries(state.filters)) {
         const v = COL[k].g(s);
         if (f.type === 'cat' && !f.vals.includes(String(v))) return false;
+        if (f.type === 'badge') {
+          const has = s.badges.map(b => b.id);
+          if (f.none && has.length) return false;
+          if (!f.none && f.ids.length && !(f.mode === 'all' ? f.ids.every(i => has.includes(i)) : f.ids.some(i => has.includes(i)))) return false;
+          if (f.min && has.length < f.min) return false;
+        }
         if (f.type === 'num') {
           if (f.op === 'gte' && !(v >= f.a)) return false;
           if (f.op === 'lte' && !(v <= f.a)) return false;
@@ -175,13 +180,13 @@ ${state.tab === 'students' ? `
   function renderTable() {
     const rows = filtered(); const panel = $('#tblpanel');
     const groups = []; COLS.forEach(c => { const g = c.grp || ''; if (groups.length && groups[groups.length - 1].g === g) groups[groups.length - 1].n++; else groups.push({ g, n: 1 }); });
-    const fchips = Object.entries(state.filters).map(([k, f]) => `<span class="fchip"><small>${COL[k].l}</small> ${f.type === 'cat' ? esc(f.vals.join(', ')) : ({ gte: '≥ ', lte: '≤ ', eq: '= ', between: '' }[f.op] + f.a + (f.op === 'between' ? ' – ' + f.b : ''))}<button data-rm="${k}">×</button></span>`).join('');
+    const fchips = Object.entries(state.filters).map(([k, f]) => `<span class="fchip"><small>${COL[k].l}</small> ${f.type === 'badge' ? badgeChip(f) : f.type === 'cat' ? esc(f.vals.join(', ')) : ({ gte: '≥ ', lte: '≤ ', eq: '= ', between: '' }[f.op] + f.a + (f.op === 'between' ? ' – ' + f.b : ''))}<button data-rm="${k}">×</button></span>`).join('');
     const selN = state.sel.size;
     const allSel = rows.length && rows.every(s => state.sel.has(s.id));
     panel.innerHTML = `
 <div class="toolbar"><button class="btn">★ Views ▾</button><input class="search" id="q" placeholder="Search name, ID or email" value="${esc(state.q)}">
- ${state.badge ? `<span class="fchip"><small>Has badge</small> ${S.BADGE[state.badge].name}<button id="rmb">×</button></span>` : ''}${fchips}
- ${Object.keys(state.filters).length || state.badge ? '<button class="btn" id="clr">Clear filters</button>' : ''}
+ ${fchips}
+ ${Object.keys(state.filters).length ? '<button class="btn" id="clr">Clear filters</button>' : ''}
  <div class="r"><button class="btn" id="bulkBtn" ${selN ? '' : 'disabled'}>Bulk actions ▾</button><button class="btn" id="csv">⤓ Export</button></div></div>
 ${selN ? `<div class="selbar"><b>${selN}</b> student${selN > 1 ? 's' : ''} selected <button class="btn green" data-bulk="continue">✓ Continue</button><button class="btn amber" data-bulk="warning">⚠ Warning</button><button class="btn red" data-bulk="revoked">⛔ Revoke</button><button class="btn" id="unsel">Clear selection</button></div>` : ''}
 <div class="tblw"><table class="grid"><thead>
@@ -194,8 +199,7 @@ ${COLS.map(c => `<td class="${c.cls || ''}">${c.r(s)}</td>`).join('')}<td><butto
 <div class="foot">1–${rows.length} of ${rows.length} items${rows.length !== students.length ? ` (filtered from ${students.length})` : ''}<span style="margin-left:auto">Page 1 of 1</span></div>`;
     $('#q').oninput = e => { state.q = e.target.value; const pos = e.target.selectionStart; renderTable(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
     $$('[data-rm]').forEach(b => b.onclick = () => { delete state.filters[b.dataset.rm]; renderTable(); });
-    if ($('#rmb')) $('#rmb').onclick = () => { state.badge = null; renderTable(); };
-    if ($('#clr')) $('#clr').onclick = () => { state.filters = {}; state.badge = null; renderTable(); };
+    if ($('#clr')) $('#clr').onclick = () => { state.filters = {}; renderTable(); };
     $('#selall').onchange = e => { rows.forEach(s => e.target.checked ? state.sel.add(s.id) : state.sel.delete(s.id)); renderTable(); };
     $$('[data-s]').forEach(c => c.onchange = () => { c.checked ? state.sel.add(c.dataset.s) : state.sel.delete(c.dataset.s); renderTable(); });
     $$('[data-f]').forEach(b => b.onclick = e => { e.stopPropagation(); filterPop(b, b.dataset.f); });
@@ -208,6 +212,12 @@ ${COLS.map(c => `<td class="${c.cls || ''}">${c.r(s)}</td>`).join('')}<td><butto
     $('#csv').onclick = () => exportCSV(rows);
   }
   const byId = id => students.find(s => s.id === id);
+  function badgeChip(f) {
+    if (f.none) return 'No badges';
+    const names = f.ids.map(i => S.BADGE[i].name);
+    const t = names.length ? (names.length > 2 ? names.slice(0, 2).join(', ') + ' +' + (names.length - 2) : names.join(f.mode === 'all' ? ' & ' : ' or ')) : '';
+    return esc([t, f.min ? f.min + '+ badges' : ''].filter(Boolean).join(' · '));
+  }
   function sortMark(k) { return state.sort && state.sort.k === k ? `<span class="srt">${state.sort.dir > 0 ? '▲' : '▼'}</span>` : ''; }
 
   function filterPop(btn, k) {
@@ -215,7 +225,16 @@ ${COLS.map(c => `<td class="${c.cls || ''}">${c.r(s)}</td>`).join('')}<td><butto
     p.style.top = (r.bottom + 6) + 'px'; p.style.left = Math.min(window.innerWidth - 270, r.left - 100) + 'px';
     const f = state.filters[k];
     let body = '';
-    if (c.t === 'cat') {
+    if (c.t === 'badge') {
+      const cnt = id => students.filter(s => s.badges.some(b => b.id === id)).length;
+      const sel = f ? f.ids : [];
+      p.classList.add('wide');
+      body = `<div class="seg"><button data-mode="any" class="${!f || f.mode !== 'all' ? 'on' : ''}">Has any selected</button><button data-mode="all" class="${f && f.mode === 'all' ? 'on' : ''}">Has all selected</button></div>
+<input class="inp" placeholder="Search badges" id="fs">
+<div class="list"><label><input type="checkbox" id="fnone" ${f && f.none ? 'checked' : ''}> <b>No badges yet</b><small>${students.filter(s => !s.badges.length).length}</small></label>
+${S.BADGES.map(b => `<label data-v="${b.name}"><input type="checkbox" value="${b.id}" ${sel.includes(b.id) ? 'checked' : ''}> ${S.badgeSVG(b.id, { size: 20 })} ${b.name}<small>${cnt(b.id)}</small></label>`).join('')}</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:12.5px">Minimum number of badges <select id="fmin" style="width:auto">${[0, 1, 2, 3, 5, 7, 10].map(n => `<option value="${n}" ${f && f.min == n ? 'selected' : ''}>${n ? n + '+' : 'Any'}</option>`).join('')}</select></div>`;
+    } else if (c.t === 'cat') {
       const vals = {}; students.forEach(s => { const v = String(c.g(s)); vals[v] = (vals[v] || 0) + 1; });
       const keys = Object.keys(vals).sort();
       body = `<input class="inp" placeholder="Search values" id="fs"><div class="list">${`<label><input type="checkbox" id="fall" ${!f ? 'checked' : ''}> <b>(Select all)</b></label>`}${keys.map(v => `<label data-v="${esc(v)}"><input type="checkbox" value="${esc(v)}" ${!f || f.vals.includes(v) ? 'checked' : ''}> ${esc(v)}<small>${vals[v]}</small></label>`).join('')}</div>`;
@@ -223,17 +242,26 @@ ${COLS.map(c => `<td class="${c.cls || ''}">${c.r(s)}</td>`).join('')}<td><butto
       body = `<select id="fop"><option value="gte">Greater than or equal (≥)</option><option value="lte">Less than or equal (≤)</option><option value="between">Between</option><option value="eq">Equals</option></select><div class="row2"><input class="inp" id="fa" type="number" placeholder="Value" value="${f ? f.a : ''}"><input class="inp" id="fbv" type="number" placeholder="and" value="${f && f.b != null ? f.b : ''}"></div>
 <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px">${(k === 'total' ? [['≥ 20', 'gte', 20], ['< 10', 'lte', 9.99]] : k === 'web' || k === 'badges' || k === 'warnings' ? [['= 0', 'eq', 0], ['≥ 1', 'gte', 1], ['≥ 2', 'gte', 2]] : [['< 70%', 'lte', 69], ['70–89%', 'between', 70, 89], ['≥ 90%', 'gte', 90]]).map(q => `<button class="btn" style="padding:3px 8px;font-size:12px" data-q='${JSON.stringify(q)}'>${q[0]}</button>`).join('')}</div>`;
     }
-    p.innerHTML = `<div class="srow"><button data-sd="1">Sort A → Z ▲</button><button data-sd="-1">Sort Z → A ▼</button></div>${body}<div class="acts"><button class="btn" id="fclear">Clear</button><button class="btn pri" id="fok">Apply</button></div>`;
+    p.innerHTML = `<div class="srow"><button data-sd="1">${c.t === 'cat' ? 'Sort A → Z ▲' : c.t === 'badge' ? 'Fewest first ▲' : 'Low → High ▲'}</button><button data-sd="-1">${c.t === 'cat' ? 'Sort Z → A ▼' : c.t === 'badge' ? 'Most first ▼' : 'High → Low ▼'}</button></div>${body}<div class="acts"><button class="btn" id="fclear">Clear</button><button class="btn pri" id="fok">Apply</button></div>`;
     document.body.appendChild(p);
     if (f && f.op) $('#fop', p).value = f.op;
     $$('[data-sd]', p).forEach(b => b.onclick = () => { state.sort = { k, dir: +b.dataset.sd }; closePops(); renderTable(); });
-    if (c.t === 'cat') {
+    if (c.t === 'badge') {
+      $$('[data-mode]', p).forEach(b => b.onclick = () => { $$('[data-mode]', p).forEach(x => x.classList.toggle('on', x === b)); });
+      $('#fs', p).oninput = e => $$('.list label[data-v]', p).forEach(l => l.style.display = l.dataset.v.toLowerCase().includes(e.target.value.toLowerCase()) ? '' : 'none');
+      $('#fnone', p).onchange = e => { if (e.target.checked) $$('.list label[data-v] input', p).forEach(i => i.checked = false); };
+      $$('.list label[data-v] input', p).forEach(i => i.onchange = () => { if (i.checked) $('#fnone', p).checked = false; });
+    } else if (c.t === 'cat') {
       $('#fall', p).onchange = e => $$('.list label[data-v] input', p).forEach(i => i.checked = e.target.checked);
       $('#fs', p).oninput = e => $$('.list label[data-v]', p).forEach(l => l.style.display = l.dataset.v.toLowerCase().includes(e.target.value.toLowerCase()) ? '' : 'none');
     } else $$('[data-q]', p).forEach(b => b.onclick = () => { const q = JSON.parse(b.dataset.q); state.filters[k] = { type: 'num', op: q[1], a: q[2], b: q[3] }; closePops(); renderTable(); });
     $('#fclear', p).onclick = () => { delete state.filters[k]; closePops(); renderTable(); };
     $('#fok', p).onclick = () => {
-      if (c.t === 'cat') { const vals = $$('.list label[data-v] input', p).filter(i => i.checked).map(i => i.value); const all = $$('.list label[data-v]', p).length; if (vals.length === all) delete state.filters[k]; else state.filters[k] = { type: 'cat', vals }; }
+      if (c.t === 'badge') {
+        const ids = $$('.list label[data-v] input', p).filter(i => i.checked).map(i => i.value), none = $('#fnone', p).checked, min = +$('#fmin', p).value;
+        const mode = $('[data-mode].on', p).dataset.mode;
+        if (!ids.length && !none && !min) delete state.filters[k]; else state.filters[k] = { type: 'badge', ids, mode, none, min };
+      } else if (c.t === 'cat') { const vals = $$('.list label[data-v] input', p).filter(i => i.checked).map(i => i.value); const all = $$('.list label[data-v]', p).length; if (vals.length === all) delete state.filters[k]; else state.filters[k] = { type: 'cat', vals }; }
       else { const a = parseFloat($('#fa', p).value), b = parseFloat($('#fbv', p).value); if (isNaN(a)) delete state.filters[k]; else state.filters[k] = { type: 'num', op: $('#fop', p).value, a, b: isNaN(b) ? null : b }; }
       closePops(); renderTable();
     };
@@ -314,7 +342,7 @@ ${type === 'revoked' ? `<div style="background:#FFF6F6;border:1px solid #F5C2C2;
       const m = modal(`<div style="display:flex;gap:14px;align-items:center">${S.badgeSVG(b.id, { size: 70 })}<div><h3>${b.name}</h3><div style="color:#7A86A8">${b.desc}</div><div style="margin-top:6px"><span class="tag great nodot">${hs.length} students (${Math.round(100 * hs.length / N)}%)</span></div></div></div>
 <ul class="lb" style="margin-top:14px;max-height:340px;overflow:auto">${hs.map(s => `<li><b>${esc(s.name)}</b><span style="color:#7A86A8;font-size:12px">${s.id}</span><span class="r">Earned ${F.d(new Date(s.badges.find(x => x.id === b.id).date))}</span></li>`).join('') || '<li style="color:#7A86A8">No students yet</li>'}</ul>
 <div style="text-align:right;margin-top:12px"><button class="btn pri" id="fb">Filter students table</button></div>`);
-      $('#fb', m).onclick = () => { m.remove(); state.badge = b.id; state.tab = 'students'; render(); };
+      $('#fb', m).onclick = () => { m.remove(); state.filters.badges = { type: 'badge', ids: [b.id], mode: 'any', none: false, min: 0 }; state.tab = 'students'; render(); };
     });
   }
 
