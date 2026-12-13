@@ -370,6 +370,6 @@ ${decisionBlock}
   window.SLP = {
     now, setOffsetTo, DAY, PROGRAM, weekStart, weekEnd, monthOfWeek, monthStart, monthEnd, monthLock,
     currentWeek, currentMonth, monthLabel, monthRange, fmt, BADGES, BADGE, badgeSVG, slpLogo, CATS, WEB_PTS,
-    computeScore, monthStats, monthPoints, monthRevoke, monthEvents, weekComplete, weekUnlocked, frontierWeek, weeksCompleted, STATUS_TXT, badgeProgress, renderReport, esc
+    computeScore, monthStats, monthPoints, monthWindow, monthRevoke, monthEvents, weekComplete, weekUnlocked, frontierWeek, weeksCompleted, STATUS_TXT, badgeProgress, renderReport, esc
   };
 })();

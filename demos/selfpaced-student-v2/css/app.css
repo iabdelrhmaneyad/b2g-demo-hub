@@ -153,9 +153,9 @@ h1.pg { font-size: 26px; font-weight: 600; margin: 6px 0 16px; display: flex; al
 .prog-strip .dots i { flex: 1; height: 8px; border-radius: 4px; background: #E3EAF4; position: relative; }
 .prog-strip .dots i.done { background: var(--blue); } .prog-strip .dots i.part { background: #8DBEF7; } .prog-strip .dots i.miss { background: #F3A7A7; }
 .prog-strip .dots i.now { outline: 2px solid var(--yellow); outline-offset: 2px; }
-.path { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 18px; }
-.path::before { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 21px; height: 3px; background: #DCE6F4; }
-.path .fill { position: absolute; left: 12.5%; top: 21px; height: 3px; background: var(--blue); }
+.path { --cols: 4; position: relative; display: grid; grid-template-columns: repeat(var(--cols), 1fr); margin-top: 18px; }
+.path::before { content: ''; position: absolute; left: calc(50% / var(--cols)); right: calc(50% / var(--cols)); top: 21px; height: 3px; background: #DCE6F4; }
+.path .fill { position: absolute; left: calc(50% / var(--cols)); top: 21px; height: 3px; background: var(--blue); }
 .step { position: relative; text-align: center; padding: 0 8px; }
 .step .node { width: 44px; height: 44px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 3px solid #DCE6F4; position: relative; z-index: 1; font-weight: 700; color: #8DA0C2; }
 .step.done .node { background: var(--blue); border-color: var(--blue); color: #fff; }
@@ -384,3 +384,8 @@ h1.pg { font-size: 26px; font-weight: 600; margin: 6px 0 16px; display: flex; al
 .milestones .ms.revoke { background: #FDECEC; } .milestones .ms.off { background: #EEF7EA; } .milestones .ms.project, .milestones .ms.grad { background: #FFF6D6; }
 .milestones .ms.past { opacity: .6; }
 .mp.ev .h small { margin-left: auto; color: var(--muted); font-size: 12px; }
+.step.ev .node { font-size: 18px; }
+.step.web .node { border-color: #FFC48A; background: #FFF6EC; } .step.web.done .node { background: #FF8A1F; border-color: #FF8A1F; color: #fff; }
+.step.exam .node { border-color: #C9BCFF; background: #F5F2FF; } .step.exam.done .node { background: #6C4CF0; border-color: #6C4CF0; color: #fff; }
+.step.ev.miss .node { background: #FDE8E8; border-color: #F3A7A7; color: var(--risk); font-size: 16px; }
+.step.web .cls { background: #FFF4E8; color: #C25E00; } .step.exam .cls { background: #F3F0FF; color: #5B3FD6; }

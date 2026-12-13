@@ -221,23 +221,44 @@ ${it('✅', 'Weekly quiz', w.q != null ? 'Score ' + w.q + '% · ½ point scaled 
       return `<i class="${c} ${n === fr ? 'now' : ''}" title="Week ${n}: ${c === 'lockd' ? 'locked until Week ' + fr + ' is finished' : p + '%'}"></i>`;
     }).join('')}</div></div>`).join('');
     const weeks = [1, 2, 3, 4].map(j => (m - 1) * 4 + j);
-    const frw = S.frontierWeek(ST); const fillTo = weeks.filter(n => n < frw).length; const fillPct = Math.max(0, Math.min(3, fillTo - (weeks.includes(frw) ? 0 : 1))) / 4 * 100;
-    const steps = weeks.map(n => {
-      const p = weekPct(n), fr = S.frontierWeek(ST), dn = S.weekComplete(ST, n), bl = n <= cw && !S.weekUnlocked(ST, n);
-      const c = dn ? 'done' : n === fr ? 'now' : bl ? 'blocked' : n < cw ? 'miss' : '';
-      const ws = S.weekStart(n), we = S.weekEnd(n);
-      const web = P.webinars.find(x => x.at >= ws && x.at <= we), ex = P.exams.find(x => x.at >= ws && x.at <= we);
-      return `<div class="step ${c}">${n === fr && !dn ? '<span class="here">You are here</span>' : ''}<div class="node">${dn ? '✓' : bl ? '🔒' : 'W' + n}</div>
+    // path nodes: the 4 weeks, then this month's webinar and exam as circles of their own
+    const [wa, wb] = S.monthWindow(m), frw = S.frontierWeek(ST);
+    const evs = [...P.webinars.map((x, i) => ({ k: 'web', x, i })), ...P.exams.map((x, i) => ({ k: 'exam', x, i }))].filter(e => e.x.at >= wa && e.x.at < wb).sort((a, b) => a.x.at - b.x.at);
+    const nodes = weeks.map(n => ({ k: 'week', n })).concat(evs);
+    let fillIdx = 0, nowIdx = -1;
+    const steps = nodes.map((nd, idx) => {
+      if (nd.k === 'week') {
+        const n = nd.n, p = weekPct(n), fr = frw, dn = S.weekComplete(ST, n), bl = n <= cw && !S.weekUnlocked(ST, n);
+        const c = dn ? 'done' : n === fr ? 'now' : bl ? 'blocked' : n < cw ? 'miss' : '';
+        if (dn) fillIdx = Math.max(fillIdx, idx); if (c === 'now') nowIdx = idx;
+        const ws = S.weekStart(n), we = S.weekEnd(n);
+        return `<div class="step ${c}">${n === fr && !dn ? '<span class="here">You are here</span>' : ''}<div class="node">${dn ? '✓' : bl ? '🔒' : 'W' + n}</div>
 <h5>Week ${n}</h5><p>${esc(P.weeks[n - 1])}</p>
-<span class="cls">📅 ${F.wd(ws)} – ${F.wd(we)}</span><br>
-${web ? `<span class="evt web">🎥 Webinar ${web.n} · ${F.wd(web.at)} ${F.t(web.at)}</span>` : ''}${ex ? `<span class="evt exam">📝 ${ex.title} · ${F.wd(ex.at)} ${F.t(ex.at)}</span>` : ''}
+<span class="cls">📅 ${F.wd(ws)} – ${F.wd(we)}</span>
 ${bl ? `<div style="font-size:11.5px;color:#C42B2B;margin-top:6px">Locked · finish Week ${fr} first</div>` : n <= cw ? `<div style="font-size:11.5px;color:#5B6789;margin-top:6px">${p}% complete</div>` : ''}</div>`;
+      }
+      const x = nd.x, held = x.at.getTime() + x.mins * 6e4 < t.getTime();
+      if (nd.k === 'web') {
+        const st = ST.webinars[nd.i] || 'missed', ok = held && st !== 'missed';
+        if (held) fillIdx = Math.max(fillIdx, idx);
+        const txt = !held ? (x.at - t <= 15 * 6e4 ? 'Join link is open' : 'Coming up · link opens 15 min before') : { live: 'Attended live · +2', rec: 'Watched recording · +1.5', late: 'Watched recording · +1', missed: 'Missed · watch the recording' }[st];
+        return `<div class="step ev web ${held ? (ok ? 'done' : 'miss') : ''}"><div class="node">${held ? (ok ? '✓' : '✕') : '🎥'}</div>
+<h5>Webinar ${x.n}</h5><p>${esc(x.title)}</p>
+<span class="cls">🎥 ${F.wd(x.at)} · ${F.t(x.at)}</span>
+<div style="font-size:11.5px;margin-top:6px;color:${held ? (ok ? '#12804A' : '#C42B2B') : '#5B6789'}">${txt}</div></div>`;
+      }
+      const v = ST.exams[nd.i], ok = held && typeof v === 'number';
+      if (held) fillIdx = Math.max(fillIdx, idx);
+      return `<div class="step ev exam ${held ? (ok ? 'done' : 'miss') : ''}"><div class="node">${held ? (ok ? '✓' : '✕') : '📝'}</div>
+<h5>${x.title}</h5><p>${x.cover}</p>
+<span class="cls">📝 ${x.tbc ? 'Date to be confirmed' : F.wd(x.at) + ' · ' + F.t(x.at)}</span>
+<div style="font-size:11.5px;margin-top:6px;color:${held ? (ok ? '#12804A' : '#C42B2B') : '#5B6789'}">${held ? (ok ? 'Score ' + v + '%' : 'Absent') : 'Coming up'}</div></div>`;
     }).join('');
     const lockIn = ms ? parts(ms.lock - t) : null;
     let call = '';
     if (ms && !ms.done && ms.status === 'risk') call = `<div class="callout risk"><span class="ci">⚠️</span><div><b>You are at risk this month (${Math.round(ms.score)}%)</b>Finish Week ${cw} by ${F.wd(S.weekEnd(cw))} to get back above 70%. Points for Month ${m} close on ${F.wdy(ms.lock)} — we’ll remind you 7 days and 2 days before. The content stays available after that.</div></div>`;
     else if (ms && !ms.done && ms.status === 'improve') call = `<div class="callout warn"><span class="ci">💡</span><div><b>Almost there</b>You need 90% this month for “Great performance”.</div></div>`;
-    else if (ms && ms.empty) call = `<div class="callout info"><span class="ci">🗓</span><div><b>Month ${m} started on ${F.wd(S.monthStart(m))}</b>Your monthly progress is calculated once Week ${(m - 1) * 4 + 1} is due on ${F.wd(S.weekEnd((m - 1) * 4 + 1))}. Points for this month close on ${F.wd(ms.lock)}, and the Revoke #${m} review is on ${F.wd(S.monthRevoke(m))}.</div></div>`;
+    else if (ms && ms.empty) call = `<div class="callout info"><span class="ci">🗓</span><div><b>Month ${m} started on ${F.wd(S.monthStart(m))}</b>Your monthly progress is calculated once Week ${(m - 1) * 4 + 1} is due on ${F.wd(S.weekEnd((m - 1) * 4 + 1))}. You can earn points for this month until ${F.wd(ms.lock)}.</div></div>`;
     else if (ms && ms.status === 'great') call = `<div class="callout good"><span class="ci">🎉</span><div><b>Great performance in Month ${m}</b>Keep the weekly rhythm going.</div></div>`;
     else if (ms && ms.done && ms.status === 'risk') call = `<div class="callout risk"><span class="ci">📉</span><div><b>Month ${m} closed at ${Math.round(ms.score)}%</b>${ms.locked ? 'Points closed on ' + F.dy(ms.lock) + '. Unfinished items scored 0, but you can still review all the content.' : 'You can still earn points until ' + F.dy(ms.lock) + ' — finish what you can before then.'}</div></div>`;
 
@@ -251,8 +272,7 @@ ${bl ? `<div style="font-size:11.5px;color:#C42B2B;margin-top:6px">Locked · fin
   <div class="prog-strip">${strip}</div>
   <div style="margin-top:34px;border:1.5px solid var(--blue);border-radius:16px;padding:16px 16px 18px">
     <div style="display:flex;align-items:center;gap:10px"><b style="font-size:15px">Month ${m}</b><span class="muted">${S.monthRange(m)} · class dates for each week</span></div>
-    <div class="path" style="margin-top:34px"><span class="fill" style="width:${fillPct * 0.75}%"></span>${steps}</div>
-    <div class="milestones"><b>Month ${m} milestones <small>from the MCIT master plan</small></b><div>${S.monthEvents(m).map(e => { const past = (e.end || e.at) < t; const ico = { web: '🎥', exam: '📝', freeze: '🧊', revoke: '⚖️', off: '🌴', info: '🎬', project: '🧩', grad: '🎓' }[e.kind]; return `<span class="ms ${e.kind} ${past ? 'past' : ''}">${ico} <em>${e.end ? F.d(e.at) + ' – ' + F.d(e.end) : F.wd(e.at)}</em> ${esc(e.label)}${past ? ' ✓' : ''}</span>`; }).join('')}</div></div>
+    <div class="path" style="margin-top:34px;--cols:${nodes.length}"><span class="fill" style="width:${100 * (nowIdx >= 0 ? nowIdx : fillIdx) / nodes.length}%"></span>${steps}</div>
   </div>
 </div>
 
@@ -260,7 +280,7 @@ ${bl ? `<div style="font-size:11.5px;color:#C42B2B;margin-top:6px">Locked · fin
 ${ms ? `${call}
   <div class="mstatus"><span class="big" style="color:${{ great: '#12804A', improve: '#A86A00', risk: '#C42B2B', pending: '#7A86A8' }[ms.status]}">${ms.empty ? '—' : Math.round(ms.score) + '%'}</span><span class="pill ${ms.status}">${S.STATUS_TXT[ms.status]}</span>
   ${(() => { const mp = S.monthPoints(ST, m); return `<div class="mpts"><span>Points this month</span><b>${F.n(mp.earned, 2)}</b> / ${F.n(mp.avail, 2)} released${mp.bonus ? ` <em>+${F.n(mp.bonus)} bonus</em>` : ''}${!ms.done && S.monthOfWeek(cw) === m ? `<small>Includes Week ${cw}, still open until ${F.wd(S.weekEnd(cw))}. The % on the left counts finished weeks only.</small>` : ''}</div>`; })()}
-  <div class="lock">${ms.locked ? 'Points closed on' : 'Points close on'}<b>${F.wdy(ms.lock)}</b>${ms.locked ? '' : `${lockIn.d} days left`}<br><span style="font-size:11.5px">Revoke #${m < 5 ? m : '—'} review: ${m < 5 ? F.wd(S.monthRevoke(m)) : '—'}</span></div></div>
+  <div class="lock">${ms.locked ? 'Points closed on' : 'Points close on'}<b>${F.wdy(ms.lock)}</b>${ms.locked ? '' : `${lockIn.d} days left`}</div></div>
   <div class="mprog">
    ${[['Watched videos', 'videos', '▶️'], ['Completed reading', 'reading', '📖'], ['Quiz average', 'quizzes', '✅']].map(([l, k, e]) => `<div class="mp"><div class="h"><span class="icw">${e}</span>${l}</div>${ms.empty ? `<div class="bar"><i style="width:0"></i></div><div class="f"><span class="pill grey" style="padding:0;background:none">Not due yet</span><b>—</b></div>` : `<div class="bar ${cls(ms[k])}"><i style="width:${ms[k]}%"></i></div><div class="f"><span class="pill ${cls(ms[k])}" style="padding:0;background:none">${S.STATUS_TXT[cls(ms[k])]}</span><b>${Math.round(ms[k])}%</b></div>`}</div>`).join('')}
    ${ms.webs.map(w => { const t = { live: 'Attended live', rec: 'Recording ≤ 7 days', late: 'Recording (late)', missed: 'Missed', upcoming: 'Coming up' }[w.status]; return `<div class="mp ev"><div class="h"><span class="icw" style="background:#FFF1E0">🎥</span>Webinar ${w.n}<small>${F.wd(w.at)}</small></div>${w.held ? `<div class="bar ${cls(w.pct)}"><i style="width:${w.pct}%"></i></div><div class="f"><span class="pill ${cls(w.pct)}" style="padding:0;background:none">${t}</span><b>${w.pct}%</b></div>` : `<div class="bar"><i style="width:0"></i></div><div class="f"><span class="pill grey" style="padding:0;background:none">${t} · ${F.t(w.at)}</span><b>—</b></div>`}</div>`; }).join('')}
