@@ -32,6 +32,7 @@ Built with a **100% client-side architecture**, all demos run directly in the br
 | 12 | **DECI Self-paced – Student Account** | `demos/selfpaced-student/` | Full offline copy of the DECI self-paced student platform: dashboard, weekly lessons (video, reading materials, knowledge checks), learning map, webinars, projects, community, help desk and profile. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-student/index.html) |
 | 13 | **DECI Self-Learning – Student V2** | `demos/selfpaced-student-v2/` | New SLP journey: months, monthly progress, 70-point score, 16 badges, webinars timeline, timed exams, revoked flow. Good / at-risk / revoked students. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-student-v2/index.html) |
 | 14 | **DECI Self-Learning – Admin** | `demos/selfpaced-admin/` | Students management with all progress criteria, Excel-style filters, bulk continue/warning/revoke, revoke report and badges dashboard. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-admin/index.html) |
+| 15 | **DECI Self-Learning – DECI Dashboard** | `demos/selfpaced-deci-dashboard/` | Admin features in the DECI analytics dashboard style: students table, filters, bulk decisions, revoke reports, badges dashboard. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-deci-dashboard/index.html) |
 
 ---
 
@@ -46,11 +47,15 @@ Built with a **100% client-side architecture**, all demos run directly in the br
 
 ## 🚀 Running Locally
 
-You can open `index.html` directly in any web browser, or serve it locally with:
+Serve the hub locally so that browser password verification is available:
 
 ```bash
 npx serve .
 ```
+
+Every demo and its secondary pages require the corresponding password from the separately shared password workbook. The hub prompts before opening or previewing a locked demo, and direct links show the same password screen. Successful access is remembered per demo in the current browser; clearing site data locks it again.
+
+These are client-side UI gates for a static demo site. They store SHA-256 password hashes rather than plaintext passwords, but do not provide server-side access control or protect the downloadable source files. Keep the password workbook outside the repository.
 
 ---
 
