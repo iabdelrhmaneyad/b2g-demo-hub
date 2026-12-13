@@ -79,7 +79,7 @@
   <a href="?s=good${location.hash}" class="${key === 'good' ? 'on' : ''}"><i style="background:#12A05C"></i>Good</a>
   <a href="?s=bad${location.hash}" class="${key === 'bad' ? 'on' : ''}"><i style="background:#F2B01E"></i>At risk</a>
   <a href="?s=revoked${location.hash}" class="${key === 'revoked' ? 'on' : ''}"><i style="background:#E23B3B"></i>Revoked</a>
-  <span class="sep"></span><a href="../selfpaced-admin/index.html" target="_blank">Admin ↗</a>
+  <span class="sep"></span><a href="../selfpaced-deci-dashboard/index.html#students" target="_blank">Executive view ↗</a><span class="sep"></span><a href="../selfpaced-admin/index.html" target="_blank">Admin ↗</a>
 </div>`;
     let navOpen = false; try { navOpen = localStorage.getItem('slpNav') === '1'; } catch (e) { }
     const setNav = o => { document.body.classList.toggle('nav-open', o); $('#side').classList.toggle('open', o); try { localStorage.setItem('slpNav', o ? '1' : '0'); } catch (e) { } };
