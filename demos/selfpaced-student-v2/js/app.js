@@ -144,8 +144,8 @@
 
   /* ---------- 1. CONTENT ---------- */
   function content(v) {
-    const cm = S.currentMonth();
-    if (state.contentMonth == null) state.contentMonth = cm;
+    const cm = S.currentMonth(), cw = S.currentWeek();
+    if (state.contentMonth == null) state.contentMonth = S.monthOfWeek(Math.min(S.frontierWeek(ST), cw)); // open on the month the student must continue in
     const sel = state.contentMonth;
     const months = sel === 'all' ? [1, 2, 3, 4, 5] : [sel];
     v.innerHTML = `<h1 class="pg">${P.name} ${P.level} <span class="lvl"><b>1</b>Level 1</span></h1>
@@ -153,6 +153,7 @@
       const ms = S.monthStats(ST, m); const col = ms ? { great: '#12A05C', improve: '#F2B01E', risk: '#E23B3B', pending: '#C9D3E3' }[ms.status] : '#C9D3E3';
       return `<button class="chip ${sel === m ? 'on' : ''}" data-m="${m}"><span class="d" style="background:${col}"></span>Month ${m} <small>${S.monthRange(m)}</small>${m === cm ? '<span class="tag">Now</span>' : ''}</button>`;
     }).join('')}</div>
+${(() => { const fr = S.frontierWeek(ST); return fr < cw ? `<div class="callout ${cw - fr >= 2 ? 'risk' : 'warn'}"><span class="ci">🔒</span><div><b>You are on Week ${fr} — ${cw - fr} week${cw - fr > 1 ? 's' : ''} behind</b>Weeks open one at a time: finish Week ${fr} (lesson, reading and quiz) to unlock Week ${fr + 1}. Weeks ${fr + 1} – ${cw} are already released and waiting.</div></div>` : `<div class="callout info"><span class="ci">🔓</span><div><b>Weeks open one at a time</b>Each week unlocks when it is released <i>and</i> you have finished the lesson, reading and quiz of the week before.</div></div>`; })()}
 ${months.map(m => monthBlock(m)).join('')}`;
     $$('#mchips .chip').forEach(b => b.onclick = () => { state.contentMonth = b.dataset.m === 'all' ? 'all' : +b.dataset.m; content(v); });
     $$('.wk').forEach(c => c.onclick = () => openWeek(+c.dataset.w));
@@ -166,9 +167,11 @@ ${months.map(m => monthBlock(m)).join('')}`;
     const weeks = [1, 2, 3, 4].map(k => (m - 1) * 4 + k);
     return `<div class="month-head"><h3>Month ${m}</h3><span class="muted">${S.monthRange(m)}</span><div class="r">${right}</div></div>
 <div class="weeks">${weeks.map(n => {
-      const future = n > cw, pct = weekPct(n), cur = n === cw;
-      return `<div class="wk ${future ? 'lk' : ''}" data-w="${n}">
-  <div class="th"><img src="assets/w${n}.png" alt="">${cur ? '<span class="cur">This week</span>' : ''}${future ? `<span class="lock">${icon('lock', 36)}</span>` : ''}${locked && !future ? `<span class="archtag">Review</span>` : ''}</div>
+      const future = n > cw, pct = weekPct(n), fr = S.frontierWeek(ST);
+      const blocked = !future && !S.weekUnlocked(ST, n), done = S.weekComplete(ST, n);
+      const tag = n === fr && !done ? `<span class="cur">${n === cw ? 'This week' : 'Continue here'}</span>` : n === cw ? '<span class="cur" style="background:#E3EAF4;color:#5B6789">This week</span>' : '';
+      return `<div class="wk ${future || blocked ? 'lk' : ''}" data-w="${n}">
+  <div class="th"><img src="assets/w${n}.png" alt="">${tag}${future || blocked ? `<span class="lock">${icon('lock', 36)}</span>` : ''}${blocked ? `<span class="blocktag">Finish Week ${fr} to unlock</span>` : ''}${locked && !future && !blocked ? `<span class="archtag">Review</span>` : ''}${done ? '<span class="donetag">✓ Completed</span>' : ''}</div>
   <div class="wn"><span>Week ${n}</span>${n === 20 ? '<span class="pill info nodot">Project</span>' : ''}</div>
   <div class="dates">📅 ${F.wd(S.weekStart(n))} → due ${F.wd(S.weekEnd(n))}</div>
   <h4>${esc(P.weeks[n - 1])}</h4>
@@ -180,6 +183,14 @@ ${months.map(m => monthBlock(m)).join('')}`;
   function openWeek(n) {
     const cw = S.currentWeek(), m = S.monthOfWeek(n), w = ST.weeks[n - 1] || {}, t = S.now();
     if (n > cw) return toast(`Week ${n} opens on ${F.wdy(S.weekStart(n))}.`);
+    if (!S.weekUnlocked(ST, n)) {
+      const fr = S.frontierWeek(ST), fw = ST.weeks[fr - 1] || {};
+      const left = [!fw.v && 'watch the lesson', !fw.r && 'finish the reading', fw.q == null && 'take the quiz'].filter(Boolean);
+      return modal(`<div style="text-align:center"><div class="lockbig">${icon('lock', 38)}</div><h3>Week ${n} is locked</h3>
+<p style="color:#3B4775">Weeks open one at a time. Finish <b>Week ${fr} · ${esc(P.weeks[fr - 1])}</b> to unlock Week ${fr + 1}.</p>
+<div class="callout info" style="text-align:left"><span class="ci">📝</span><div><b>Still to do in Week ${fr}</b>${left.length ? left.join(' · ') : 'all done'}</div></div>
+<button class="btn pri" id="gofr">Go to Week ${fr}</button></div>`).querySelector('#gofr').onclick = function () { this.closest('.modal-bg').remove(); openWeek(fr); };
+    }
     const locked = S.monthLock(m) < t;
     const it = (e, title, sub, done, pts) => `<div class="wk-item"><span class="e">${e}</span><div><b>${title}</b><small>${sub}</small></div><span class="pill ${done ? 'great' : 'grey'}">${done ? '+' + pts + ' pts' : 'Not done'}</span></div>`;
     modal(`<h3>Week ${n} · ${esc(P.weeks[n - 1])}</h3>
@@ -206,20 +217,21 @@ ${it('✅', 'Weekly quiz', w.q != null ? 'Score ' + w.q + '% · ½ point scaled 
     }).join('');
     const strip = [1, 2, 3, 4, 5].map(k => `<div class="ms"><div class="lb"><span>M${k}</span><span>${F.d(S.monthStart(k))}</span></div><div class="dots">${[1, 2, 3, 4].map(j => {
       const n = (k - 1) * 4 + j, p = weekPct(n);
-      const c = n > cw ? '' : n === cw ? (p ? 'part' : '') : p >= 67 ? 'done' : p > 0 ? 'part' : 'miss';
-      return `<i class="${c} ${n === cw ? 'now' : ''}" title="Week ${n}: ${p}%"></i>`;
+      const fr = S.frontierWeek(ST), c = n > cw ? '' : S.weekComplete(ST, n) ? 'done' : !S.weekUnlocked(ST, n) ? 'lockd' : p > 0 ? 'part' : 'miss';
+      return `<i class="${c} ${n === fr ? 'now' : ''}" title="Week ${n}: ${c === 'lockd' ? 'locked until Week ' + fr + ' is finished' : p + '%'}"></i>`;
     }).join('')}</div></div>`).join('');
     const weeks = [1, 2, 3, 4].map(j => (m - 1) * 4 + j);
-    const fillTo = weeks.filter(n => n < cw).length; const fillPct = Math.max(0, Math.min(3, fillTo - (weeks.includes(cw) ? 0 : 1))) / 4 * 100;
+    const frw = S.frontierWeek(ST); const fillTo = weeks.filter(n => n < frw).length; const fillPct = Math.max(0, Math.min(3, fillTo - (weeks.includes(frw) ? 0 : 1))) / 4 * 100;
     const steps = weeks.map(n => {
-      const p = weekPct(n), c = n < cw ? (p >= 67 ? 'done' : 'miss') : n === cw ? 'now' : '';
+      const p = weekPct(n), fr = S.frontierWeek(ST), dn = S.weekComplete(ST, n), bl = n <= cw && !S.weekUnlocked(ST, n);
+      const c = dn ? 'done' : n === fr ? 'now' : bl ? 'blocked' : n < cw ? 'miss' : '';
       const ws = S.weekStart(n), we = S.weekEnd(n);
       const web = P.webinars.find(x => x.at >= ws && x.at <= we), ex = P.exams.find(x => x.at >= ws && x.at <= we);
-      return `<div class="step ${c}">${n === cw ? '<span class="here">You are here</span>' : ''}<div class="node">${n < cw && p >= 67 ? '✓' : 'W' + n}</div>
+      return `<div class="step ${c}">${n === fr && !dn ? '<span class="here">You are here</span>' : ''}<div class="node">${dn ? '✓' : bl ? '🔒' : 'W' + n}</div>
 <h5>Week ${n}</h5><p>${esc(P.weeks[n - 1])}</p>
 <span class="cls">📅 ${F.wd(ws)} – ${F.wd(we)}</span><br>
 ${web ? `<span class="evt web">🎥 Webinar ${web.n} · ${F.wd(web.at)} ${F.t(web.at)}</span>` : ''}${ex ? `<span class="evt exam">📝 ${ex.title} · ${F.wd(ex.at)} ${F.t(ex.at)}</span>` : ''}
-${n <= cw ? `<div style="font-size:11.5px;color:#5B6789;margin-top:6px">${p}% complete</div>` : ''}</div>`;
+${bl ? `<div style="font-size:11.5px;color:#C42B2B;margin-top:6px">Locked · finish Week ${fr} first</div>` : n <= cw ? `<div style="font-size:11.5px;color:#5B6789;margin-top:6px">${p}% complete</div>` : ''}</div>`;
     }).join('');
     const lockIn = ms ? parts(ms.lock - t) : null;
     let call = '';

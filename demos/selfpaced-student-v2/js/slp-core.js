@@ -244,6 +244,12 @@
     return { earned, avail, bonus };
   }
 
+  /* sequential access: a week opens only when it is released AND the previous week is completed */
+  function weekComplete(raw, n) { const w = raw.weeks[n - 1]; return !!(w && w.v && w.r && w.q != null); }
+  function weekUnlocked(raw, n, at) { return n <= currentWeek(at) && (n === 1 || weekComplete(raw, n - 1)); }
+  function frontierWeek(raw, at) { const cw = currentWeek(at); let n = 1; while (n < cw && weekComplete(raw, n)) n++; return n; } // the week the student must finish next
+  function weeksCompleted(raw, at) { let k = 0; for (let n = 1; n <= currentWeek(at); n++) if (weekComplete(raw, n)) k++; return k; }
+
   const STATUS_TXT = { great: 'Great performance', improve: 'Needs improvement', risk: 'At risk', pending: 'Not started' };
 
   function badgeProgress(raw) {
@@ -321,6 +327,6 @@ ${decisionBlock}
   window.SLP = {
     now, setOffsetTo, DAY, PROGRAM, weekStart, weekEnd, monthOfWeek, monthStart, monthEnd, monthLock,
     currentWeek, currentMonth, monthLabel, monthRange, fmt, BADGES, BADGE, badgeSVG, slpLogo, CATS, WEB_PTS,
-    computeScore, monthStats, monthPoints, STATUS_TXT, badgeProgress, renderReport, esc
+    computeScore, monthStats, monthPoints, weekComplete, weekUnlocked, frontierWeek, weeksCompleted, STATUS_TXT, badgeProgress, renderReport, esc
   };
 })();

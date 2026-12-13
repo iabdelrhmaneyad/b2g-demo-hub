@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECI Dashboard · Students</title>
+<link rel="icon" href="../../favicon.png">
+<link rel="stylesheet" href="../selfpaced-admin/css/admin.css">
+<link rel="stylesheet" href="../selfpaced-student-v2/css/slp-report.css">
+<link rel="stylesheet" href="css/deci.css">
+</head>
+<body>
+<aside class="dside">
+  <div class="logos"><div><img class="mcit" src="../selfpaced-student-v2/assets/mcit.png" alt="MCIT"><img class="deci" src="../selfpaced-student-v2/assets/deci.png" alt="Digital Egypt Cubs"></div><span class="collapse">‹</span></div>
+  <div class="cap">ANALYTICS</div>
+  <nav class="dnav">
+    <a href="#dashboard" data-p="dashboard"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Dashboard</a>
+    <a href="#students" data-p="students"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 13.2c3.2-.4 5.7 1.8 5.7 5.8h-4.3c0-2.4-.5-4.3-1.4-5.8z"/></svg>Students</a>
+    <a href="#support" data-p="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg>Customer Support</a>
+    <a href="#reports" data-p="reports"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5z"/></svg>Reports</a>
+    <div class="slpmini" id="slpmini"></div>
+  </nav>
+</aside>
+<div class="main dmain">
+  <div class="dtop"><span class="bell">🔔</span><span class="uav">i</span><b>Walid Al ⌄</b><span class="r">Self-Learning Program · Week 11 · Sun 13 Dec 2026</span></div>
+  <div class="wrap" id="app"></div>
+</div>
+<div class="demo-back">Demo · <a href="../selfpaced-student-v2/index.html">← Student views</a><a href="../selfpaced-admin/index.html">iSchool admin</a></div>
+<script>window.SLP_ADMIN_CFG = { variant: 'deci' };</script>
+<script src="../selfpaced-student-v2/js/icons.js"></script>
+<script src="../selfpaced-student-v2/js/slp-core.js"></script>
+<script src="../selfpaced-student-v2/js/students.js"></script>
+<script src="../selfpaced-admin/js/admin.js"></script>
+<script>document.getElementById('slpmini').innerHTML = SLP.slpLogo(34);</script>
+</body>
+</html>

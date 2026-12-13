@@ -3,6 +3,7 @@
   'use strict';
   const S = window.SLP, P = S.PROGRAM, F = S.fmt, esc = S.esc;
   const ASSETS = '../selfpaced-student-v2/assets/';
+  const CFG = window.SLP_ADMIN_CFG || {}; const DECI = CFG.variant === 'deci';
   const $ = (q, r) => (r || document).querySelector(q), $$ = (q, r) => Array.from((r || document).querySelectorAll(q));
   function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
   function modal(html, cls) { const bg = document.createElement('div'); bg.className = 'modal-bg'; bg.innerHTML = `<div class="modal ${cls || ''}"><button class="x">×</button>${html}</div>`; bg.onclick = e => { if (e.target === bg || e.target.classList.contains('x')) bg.remove(); }; document.body.appendChild(bg); return bg; }
@@ -14,24 +15,27 @@
   const pick = a => a[Math.floor(rnd() * a.length)];
   const FIRST = ['Ahmed', 'Mohamed', 'Mariam', 'Nour', 'Youssef', 'Malak', 'Omar', 'Hana', 'Ali', 'Jana', 'Karim', 'Farida', 'Hassan', 'Salma', 'Ziad', 'Laila', 'Adam', 'Habiba', 'Mostafa', 'Rana', 'Seif', 'Nadeen', 'Khaled', 'Judy', 'Peter', 'Mina', 'Rawan', 'Tarek', 'Aya', 'Marwan'];
   const LAST = ['Sabry', 'Mahmoud', 'Wael', 'Yehia', 'Embaby', 'Fathy', 'Mostafa', 'Ibrahim', 'Saeed', 'Nabil', 'Ashraf', 'Gamal', 'Samir', 'Fouad', 'Hamdy', 'Kamal', 'Zaki', 'Hosny', 'Shawky', 'Lotfy'];
+  const FEM = ['Mariam', 'Nour', 'Malak', 'Hana', 'Jana', 'Farida', 'Salma', 'Laila', 'Habiba', 'Rana', 'Nadeen', 'Judy', 'Rawan', 'Aya'];
+  const GRADES = ['Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9'];
   const GOV = ['Cairo', 'Giza', 'Alexandria', 'Dakahlia', 'Sharqia', 'Qalyubia', 'Gharbia', 'Minya', 'Assiut', 'Sohag', 'Aswan', 'Ismailia'];
   const GROUPS = ['SP-Cairo-A', 'SP-Cairo-B', 'SP-Giza-A', 'SP-Alex-A', 'SP-Delta-A', 'SP-Upper-A'];
   const cw = S.currentWeek();
 
   function gen(i, type) {
     const pr = { strong: [.99, .97, 94], avg: [.93, .84, 82], weak: [.6, .35, 58], ghost: [.25, .08, 40] }[type];
-    const weeks = []; let quit = type === 'ghost' ? 3 + Math.floor(rnd() * 4) : 99;
+    // weeks unlock one at a time: every week before the student's "frontier" is complete, the frontier is partial, later weeks are locked (0)
+    const fr = { strong: () => cw - (rnd() < .25 ? 1 : 0), avg: () => cw - (rnd() < .65 ? 0 : 1), weak: () => 6 + Math.floor(rnd() * 5), ghost: () => 2 + Math.floor(rnd() * 3) }[type]();
+    const weeks = [];
     for (let n = 1; n <= cw; n++) {
-      const cur = n === cw, act = n < quit;
-      const v = act && rnd() < (cur ? pr[0] * .6 : pr[0]) ? 1 : 0, r = act && rnd() < (cur ? pr[1] * .4 : pr[1]) ? 1 : 0;
-      const q = act && !cur && rnd() < pr[0] ? Math.max(20, Math.min(100, Math.round(pr[2] + (rnd() - .5) * 30))) : null;
-      weeks.push({ v, r, q });
+      if (n < fr) weeks.push({ v: 1, r: 1, q: Math.max(25, Math.min(100, Math.round(pr[2] + (rnd() - .5) * 30))) });
+      else if (n === fr) weeks.push({ v: rnd() < .7 ? 1 : 0, r: rnd() < .3 ? 1 : 0, q: null });
+      else weeks.push({ v: 0, r: 0, q: null });
     }
     const wopt = { strong: ['live', 'live', 'live', 'rec'], avg: ['live', 'rec', 'late', 'missed'], weak: ['late', 'missed', 'missed', 'rec'], ghost: ['missed'] }[type];
     const webinars = [pick(wopt), pick(wopt)];
     const ex = type === 'ghost' ? (rnd() < .7 ? 'missed' : 35) : Math.max(25, Math.min(100, Math.round(pr[2] + (rnd() - .5) * 26)));
     const first = pick(FIRST), last = pick(LAST);
-    const st = { name: first + ' ' + last, id: 'DECI-SP-S-' + (359400 + i), email: (first + '.' + last + (i % 7 ? '' : i)).toLowerCase() + '@deci-self.ischooltech.com', phone: '+20 1' + pick(['0', '1', '2', '5']) + ' ' + Math.floor(100 + rnd() * 899) + ' ' + Math.floor(1000 + rnd() * 8999), gov: pick(GOV), group: pick(GROUPS), weeks, webinars, exams: [ex], project: null, bonus: [], badges: [], warnings: [], decision: { type: 'continue' }, reg: new Date(P.start.getTime() - Math.floor(rnd() * 20) * S.DAY) };
+    const st = { name: first + ' ' + last, id: 'DECI-SP-S-' + (359400 + i), email: (first + '.' + last + (i % 7 ? '' : i)).toLowerCase() + '@deci-self.ischooltech.com', phone: '+20 1' + pick(['0', '1', '2', '5']) + ' ' + Math.floor(100 + rnd() * 899) + ' ' + Math.floor(1000 + rnd() * 8999), gov: pick(GOV), group: pick(GROUPS), gender: FEM.includes(first) ? 'Female' : 'Male', grade: pick(GRADES), track: 'Computer Fundamentals', weeks, webinars, exams: [ex], project: null, bonus: [], badges: [], warnings: [], decision: { type: 'continue' }, reg: new Date(P.start.getTime() - Math.floor(rnd() * 20) * S.DAY) };
     // bonus
     if (type === 'strong') { st.bonus.push({ label: 'Clean sweep', pts: 1, month: 1 }, { label: 'Speedrunner', pts: .5, month: 2 }, { label: 'Bullseye', pts: .5, month: 2 }, { label: 'Deep dive', pts: .5, month: 3 }); }
     if (type === 'avg' && rnd() < .6) st.bonus.push({ label: 'Rewind', pts: .5, month: 2 });
@@ -39,8 +43,8 @@
     const add = (id, d) => st.badges.push({ id, date: d });
     const full = weeks.slice(0, cw - 1).map(w => w.v && w.r);
     let run = 0, best = 0; full.forEach(f => { run = f ? run + 1 : 0; best = Math.max(best, run); });
-    if (best >= 8) add('unstoppable', '2026-11-27');
-    if (full.slice(0, 4).every(Boolean) || full.slice(4, 8).every(Boolean)) add('cleansweep', '2026-10-30');
+    if (best >= 8 && type === 'strong' && rnd() < .6) add('unstoppable', '2026-11-27');
+    if ((full.slice(0, 4).every(Boolean) || full.slice(4, 8).every(Boolean)) && rnd() < (type === 'strong' ? .8 : .35)) add('cleansweep', '2026-10-30');
     if (weeks.filter(w => w.q === 100).length >= 3) add('bullseye', '2026-11-07');
     if (typeof ex === 'number' && ex >= 85) add('bossbreaker', '2026-11-21');
     if (type === 'strong' && rnd() < .8) add('speedrunner', '2026-10-24');
@@ -66,15 +70,15 @@
     else if (risk.length) out.push(`Month ${risk[0].m} progress below 70% (${Math.round(risk[0].score)}%).`);
     if (st.exams[0] === 'missed') out.push('Absent from Exam 1 (Sat 21 Nov) without an accepted excuse.');
     else if (typeof st.exams[0] === 'number' && st.exams[0] < 50) out.push(`Exam 1 score below 50% (${st.exams[0]}%).`);
-    let run = 0, best = 0, end = 0; st.weeks.slice(0, cw - 1).forEach((w, i) => { run = (!w.v && !w.r) ? run + 1 : 0; if (run > best) { best = run; end = i + 1; } });
-    if (best >= 3) out.push(`No lesson or reading activity for ${best} weeks in a row (Weeks ${end - best + 1} – ${end}).`);
+    const fw = S.frontierWeek(st);
+    if (cw - fw >= 3) out.push(`Stuck on Week ${fw} — Weeks ${fw + 1} – ${cw} are released but still locked (${cw - fw} weeks behind).`);
     if (st.webinars.every(w => w === 'missed')) out.push('Missed every live webinar so far.');
     if ((st.warnings || []).length >= 2) out.push(`${st.warnings.length} warnings issued with no improvement afterwards.`);
     return out.length ? out : ['Progress below program requirements.'];
   }
 
   const P3 = window.SLP_STUDENTS;
-  const students = [P3.good, P3.bad, P3.revoked].map(s => ({ ...JSON.parse(JSON.stringify(s)), group: 'SP-Giza-A', reg: new Date('2026-09-20') }));
+  const students = [P3.good, P3.bad, P3.revoked].map(s => ({ ...JSON.parse(JSON.stringify(s)), group: 'SP-Giza-A', reg: new Date('2026-09-20'), gender: s.key === 'good' ? 'Female' : 'Male', grade: { good: 'Grade 6', bad: 'Grade 7', revoked: 'Grade 7' }[s.key], track: 'Computer Fundamentals' }));
   const types = ['strong', 'strong', 'strong', 'strong', 'avg', 'avg', 'avg', 'avg', 'weak', 'weak', 'ghost'];
   for (let i = 0; i < 57; i++) students.push(gen(i, types[Math.floor(rnd() * types.length)]));
   students.forEach((s, i) => { s.n = i + 1; derive(s); });
@@ -90,7 +94,8 @@
       exam: typeof s.exams[0] === 'number' ? s.exams[0] : null,
       project: s.project, total: sc.total, pace: sc.pace * 100, bonus: sc.bonus,
       month: S.monthStats(s, S.currentMonth()), m2: S.monthStats(s, 2),
-      badges: s.badges.length, warnings: (s.warnings || []).length
+      badges: s.badges.length, warnings: (s.warnings || []).length,
+      frontier: S.frontierWeek(s), done: S.weeksCompleted(s)
     };
   }
 
@@ -102,6 +107,7 @@
     { k: 'decision', l: 'Decision', t: 'cat', g: s => DEC[s.decision.type], r: s => `<span class="tag ${s.decision.type}">${DEC[s.decision.type]}</span>` },
     { k: 'mstatus', l: 'Month 3 status', t: 'cat', g: s => ST_TXT[s.d.month.status], r: s => `<span class="tag ${s.d.month.status}">${ST_TXT[s.d.month.status]} · ${Math.round(s.d.month.score)}%</span>`, grp: 'Monthly' },
     { k: 'm2', l: 'Month 2', t: 'num', g: s => Math.round(s.d.m2.score), r: s => pct(s.d.m2.score), grp: 'Monthly' },
+    { k: 'week', l: 'Current week', t: 'num', g: s => s.d.frontier, r: s => { const behind = cw - s.d.frontier; return `W${s.d.frontier} <small style="color:${behind >= 2 ? '#C42B2B' : behind ? '#A86A00' : '#7A86A8'}">${behind ? behind + ' behind' : 'on time'}</small>`; }, grp: 'Progress criteria' },
     { k: 'videos', l: 'Recorded sessions', t: 'num', g: s => Math.round(s.d.videos), r: s => pct(s.d.videos), grp: 'Progress criteria' },
     { k: 'reading', l: 'Reading content', t: 'num', g: s => Math.round(s.d.reading), r: s => pct(s.d.reading), grp: 'Progress criteria' },
     { k: 'web', l: 'Live webinars', t: 'num', g: s => s.d.webLive, r: s => `${s.d.webLive} / 2 live <small style="color:#7A86A8">· ${F.n(s.d.webPts)} pts</small>`, grp: 'Progress criteria' },
@@ -116,6 +122,19 @@
     { k: 'gov', l: 'Governorate', t: 'cat', g: s => s.gov, r: s => s.gov },
     { k: 'reg', l: 'Register date', t: 'cat', g: s => F.d(s.reg), r: s => F.dy(s.reg) }
   ];
+  if (DECI) {
+    const base = COLS.filter(c => !['decision', 'gov', 'group', 'reg', 'pace'].includes(c.k));
+    const dec = COLS.find(c => c.k === 'decision'), pace = COLS.find(c => c.k === 'pace');
+    COLS.length = 0;
+    COLS.push(
+      { k: 'gender', l: 'Gender', t: 'cat', g: s => s.gender, r: s => s.gender },
+      { k: 'grade', l: 'Grade', t: 'cat', g: s => s.grade, r: s => s.grade },
+      { k: 'track', l: 'Track', t: 'cat', g: s => s.track, r: s => `<span class="trk">● ${s.track}</span>` },
+      { k: 'gov', l: 'Governorate', t: 'cat', g: s => s.gov, r: s => s.gov },
+      { ...pace, l: 'Progress', grp: '' },
+      ...base,
+      { ...dec, l: 'Status' });
+  }
   const COL = Object.fromEntries(COLS.map(c => [c.k, c]));
 
   /* ---------------- state ---------------- */
@@ -147,6 +166,7 @@
 
   /* ---------------- render ---------------- */
   function render() {
+    if (DECI) return renderDeci();
     const root = $('#app');
     const counts = { all: students.length, great: 0, improve: 0, risk: 0, warning: 0, revoked: 0 };
     students.forEach(s => { counts[s.d.month.status] = (counts[s.d.month.status] || 0) + 1; if (s.decision.type === 'warning') counts.warning++; if (s.decision.type === 'revoked') counts.revoked++; });
@@ -184,17 +204,17 @@ ${state.tab === 'students' ? `
     const selN = state.sel.size;
     const allSel = rows.length && rows.every(s => state.sel.has(s.id));
     panel.innerHTML = `
-<div class="toolbar"><button class="btn">★ Views ▾</button><input class="search" id="q" placeholder="Search name, ID or email" value="${esc(state.q)}">
+<div class="toolbar">${DECI ? '' : '<button class="btn">★ Views ▾</button>'}<input class="search" id="q" placeholder="${DECI ? 'Search' : 'Search name, ID or email'}" value="${esc(state.q)}">${DECI ? '<button class="fltbtn" id="fltBtn">⏷ Filter ▾</button>' : ''}
  ${fchips}
  ${Object.keys(state.filters).length ? '<button class="btn" id="clr">Clear filters</button>' : ''}
  <div class="r"><button class="btn" id="bulkBtn" ${selN ? '' : 'disabled'}>Bulk actions ▾</button><button class="btn" id="csv">⤓ Export</button></div></div>
 ${selN ? `<div class="selbar"><b>${selN}</b> student${selN > 1 ? 's' : ''} selected <button class="btn green" data-bulk="continue">✓ Continue</button><button class="btn amber" data-bulk="warning">⚠ Warning</button><button class="btn red" data-bulk="revoked">⛔ Revoke</button><button class="btn" id="unsel">Clear selection</button></div>` : ''}
 <div class="tblw"><table class="grid"><thead>
 <tr><th class="grp" colspan="3"></th>${groups.map(g => `<th class="grp" colspan="${g.n}">${g.g}</th>`).join('')}<th class="grp"></th></tr>
-<tr><th><input type="checkbox" id="selall" ${allSel ? 'checked' : ''}></th><th>#</th><th>Student ${sortMark('name')}<button class="fb" data-sortname>⇅</button></th>
+<tr><th><input type="checkbox" id="selall" ${allSel ? 'checked' : ''}></th>${DECI ? `<th>Student ID</th><th>Student name ${sortMark('name')}<button class="fb" data-sortname>⇅</button></th>` : `<th>#</th><th>Student ${sortMark('name')}<button class="fb" data-sortname>⇅</button></th>`}
 ${COLS.map(c => `<th class="${c.cls || ''}">${c.l} ${sortMark(c.k)}<button class="fb ${state.filters[c.k] ? 'on' : ''}" data-f="${c.k}" title="Filter & sort">▼</button></th>`).join('')}<th></th></tr></thead>
-<tbody>${rows.map((s, i) => `<tr class="${state.sel.has(s.id) ? 'sel' : ''}"><td><input type="checkbox" data-s="${s.id}" ${state.sel.has(s.id) ? 'checked' : ''}></td><td>${i + 1}</td>
-<td><span class="sid">🎓 ${s.id}</span><a class="sname" data-open="${s.id}">${esc(s.name)}</a></td>
+<tbody>${rows.map((s, i) => `<tr class="${state.sel.has(s.id) ? 'sel' : ''}" ${DECI ? `data-row="${s.id}"` : ''}><td><input type="checkbox" data-s="${s.id}" ${state.sel.has(s.id) ? 'checked' : ''}></td>${DECI ? `<td>${s.id}</td><td><span class="ava">${s.name.split(' ').map(x => x[0]).join('').slice(0, 2)}</span><a class="sname" data-open="${s.id}">${esc(s.name)}</a></td>` : `<td>${i + 1}</td>
+<td><span class="sid">🎓 ${s.id}</span><a class="sname" data-open="${s.id}">${esc(s.name)}</a></td>`}
 ${COLS.map(c => `<td class="${c.cls || ''}">${c.r(s)}</td>`).join('')}<td><button class="kebab" data-m="${s.id}">⋮</button></td></tr>`).join('') || `<tr><td colspan="${COLS.length + 4}" style="text-align:center;padding:40px;color:#7A86A8">No students match these filters</td></tr>`}</tbody></table></div>
 <div class="foot">1–${rows.length} of ${rows.length} items${rows.length !== students.length ? ` (filtered from ${students.length})` : ''}<span style="margin-left:auto">Page 1 of 1</span></div>`;
     $('#q').oninput = e => { state.q = e.target.value; const pos = e.target.selectionStart; renderTable(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
@@ -210,6 +230,11 @@ ${COLS.map(c => `<td class="${c.cls || ''}">${c.r(s)}</td>`).join('')}<td><butto
     if ($('#unsel')) $('#unsel').onclick = () => { state.sel.clear(); renderTable(); };
     $('#bulkBtn').onclick = e => { e.stopPropagation(); if (!state.sel.size) return; menu(e.target, [['✓ Continue', () => decide([...state.sel].map(byId), 'continue')], ['⚠ Send warning', () => decide([...state.sel].map(byId), 'warning')], ['⛔ Revoke', () => decide([...state.sel].map(byId), 'revoked')], null, ['📄 Send progress report', () => toast(`Report sent to ${state.sel.size} student(s) (demo).`)]]); };
     $('#csv').onclick = () => exportCSV(rows);
+    if (DECI) {
+      $$('[data-row]').forEach(tr => tr.onclick = e => { if (e.target.closest('input,button,a')) return; openReport(byId(tr.dataset.row)); });
+      $('#fltBtn').onclick = e => { e.stopPropagation(); const btn = e.currentTarget; menu(btn, COLS.map(c => [`${state.filters[c.k] ? '● ' : ''}${c.l}`, () => filterPop(btn, c.k)])); };
+      const sub = $('#subcount'); if (sub) sub.textContent = `${rows.length} student${rows.length === 1 ? '' : 's'} match the current filters · click a row for the full profile`;
+    }
   }
   const byId = id => students.find(s => s.id === id);
   function badgeChip(f) {
@@ -240,7 +265,7 @@ ${S.BADGES.map(b => `<label data-v="${b.name}"><input type="checkbox" value="${b
       body = `<input class="inp" placeholder="Search values" id="fs"><div class="list">${`<label><input type="checkbox" id="fall" ${!f ? 'checked' : ''}> <b>(Select all)</b></label>`}${keys.map(v => `<label data-v="${esc(v)}"><input type="checkbox" value="${esc(v)}" ${!f || f.vals.includes(v) ? 'checked' : ''}> ${esc(v)}<small>${vals[v]}</small></label>`).join('')}</div>`;
     } else {
       body = `<select id="fop"><option value="gte">Greater than or equal (≥)</option><option value="lte">Less than or equal (≤)</option><option value="between">Between</option><option value="eq">Equals</option></select><div class="row2"><input class="inp" id="fa" type="number" placeholder="Value" value="${f ? f.a : ''}"><input class="inp" id="fbv" type="number" placeholder="and" value="${f && f.b != null ? f.b : ''}"></div>
-<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px">${(k === 'total' ? [['≥ 20', 'gte', 20], ['< 10', 'lte', 9.99]] : k === 'web' || k === 'badges' || k === 'warnings' ? [['= 0', 'eq', 0], ['≥ 1', 'gte', 1], ['≥ 2', 'gte', 2]] : [['< 70%', 'lte', 69], ['70–89%', 'between', 70, 89], ['≥ 90%', 'gte', 90]]).map(q => `<button class="btn" style="padding:3px 8px;font-size:12px" data-q='${JSON.stringify(q)}'>${q[0]}</button>`).join('')}</div>`;
+<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px">${(k === 'week' ? [['On time', 'gte', cw], ['1+ behind', 'lte', cw - 1], ['3+ behind', 'lte', cw - 3]] : k === 'total' ? [['≥ 20', 'gte', 20], ['< 10', 'lte', 9.99]] : k === 'web' || k === 'badges' || k === 'warnings' ? [['= 0', 'eq', 0], ['≥ 1', 'gte', 1], ['≥ 2', 'gte', 2]] : [['< 70%', 'lte', 69], ['70–89%', 'between', 70, 89], ['≥ 90%', 'gte', 90]]).map(q => `<button class="btn" style="padding:3px 8px;font-size:12px" data-q='${JSON.stringify(q)}'>${q[0]}</button>`).join('')}</div>`;
     }
     p.innerHTML = `<div class="srow"><button data-sd="1">${c.t === 'cat' ? 'Sort A → Z ▲' : c.t === 'badge' ? 'Fewest first ▲' : 'Low → High ▲'}</button><button data-sd="-1">${c.t === 'cat' ? 'Sort Z → A ▼' : c.t === 'badge' ? 'Most first ▼' : 'High → Low ▼'}</button></div>${body}<div class="acts"><button class="btn" id="fclear">Clear</button><button class="btn pri" id="fok">Apply</button></div>`;
     document.body.appendChild(p);
@@ -271,7 +296,7 @@ ${S.BADGES.map(b => `<label data-v="${b.name}"><input type="checkbox" value="${b
     m.style.top = (r.bottom + 4) + 'px'; m.style.left = Math.max(10, r.right - 220) + 'px';
     items.forEach(it => { if (!it) { m.appendChild(document.createElement('hr')); return; } const b = document.createElement('button'); b.innerHTML = it[0]; b.onclick = () => { closePops(); it[1](); }; m.appendChild(b); });
     document.body.appendChild(m);
-    const mr = m.getBoundingClientRect(); if (mr.bottom > window.innerHeight) m.style.top = (r.top - mr.height - 4) + 'px';
+    const mr = m.getBoundingClientRect(); if (mr.bottom > window.innerHeight) m.style.top = Math.max(10, r.top - mr.height - 4) + 'px';
   }
   function rowMenu(b, s) { menu(b, [['📄 View full report', () => openReport(s)], ['👁 Open student view', () => { const k = ['good', 'bad', 'revoked'].find(x => P3[x].id === s.id); window.open('../selfpaced-student-v2/app.html?s=' + (k || (s.decision.type === 'revoked' ? 'revoked' : s.d.month.status === 'risk' ? 'bad' : 'good')), '_blank'); }], null, ['✓ Continue', () => decide([s], 'continue')], ['⚠ Send warning', () => decide([s], 'warning')], ['⛔ Revoke', () => decide([s], 'revoked')]]); }
 
@@ -342,9 +367,59 @@ ${type === 'revoked' ? `<div style="background:#FFF6F6;border:1px solid #F5C2C2;
       const m = modal(`<div style="display:flex;gap:14px;align-items:center">${S.badgeSVG(b.id, { size: 70 })}<div><h3>${b.name}</h3><div style="color:#7A86A8">${b.desc}</div><div style="margin-top:6px"><span class="tag great nodot">${hs.length} students (${Math.round(100 * hs.length / N)}%)</span></div></div></div>
 <ul class="lb" style="margin-top:14px;max-height:340px;overflow:auto">${hs.map(s => `<li><b>${esc(s.name)}</b><span style="color:#7A86A8;font-size:12px">${s.id}</span><span class="r">Earned ${F.d(new Date(s.badges.find(x => x.id === b.id).date))}</span></li>`).join('') || '<li style="color:#7A86A8">No students yet</li>'}</ul>
 <div style="text-align:right;margin-top:12px"><button class="btn pri" id="fb">Filter students table</button></div>`);
-      $('#fb', m).onclick = () => { m.remove(); state.filters.badges = { type: 'badge', ids: [b.id], mode: 'any', none: false, min: 0 }; state.tab = 'students'; render(); };
+      $('#fb', m).onclick = () => { m.remove(); state.filters.badges = { type: 'badge', ids: [b.id], mode: 'any', none: false, min: 0 }; state.tab = 'students'; if (DECI) location.hash = 'students'; render(); };
     });
   }
+
+  /* ---------------- DECI dashboard variant ---------------- */
+  function renderDeci() {
+    const page = state.tab = (location.hash.slice(1) || 'students');
+    $$('.dnav a').forEach(a => a.classList.toggle('on', a.dataset.p === page));
+    const root = $('#app');
+    const counts = { great: 0, improve: 0, risk: 0, warning: 0, revoked: 0 };
+    students.forEach(s => { counts[s.d.month.status] = (counts[s.d.month.status] || 0) + 1; if (s.decision.type !== 'continue') counts[s.decision.type]++; });
+    const kpis = `<div class="kpis">
+ <div class="kpi" data-k="all"><span>All students</span><b>${students.length}</b><small>Week ${cw} · Month ${S.currentMonth()}</small></div>
+ <div class="kpi" data-k="great"><span><i class="d" style="background:#12A05C"></i>Great this month</span><b>${counts.great}</b><small>90%+</small></div>
+ <div class="kpi" data-k="improve"><span><i class="d" style="background:#F2B01E"></i>Needs improvement</span><b>${counts.improve}</b><small>70 – 89%</small></div>
+ <div class="kpi" data-k="risk"><span><i class="d" style="background:#E23B3B"></i>At risk this month</span><b>${counts.risk}</b><small>below 70%</small></div>
+ <div class="kpi" data-k="warning"><span>⚠️ Under warning</span><b>${counts.warning}</b><small>status = Warning</small></div>
+ <div class="kpi" data-k="revoked"><span>⛔ Revoked</span><b>${counts.revoked}</b><small>7-day help-desk access</small></div></div>`;
+    const kpiClicks = () => $$('.kpi').forEach(k => k.onclick = () => {
+      state.filters = {}; const v = k.dataset.k;
+      if (['great', 'improve', 'risk'].includes(v)) state.filters.mstatus = { type: 'cat', vals: [ST_TXT[v]] };
+      if (v === 'warning' || v === 'revoked') state.filters.decision = { type: 'cat', vals: [DEC[v]] };
+      if (location.hash !== '#students') location.hash = 'students'; else renderTable();
+    });
+    if (page === 'students') {
+      root.innerHTML = `<h2 class="dh">Students</h2><p class="dsub" id="subcount"></p>${kpis}<div class="panel dpanel" id="tblpanel"></div>`;
+      kpiClicks(); renderTable();
+    } else if (page === 'dashboard') {
+      root.innerHTML = `<h2 class="dh">Dashboard</h2><p class="dsub">${P.cohort} · ${P.name} ${P.level} · Week ${cw} of 20</p>${kpis}
+<div class="two"><div class="panel p"><h3>Month ${S.currentMonth()} status by governorate</h3>${govTable()}</div><div class="panel p"><h3>Weekly progress — where students are</h3>${weekDist()}</div></div>
+<h3 class="dh" style="font-size:18px;margin-top:6px">Badges</h3><div id="bdash"></div>`;
+      kpiClicks(); renderBadges();
+    } else if (page === 'support') {
+      const tk = [['T-21877', 'Youssef Adel', 'Video won’t play', 'Open', '8 Dec'], ['T-22014', 'Omar Khaled', 'Appeal revocation decision', 'Open', '11 Dec'], ['T-21950', 'Nour Fathy', 'Exam room access', 'In progress', '10 Dec'], ['T-21802', 'Ali Saeed', 'Week locked — finished but not unlocking', 'In progress', '7 Dec'], ['T-20431', 'Mariam Hassan', 'Quiz not submitting', 'Resolved', '3 Nov']];
+      root.innerHTML = `<h2 class="dh">Customer Support</h2><p class="dsub">Tickets from self-learning students</p><div class="panel dpanel"><table class="grid" style="min-width:0"><thead><tr><th>Ticket</th><th>Student</th><th>Category</th><th>Created</th><th>Status</th></tr></thead><tbody>${tk.map(t => `<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}${t[2].startsWith('Appeal') ? ' <span class="tag revoked nodot">Revoke appeal</span>' : ''}</td><td>${t[4]}</td><td><span class="tag ${t[3] === 'Resolved' ? 'continue' : t[3] === 'Open' ? 'pending' : 'warning'}">${t[3]}</span></td></tr>`).join('')}</tbody></table></div>`;
+    } else if (page === 'reports') {
+      const sent = students.filter(s => s.decision.type !== 'continue');
+      root.innerHTML = `<h2 class="dh">Reports</h2><p class="dsub">Progress reports sent to students with a warning or revoke decision</p>
+<div class="panel dpanel"><div class="toolbar"><button class="btn pri" id="mrep">⤓ Export monthly progress report</button></div><table class="grid" style="min-width:0"><thead><tr><th>Student ID</th><th>Student name</th><th>Decision</th><th>Date</th><th>Reasons</th><th></th></tr></thead><tbody>${sent.map(s => `<tr><td>${s.id}</td><td>${esc(s.name)}</td><td><span class="tag ${s.decision.type}">${DEC[s.decision.type]}</span></td><td>${s.decision.date ? F.dy(new Date(s.decision.date)) : '—'}</td><td style="white-space:normal;max-width:420px;font-size:12.5px;color:#5B6789">${esc((s.decision.reasons || [])[0] || '')}${(s.decision.reasons || []).length > 1 ? ` +${s.decision.reasons.length - 1} more` : ''}</td><td><button class="btn" data-open="${s.id}">View report</button></td></tr>`).join('')}</tbody></table></div>`;
+      $$('[data-open]').forEach(b => b.onclick = () => openReport(byId(b.dataset.open)));
+      $('#mrep').onclick = () => toast('Monthly progress report exported (demo).');
+    }
+  }
+  function govTable() {
+    const g = {}; students.forEach(s => { g[s.gov] = g[s.gov] || { great: 0, improve: 0, risk: 0, n: 0 }; g[s.gov][s.d.month.status] = (g[s.gov][s.d.month.status] || 0) + 1; g[s.gov].n++; });
+    return `<ul class="lb">${Object.entries(g).sort((a, b) => b[1].n - a[1].n).slice(0, 7).map(([k, v]) => `<li><b style="width:110px">${k}</b><span class="stack">${['great', 'improve', 'risk'].map(x => `<i class="${x}" style="flex:${v[x] || 0}"></i>`).join('')}</span><span class="r">${v.n}</span></li>`).join('')}</ul>`;
+  }
+  function weekDist() {
+    const c = {}; students.forEach(s => { const b = cw - s.d.frontier; const k = b === 0 ? 'On time' : b === 1 ? '1 week behind' : b <= 3 ? '2–3 weeks behind' : '4+ weeks behind'; c[k] = (c[k] || 0) + 1; });
+    const keys = ['On time', '1 week behind', '2–3 weeks behind', '4+ weeks behind'], mx = Math.max(...keys.map(k => c[k] || 0), 1);
+    return `<div class="dist">${keys.map((k, i) => `<div><b>${c[k] || 0}</b><i style="height:${110 * (c[k] || 0) / mx}px;background:${['#12A05C', '#F2B01E', '#FF8A1F', '#E23B3B'][i]}"></i>${k}</div>`).join('')}</div><p style="font-size:12px;color:#7A86A8;margin:8px 0 0">Weeks unlock one at a time, so a student stays on a week until it is finished.</p>`;
+  }
+  if (DECI) window.addEventListener('hashchange', () => { state.sel.clear(); render(); });
 
   render();
 })();

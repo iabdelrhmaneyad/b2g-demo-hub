@@ -92,7 +92,7 @@ table.grid td.n { text-align: right; font-variant-numeric: tabular-nums; }
 .pop input.inp, .pop select { width: 100%; border: 1px solid #C9D7EE; border-radius: 8px; padding: 6px 8px; font-family: inherit; font-size: 13px; }
 .pop .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
 .pop .acts { display: flex; justify-content: space-between; margin-top: 6px; }
-.menu { position: fixed; z-index: 60; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 36px rgba(22, 33, 91, .16); padding: 6px; min-width: 200px; }
+.menu { max-height: 70vh; overflow: auto; position: fixed; z-index: 60; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 36px rgba(22, 33, 91, .16); padding: 6px; min-width: 200px; }
 .menu button { display: flex; width: 100%; border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: 8px; gap: 8px; font-size: 13.5px; color: var(--ink); }
 .menu button:hover { background: #F3F6FB; }
 .menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }

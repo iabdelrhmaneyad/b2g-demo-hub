@@ -1,0 +1,39 @@
+/* DECI dashboard look (deci.ischooltech.com/dashboard) on top of the admin styles */
+body { background: #F4F8FD; }
+.dside { position: fixed; inset: 0 auto 0 0; width: 264px; background: #fff; border-right: 1px solid #E6ECF5; padding: 22px 16px; }
+.dside .logos { display: flex; align-items: flex-start; justify-content: space-between; padding: 0 12px 0 12px; }
+.dside .logos > div { display: flex; flex-direction: column; gap: 6px; }
+.dside .logos img.mcit { height: 70px; object-fit: contain; object-position: left; }
+.dside .logos img.deci { height: 78px; object-fit: contain; object-position: left; }
+.dside .collapse { color: #7A86A8; margin-top: 60px; font-size: 20px; }
+.dside .cap { font-size: 11.5px; letter-spacing: .1em; color: #7A86A8; font-weight: 700; margin: 26px 12px 10px; }
+.dnav a { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 10px; color: #3B4775; text-decoration: none; font-size: 15px; margin-bottom: 4px; }
+.dnav a:hover { background: #F3F7FD; }
+.dnav a.on { background: #056FEC; color: #fff; font-weight: 600; }
+.dnav a svg { width: 18px; height: 18px; flex-shrink: 0; }
+.dnav .slpmini { margin: 22px 12px 0; padding: 12px; border: 1px dashed #CFE0FA; border-radius: 12px; font-size: 12px; color: #5B6789; }
+.main.dmain { margin-left: 264px; }
+.dtop { height: 56px; background: #fff; border-radius: 0 0 28px 28px; display: flex; align-items: center; gap: 12px; padding: 0 30px; margin: 0 10px; position: sticky; top: 0; z-index: 30; }
+.dtop .bell { color: #056FEC; font-size: 18px; }
+.dtop .uav { width: 36px; height: 36px; border-radius: 50%; background: #056FEC; display: grid; place-items: center; color: #fff; font-weight: 800; }
+.dtop b { color: #056FEC; font-weight: 500; font-size: 16px; }
+.dtop .r { margin-left: auto; color: #7A86A8; font-size: 12.5px; }
+.wrap { padding: 26px 28px 60px; }
+.dh { font-size: 21px; font-weight: 600; color: #16215B; margin: 10px 0 4px; }
+.dsub { color: #7A86A8; margin: 0 0 18px; font-size: 14px; }
+.dpanel { border-radius: 16px; border: 1px solid #E6ECF5; }
+.dpanel .toolbar { padding: 14px 16px; }
+.dpanel .search { width: 450px; height: 50px; border-radius: 14px; border: 1px solid #C9D7EE; padding-left: 44px; font-size: 15px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A86A8' stroke-width='2.2'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") 14px center/20px no-repeat; }
+.fltbtn { border: 0; background: none; color: #056FEC; font-size: 16px; font-weight: 500; padding: 8px 10px; }
+table.grid th { text-transform: uppercase; font-size: 13.5px; color: #16215B; font-weight: 500; padding: 18px 12px; letter-spacing: .01em; }
+table.grid th.grp { text-transform: uppercase; font-size: 11px; padding: 6px; }
+table.grid thead tr:nth-child(2) th { top: 27px; }
+table.grid td { padding: 18px 12px; font-size: 14px; color: #16215B; }
+table.grid tr[data-row] { cursor: pointer; }
+.ava { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #056FEC; color: #fff; font-weight: 700; font-size: 12.5px; margin-right: 8px; vertical-align: middle; }
+.sname { display: inline; color: #16215B; }
+.trk { color: #16215B; } .trk::first-letter { color: #056FEC; }
+.kpis { margin-bottom: 18px; }
+.stack { display: flex; flex: 1; height: 10px; border-radius: 6px; overflow: hidden; background: #EEF2F8; }
+.stack i.great { background: #12A05C; } .stack i.improve { background: #F2B01E; } .stack i.risk { background: #E23B3B; }
+.demo-back a + a { margin-left: 8px; }
