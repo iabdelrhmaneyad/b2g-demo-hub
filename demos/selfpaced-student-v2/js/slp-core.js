@@ -240,36 +240,49 @@
     };
   }
 
+  // a month's window runs from its first week to the next month's first week, so it holds that month's webinar, exam and freeze
+  function monthWindow(m) { return [monthStart(m), m < 5 ? monthStart(m + 1) : D(2027, 9, 1)]; }
+  const WEB_PCT = { live: 100, rec: 75, late: 50, missed: 0 };
   function monthStats(raw, m, at) {
     at = at || now();
     const cw = currentWeek(at);
     const weeks = [1, 2, 3, 4].map(k => (m - 1) * 4 + k).filter(n => n <= cw);
     if (!weeks.length) return null;
-    // the current week counts only if any work was done on it
-    // only weeks whose deadline has passed count; in a month's first week, use that week's activity
-    let counted = weeks.filter(n => n < cw);
-    if (!counted.length) return { m, weeks, videos: 0, reading: 0, quizzes: 0, score: 0, status: 'pending', done: false, lock: monthLock(m), locked: monthLock(m) < at, empty: true };
-    const base = counted.length || 1;
+    const [a, b] = monthWindow(m);
+    // webinars and exams that belong to this month (held or still to come)
+    const webs = PROGRAM.webinars.map((w, i) => ({ ...w, i })).filter(w => w.at >= a && w.at < b).map(w => {
+      const held = w.at.getTime() + w.mins * 6e4 < at.getTime(), st = raw.webinars[w.i] || 'missed';
+      return { n: w.n, at: w.at, held, status: held ? st : 'upcoming', pct: held ? WEB_PCT[st] : null };
+    });
+    const exs = PROGRAM.exams.map((e, i) => ({ ...e, i })).filter(e => e.at >= a && e.at < b).map(e => {
+      const held = e.at.getTime() + e.mins * 6e4 < at.getTime(), v = raw.exams[e.i];
+      return { n: e.n, title: e.title, at: e.at, tbc: e.tbc, held, status: held ? (typeof v === 'number' ? 'done' : 'missed') : 'upcoming', pct: held ? (typeof v === 'number' ? v : 0) : null };
+    });
+    // only weeks whose deadline has passed count
+    const counted = weeks.filter(n => n < cw);
+    const base = { m, weeks, webs, exs, done: m < currentMonth(at), lock: monthLock(m), locked: monthLock(m) < at };
+    if (!counted.length) return { ...base, videos: 0, reading: 0, quizzes: 0, score: 0, status: 'pending', empty: true };
     let v = 0, r = 0, q = 0;
     counted.forEach(n => { const w = raw.weeks[n - 1] || {}; v += w.v || 0; r += w.r || 0; q += w.q == null ? 0 : w.q; });
-    const videos = 100 * v / base, reading = 100 * r / base, quizzes = q / base;
-    const score = (videos + reading + quizzes) / 3;
+    const videos = 100 * v / counted.length, reading = 100 * r / counted.length, quizzes = q / counted.length;
+    // monthly % = average of every part that is due: videos, reading, quizzes + this month's held webinar and exam
+    const parts = [videos, reading, quizzes, ...webs.filter(w => w.held).map(w => w.pct), ...exs.filter(e => e.held).map(e => e.pct)];
+    const score = parts.reduce((x, y) => x + y, 0) / parts.length;
     const status = score >= 90 ? 'great' : score >= 70 ? 'improve' : 'risk';
-    const done = m < currentMonth(at);
-    return { m, weeks, videos, reading, quizzes, score, status, done, lock: monthLock(m), locked: monthLock(m) < at };
+    return { ...base, videos, reading, quizzes, score, status };
   }
 
   /* points earned / released inside one month (lessons, reading, quizzes + webinars and exams held that month) */
   function monthPoints(raw, m, at) {
     at = at || now();
-    const cw = currentWeek(at), ms = monthStart(m), me = monthEnd(m);
+    const cw = currentWeek(at); const [ms, me] = monthWindow(m);
     let earned = 0, avail = 0;
     for (let n = (m - 1) * 4 + 1; n <= Math.min(m * 4, cw); n++) {
       const w = raw.weeks[n - 1] || {};
       earned += (w.v || 0) * .5 + (w.r || 0) * .5 + (w.q == null ? 0 : .5 * w.q / 100); avail += 1.5;
     }
-    PROGRAM.webinars.forEach((wb, i) => { if (wb.at >= ms && wb.at <= me && wb.at < at) { avail += 2; earned += WEB_PTS[raw.webinars[i]] || 0; } });
-    PROGRAM.exams.forEach((ex, i) => { if (ex.at >= ms && ex.at <= me && ex.at < at) { avail += 10 / 3; const v = raw.exams[i]; if (typeof v === 'number') earned += (10 / 3) * v / 100; } });
+    PROGRAM.webinars.forEach((wb, i) => { if (wb.at >= ms && wb.at < me && wb.at < at) { avail += 2; earned += WEB_PTS[raw.webinars[i]] || 0; } });
+    PROGRAM.exams.forEach((ex, i) => { if (ex.at >= ms && ex.at < me && ex.at < at) { avail += 10 / 3; const v = raw.exams[i]; if (typeof v === 'number') earned += (10 / 3) * v / 100; } });
     const bonus = Math.min(2, (raw.bonus || []).filter(b => b.month === m).reduce((a, b) => a + b.pts, 0));
     return { earned, avail, bonus };
   }
@@ -308,7 +321,7 @@
     const decTxt = { continue: 'Active · Continue', warning: 'Active · Warning', revoked: 'Revoked' }[dec.type];
     const cw = currentWeek(at);
     const rows = sc.cats.map(c => `<tr><td>${c.label}<small>${c.rule}</small></td><td class="num">${fmt.n(c.earned, 2)}</td><td class="num">${fmt.n(c.avail, 2)}</td><td class="num">10</td><td>${bar(c.avail ? 100 * c.earned / c.avail : 0, statusCls(c.avail ? 100 * c.earned / c.avail : 100))}</td></tr>`).join('');
-    const mrows = months.map(m => `<tr><td><b>${monthLabel(m.m)}</b><small>${monthRange(m.m)}${m.done ? '' : ' · in progress'}</small></td><td class="num">${Math.round(m.videos)}%</td><td class="num">${Math.round(m.reading)}%</td><td class="num">${Math.round(m.quizzes)}%</td><td><span class="rp-pill ${m.status}">${STATUS_TXT[m.status]} · ${Math.round(m.score)}%</span></td></tr>`).join('');
+    const mrows = months.map(m => `<tr><td><b>${monthLabel(m.m)}</b><small>${monthRange(m.m)}${m.done ? '' : ' · in progress'}</small></td><td class="num">${Math.round(m.videos)}%</td><td class="num">${Math.round(m.reading)}%</td><td class="num">${Math.round(m.quizzes)}%</td><td>${[...m.webs.filter(w => w.held).map(w => 'Webinar ' + w.n + ': ' + w.pct + '%'), ...m.exs.filter(e => e.held).map(e => e.title + ': ' + (e.status === 'missed' ? 'absent' : e.pct + '%'))].join('<br>') || '—'}</td><td><span class="rp-pill ${m.status}">${STATUS_TXT[m.status]} · ${Math.round(m.score)}%</span></td></tr>`).join('');
     const wrows = PROGRAM.webinars.filter(w => w.at < at).map((w, i) => {
       const s = st.webinars[i] || 'missed';
       const t = { live: 'Attended live', rec: 'Recording ≤ 7 days', late: 'Recording (late)', missed: 'Missed' }[s];
@@ -345,7 +358,7 @@ ${dec.note ? `<p class="rp-note"><b>Note from the program team:</b> ${esc(dec.no
 ${decisionBlock}
 <section class="rp-sec"><h3>Score breakdown</h3><table class="rp-table"><thead><tr><th>Category</th><th class="num">Earned</th><th class="num">Available so far</th><th class="num">Max</th><th>Of available</th></tr></thead><tbody>${rows}
 <tr class="tot"><td>Bonus points</td><td class="num">${fmt.n(sc.bonus, 2)}</td><td class="num">—</td><td class="num">10</td><td></td></tr></tbody></table></section>
-<section class="rp-sec"><h3>Monthly progress</h3><table class="rp-table"><thead><tr><th>Month</th><th class="num">Videos</th><th class="num">Reading</th><th class="num">Quizzes</th><th>Status</th></tr></thead><tbody>${mrows}</tbody></table></section>
+<section class="rp-sec"><h3>Monthly progress</h3><table class="rp-table"><thead><tr><th>Month</th><th class="num">Videos</th><th class="num">Reading</th><th class="num">Quizzes</th><th>Webinar / exam</th><th>Status</th></tr></thead><tbody>${mrows}</tbody></table></section>
 <div class="rp-two"><section class="rp-sec"><h3>Live webinars</h3><table class="rp-table"><tbody>${wrows}</tbody></table></section>
 <section class="rp-sec"><h3>Exams</h3><table class="rp-table"><tbody>${erows}</tbody></table></section></div>
 <section class="rp-sec"><h3>Badges earned</h3><div class="rp-badges">${earned.map(b => `<figure>${badgeSVG(b.id, { size: 44 })}<figcaption>${b.name}</figcaption></figure>`).join('') || '<p class="muted">No badges earned yet.</p>'}</div></section>
