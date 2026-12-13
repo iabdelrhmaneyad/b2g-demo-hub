@@ -14,7 +14,7 @@ Built with a **100% client-side architecture**, all demos run directly in the br
 
 ---
 
-## 📂 Included Systems & Demos (11 Projects)
+## 📂 Included Systems & Demos (15 Projects)
 
 | # | Project | Directory | Description | Live Demo |
 |---|---------|-----------|-------------|-----------|
@@ -32,6 +32,7 @@ Built with a **100% client-side architecture**, all demos run directly in the br
 | 12 | **DECI Self-paced – Student Account** | `demos/selfpaced-student/` | Full offline copy of the DECI self-paced student platform: dashboard, weekly lessons (video, reading materials, knowledge checks), learning map, webinars, projects, community, help desk and profile. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-student/index.html) |
 | 13 | **DECI Self-Learning – Student V2** | `demos/selfpaced-student-v2/` | New SLP journey: months, monthly progress, 70-point score, 16 badges, webinars timeline, timed exams, revoked flow. Good / at-risk / revoked students. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-student-v2/index.html) |
 | 14 | **DECI Self-Learning – Admin** | `demos/selfpaced-admin/` | Students management with all progress criteria, Excel-style filters, bulk continue/warning/revoke, revoke report and badges dashboard. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-admin/index.html) |
+| 15 | **Startup Teen – Dubai CommerCity Edition** | `demos/startup-teen-dcc/` | Landing page for the 2026–2027 Dubai Edition with the original animated hero, UAE content, round timeline, competition stages and a 5-step registration form (UAE ID / mobile validation, saved drafts, review step). | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/startup-teen-dcc/index.html) |
 
 ---
 
