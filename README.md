@@ -14,7 +14,7 @@ Built with a **100% client-side architecture**, all demos run directly in the br
 
 ---
 
-## 📂 Included Systems & Demos (11 Projects)
+## 📂 Included Systems & Demos (21 Projects)
 
 | # | Project | Directory | Description | Live Demo |
 |---|---------|-----------|-------------|-----------|
@@ -34,6 +34,7 @@ Built with a **100% client-side architecture**, all demos run directly in the br
 | 14 | **DECI Self-Learning – Admin** | `demos/selfpaced-admin/` | Students management with all progress criteria, Excel-style filters, bulk continue/warning/revoke, revoke report and badges dashboard. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-admin/index.html) |
 | 15 | **DECI Self-Learning – DECI Dashboard** | `demos/selfpaced-deci-dashboard/` | Admin features in the DECI analytics dashboard style: students table, filters, bulk decisions, revoke reports, badges dashboard. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/selfpaced-deci-dashboard/index.html) |
 | 16 | **Startup Teen – Dubai CommerCity Edition** | `demos/startup-teen-dcc/` | Landing page for the 2026–2027 Dubai Edition with the original animated hero, UAE content, round timeline, competition stages and a 5-step registration form (UAE ID / mobile validation, saved drafts, review step). | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/startup-teen-dcc/index.html) |
+| 17 | **CS iSchool Connect** | `demos/cs-ischool-connect/` | Customer support insights dashboard for chats and tickets, department filters, response and resolution metrics, and CSV exports. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/cs-ischool-connect/index.html) |
 
 ---
 
