@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insights · Overall</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f7fb;--card:#fff;--line:#e6ebf2;--line2:#eef2f7;--ink:#0f1b33;--muted:#667085;--faint:#98a2b3;--blue:#1769ff;--blue2:#eaf1ff;--orange:#f97316;--or2:#fff1e6;--red:#e5484d;--red2:#fdecec;--green:#12a150;--green2:#e6f6ec;--amber:#c27803;--amber2:#fdf3e1;--purple:#7c5cff;--pu2:#f0ecff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.deptSwitch,.deptHeading,.deptLabel,.deptCount{display:flex;align-items:center}
+.deptSwitch,.deptHeading{flex-wrap:wrap;gap:10px}
+.deptHeading{justify-content:space-between;margin-bottom:12px}
+.deptLabel{font-size:14px;font-weight:600;color:var(--ink)}
+.deptSwitch[data-place=top] .deptLabel{font-size:12px;color:var(--muted);font-weight:500}
+.deptSwitch[data-place=top]{gap:8px}
+.deptCount{gap:3px;font-variant-numeric:tabular-nums}
+.deptSection{scroll-margin-top:138px}
+.deptSection .tbar{margin-top:0}
+@media(max-width:760px){.deptSection{scroll-margin-top:196px}.deptSwitch[data-place=top]{width:100%}.deptSwitch .pills button{padding:6px 9px}}
+</style>
+
+<script src="../../assets/js/gate.js"></script>
+</head>
+<body>
+<style>
+.nav{width:82px;background:linear-gradient(180deg,#0d2257,#0a1a3e);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;align-items:center;padding:14px 0 10px;gap:2px;z-index:40;overflow-y:auto}
+.nav .logo{width:38px;height:38px;border-radius:50%;background:var(--blue);display:grid;place-items:center;margin-bottom:8px;flex:none}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#b6c1dc;font-size:9.5px;text-decoration:none;padding:7px 2px;width:72px;border-radius:10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.nav a.on{background:rgba(23,105,255,.2);color:#6aa0ff;box-shadow:inset 3px 0 0 #3b82ff}
+.nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav .sp{flex:1}
+.nav .av{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px;flex:none}
+.main{margin-left:82px}
+.top{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 20px;position:sticky;top:0;z-index:30}
+.org{display:flex;align-items:center;gap:8px;border:1.5px solid #c9dafc;border-radius:12px;padding:7px 12px;font-weight:500;font-size:13.5px}
+.org i{width:22px;height:22px;border-radius:50%;background:var(--blue);display:inline-block}
+.chipb{border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:11.5px;background:#fff;display:flex;gap:6px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.tsearch{margin-left:auto;width:min(420px,32vw);display:flex;align-items:center;gap:8px;background:#f4f6fa;border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--muted)}
+.tsearch input{border:0;background:none;outline:none;flex:1;font-size:12.5px}
+kbd{font:600 10px Poppins;background:#e9edf3;border-radius:6px;padding:2px 6px;color:#475467}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ph{padding:14px 24px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:baseline;gap:12px}
+.ph h1{font-size:16px;margin:0;font-weight:600}.ph span{color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:60px;z-index:25}
+.pills{display:inline-flex;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.pills button{border:0;background:none;padding:6px 11px;border-radius:999px;font-size:12px;color:#344054;cursor:pointer;white-space:nowrap}
+.pills button:hover{background:#f2f5fa}
+.pills button.on{background:var(--blue);color:#fff}
+.pills.or button.on{background:var(--orange)}
+.sel{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;font-size:12px;min-width:150px;cursor:pointer}
+.sel:focus,.inp:focus{outline:2px solid #b8cfff;outline-offset:1px}
+.inp{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;font-size:12.5px}
+.content{padding:18px 24px 60px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:14.5px;margin:0;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 small{font-weight:400;color:var(--muted);font-size:11.5px}
+.new{background:var(--or2);color:var(--orange);font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px}
+.muted{color:var(--muted)}.faint{color:var(--faint)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.g2,.g4,.g5{grid-template-columns:minmax(0,1fr)}.nav{display:none}.main{margin-left:0}.tsearch{display:none}}
+.kg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:14px}
+.kpi{cursor:pointer;border-radius:8px;padding:5px 7px;margin:-5px -7px;position:relative;transition:background .12s}
+.kpi:hover{background:var(--blue2)}
+.kpi .l{font-size:11.5px;color:var(--muted);display:flex;gap:4px;align-items:center}
+.kpi .s{font-size:9.5px;color:var(--faint)}
+.kpi .v{font-size:19px;font-weight:600;letter-spacing:-.2px}
+.kpi:hover .v{color:var(--blue)}
+.kpi::after{content:"View chats →";position:absolute;right:7px;top:6px;font-size:10px;color:var(--blue);opacity:0}
+.tk .kpi::after{content:"View tickets →"}
+.kpi:hover::after{opacity:1}
+.inner{border:1px solid var(--line);border-radius:12px;padding:16px}
+.inner h3{margin:0;font-size:13.5px;font-weight:600}
+.hint{display:inline-flex;gap:6px;align-items:center;font-size:11.5px;color:var(--blue);background:var(--blue2);border-radius:999px;padding:3px 10px}
+.note{font-size:11.5px;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+.t th{font-size:11.5px;color:var(--muted);font-weight:500;text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none;background:#fff;position:sticky;top:0}
+.t th:hover{color:var(--ink)}.t th.on{color:var(--blue)}
+.t td{padding:9px 12px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
+.t th:first-child,.t td:first-child,.t .lft{text-align:left}
+#rptTable .t td,#rptTable .t th{text-align:left}
+.t tr:hover td{background:#fafbfe}
+.t td.c{cursor:pointer}.t td.c:hover{color:var(--blue);text-decoration:underline}
+.t tr.row{cursor:pointer}
+.t tfoot td{font-weight:600;border-top:1px solid var(--line);background:#fafbfd}
+.hot{color:var(--red)!important;font-weight:500}
+.b{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:500;white-space:nowrap}
+.b.Solved,.b.Resolved,.b.ok{background:var(--green2);color:var(--green)}
+.b.Closed{background:#eef1f5;color:#475467}
+.b.Abandoned,.b.miss{background:var(--red2);color:var(--red)}
+.b.Unresolved,.b.Pending,.b.prog{background:var(--amber2);color:var(--amber)}
+.b.Open,.b.Waiting{background:var(--blue2);color:var(--blue)}
+.b.xf{background:var(--pu2);color:var(--purple)}
+.lnk{color:var(--blue);cursor:pointer;background:none;border:0;padding:0;font-size:12px}
+.lnk:hover{text-decoration:underline}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.btn:hover{border-color:#c9d6ea;background:#f8faff}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.p:hover{background:#0f5be0}
+.bar{height:5px;background:#eef2f7;border-radius:9px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.blist .r{cursor:pointer;padding:6px 7px;margin:0 -7px;border-radius:8px}
+.blist .r:hover{background:var(--blue2)}
+.t tr.fr th{top:37px;padding:5px 6px;background:#f8fafd;cursor:default;border-bottom:1px solid var(--line)}
+.cf{width:100%;min-width:76px;border:1px solid var(--line);border-radius:7px;padding:4px 6px;font-size:11.5px;background:#fff;font-weight:400;color:var(--ink)}
+.cf:focus{outline:2px solid #b8cfff;border-color:var(--blue)}
+.cfn{display:flex;gap:3px}.cfn select{width:40px;min-width:40px;padding:4px 2px}.cfn input{min-width:56px}
+.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 8px;font-size:12px}
+.tbsp{flex:1}
+.ql{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:12px;white-space:nowrap}
+.ql .sel{min-width:0}
+.tw{border:1px solid var(--line);border-radius:12px;max-height:72vh}
+.ii{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;border:1px solid #c6cdd8;color:#8a94a6;font:600 8.5px/1 Poppins;cursor:help;font-style:normal;margin-left:5px;vertical-align:1px;flex:none}
+.ii:hover{border-color:var(--blue);color:var(--blue)}
+.tip{position:fixed;display:none;max-width:260px;background:#0f1b33;color:#fff;font-size:11.5px;line-height:1.45;padding:8px 10px;border-radius:8px;z-index:100;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.qd{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:7px;vertical-align:0}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sh .tbar{margin:0}
+.sm{font-size:11.5px}
+.t.qb td,.t.qb th{text-align:right}.t.qb td:first-child,.t.qb th:first-child{text-align:left;color:#344054}
+.t.qb tbody td{padding:10px 14px}
+.good{color:var(--green)!important;font-weight:500}.bad{color:var(--red)!important;font-weight:500}
+.cbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px;background:#fff}
+.ct{font-size:12.5px;font-weight:600;margin-bottom:6px;display:flex;align-items:center}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+svg.chart{display:block}svg.chart rect{cursor:pointer}svg.chart rect:hover{opacity:.82}
+.stk{display:grid;gap:16px;padding:14px 0 16px}
+.sr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:center}
+.sl{font-size:12px;display:flex;align-items:center}.sl .muted{margin-left:auto;font-size:11.5px;padding-right:4px;font-weight:500}
+.sb{display:flex;height:28px;border-radius:6px;overflow:hidden;background:#f1f4f8}
+.sb span{display:grid;place-items:center;color:#fff;font-size:10.5px;font-weight:500;cursor:pointer;min-width:2px}
+.sb span:hover{filter:brightness(.92)}
+.b.tr{background:#eef2f7;color:#334155}.b.cl{background:#f1f3f6;color:#5b6576}.b.prog{background:#fdf3e1;color:#b45309}
+.psum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.psum div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:11.5px;color:var(--muted)}
+.psum b{display:block;font-size:16px;color:var(--ink);margin:2px 0;font-weight:600}
+.idl{color:var(--blue);font-weight:500}
+.t[data-tid="hist"] td,.t[data-tid="hist"] th{padding:9px 8px}.t[data-tid="hist"] .cf{min-width:60px}
+.qt{display:inline-flex;align-items:center;margin-right:10px;font-size:12px;white-space:nowrap}.qt b{font-weight:500;margin-left:4px}
+
+
+
+
+
+
+
+
+
+
+.jt td.me{background:#f7faff}
+.blist .r div:first-child{display:flex;justify-content:space-between;gap:10px}
+</style>
+
+<nav class="nav" aria-label="Main">
+  <div class="logo"><svg class="ico" viewBox="0 0 24 24" style="stroke:#fff"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div>
+  <div id="navItems" style="display:contents"></div>
+  <div class="sp"></div>
+  <div class="av">AE</div>
+</nav>
+
+<div class="main">
+<header class="top">
+  <div class="org"><i></i>Customer support · All channels <svg class="ico" viewBox="0 0 24 24" style="width:14px"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="chipb"><svg class="ico" viewBox="0 0 24 24" style="width:14px"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5"/></svg>Other orgs</div>
+  <div class="chipb"><svg class="ico" viewBox="0 0 24 24" style="width:14px"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>Support@ischoolte… <span class="dot"></span></div>
+  <label class="tsearch"><svg class="ico" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M21 21l-5-5"/></svg><input id="topq" placeholder="Search a phone, customer, conversation…" aria-label="Search"><kbd>⌘K</kbd></label>
+  <svg class="ico" viewBox="0 0 24 24" style="color:var(--blue)"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8 M10 20a2 2 0 0 0 4 0"/></svg>
+  <svg class="ico" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8 M10 20a2 2 0 0 0 4 0"/></svg>
+  <svg class="ico" viewBox="0 0 24 24"><path d="M7 3h10v18H7z M11 18h2"/></svg>
+</header>
+<div class="ph"><h1>Insights</h1><span>What is happening across chats and tickets right now.</span></div>
+<div class="tabs">
+  <div class="pills" id="mainTabs"><button data-act="soon">Team view</button><button data-act="soon">Live status</button><button class="on">Overall</button><button data-act="soon">Per agent</button><button data-act="soon">Availability</button></div>
+  <div class="pills or" id="viewTabs"><button data-act="view" data-v="chats" class="on">Chats</button><button data-act="view" data-v="tickets">Tickets</button></div>
+  <select class="sel" id="qsel" aria-label="Queue"></select>
+  <span class="faint" style="margin-left:auto;font-size:11.5px">Sample data for the demo · Egypt time</span>
+</div>
+
+<main class="content" id="content"></main>
+</div>
+
+<style>
+.fbar{display:grid;gap:12px;padding:14px 16px}
+.f1{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.gs{position:relative;flex:1 1 420px}
+.gs label{display:flex;align-items:center;gap:8px;border:1.5px solid #cfdcf3;border-radius:12px;padding:9px 12px;background:#fff}
+.gs label:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #e1ebff}
+.gs input{border:0;outline:none;flex:1;font-size:13px;background:none}
+.gres{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(16,24,40,.14);z-index:35;max-height:440px;overflow:auto;display:none}
+.gres.on{display:block}
+.gres h4{margin:0;padding:10px 14px 4px;font-size:10.5px;color:var(--faint);font-weight:600}
+.gres .it{padding:8px 14px;display:flex;gap:10px;justify-content:space-between;cursor:pointer;font-size:12.5px}
+.gres .it:hover,.gres .it.sel{background:var(--blue2)}
+.gres .ft{padding:9px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.f2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.f2 .sel{min-width:0}
+.tog{display:inline-flex;gap:7px;align-items:center;font-size:12px;cursor:pointer;white-space:nowrap}
+.tog input{width:16px;height:16px;accent-color:var(--blue)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px}
+.chip{background:var(--blue2);color:#1849a9;border-radius:999px;padding:3px 6px 3px 10px;display:inline-flex;gap:6px;align-items:center}
+.chip button{border:0;background:#d4e2ff;border-radius:50%;width:16px;height:16px;line-height:14px;cursor:pointer;font-size:11px;padding:0;color:#1849a9}
+</style>
+
+<style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+.qg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;margin-top:12px}
+@media(max-width:600px){.qg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+svg.chart rect{cursor:pointer}svg.chart rect:hover{opacity:.8}
+.slen{display:flex;height:6px;border-radius:9px;overflow:hidden;margin:8px 0 10px;gap:2px}
+.slen i{display:block;height:100%}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff}
+.tile:hover{border-color:#b7ccf6;background:#f8faff}
+.tile .l{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between}
+.tile .v{font-size:20px;font-weight:600}
+</style>
+
+<style>
+.dback{position:fixed;inset:0;background:rgba(15,27,51,.35);z-index:60;display:none}
+.dback.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(980px,96vw);background:#fff;z-index:61;transform:translateX(102%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(16,24,40,.18)}
+.drawer.on{transform:none}
+.dh{padding:18px 22px 14px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
+.dh .k{font-size:10.5px;color:var(--blue);font-weight:600}
+.dh h3{margin:2px 0 3px;font-size:17px}
+.x{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:18px;flex:none}
+.db{overflow:auto;flex:1;padding:16px 22px 24px;display:grid;gap:14px;align-content:start}
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.calc{grid-template-columns:minmax(0,1fr)}}
+.formula{background:#f7faff;border:1px solid #d9e6ff;border-radius:12px;padding:14px 16px;font-size:12.5px;display:grid;gap:6px}
+.formula .big{font-size:26px;font-weight:600;color:var(--blue)}
+.dist{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:11px;color:var(--muted);margin-bottom:10px}
+.stats b{display:block;font-size:13.5px;color:var(--ink)}
+.hist{display:flex;align-items:flex-end;gap:4px;height:70px}
+.hist div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;height:100%}
+.hist span{width:100%;background:#bcd2ff;border-radius:4px 4px 0 0;min-height:2px}
+.hist div:hover span{background:var(--blue)}
+.hist div.on span{background:var(--blue)}
+.hlab{display:flex;gap:4px;font-size:9.5px;color:var(--faint);margin-top:4px}.hlab div{flex:1;text-align:center}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mdl{position:fixed;inset:0;display:none;place-items:center;z-index:70;background:rgba(15,27,51,.4);padding:20px}
+.mdl.on{display:grid}
+.mbox{background:#fff;border-radius:16px;width:min(860px,100%);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(16,24,40,.3)}
+.mh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;position:sticky;top:0;background:#fff}
+.mh h3{margin:0;font-size:16px}
+.mb{padding:18px 22px;display:grid;gap:16px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;font-size:12.5px}
+.info span{display:block;font-size:11px;color:var(--muted)}
+@media(max-width:600px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mk div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:11.5px;color:var(--muted)}
+.mk b{display:block;font-size:17px;color:var(--ink)}
+.tl{display:grid;gap:0;font-size:12.5px;border-left:2px solid var(--line);margin-left:6px;padding-left:16px}
+.tl div{position:relative;padding:6px 0}
+.tl div::before{content:"";position:absolute;left:-22px;top:11px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.tl div.r::before{border-color:var(--red)}.tl div.g::before{border-color:var(--green)}.tl div.p::before{border-color:var(--purple)}
+.tl time{color:var(--muted);font-size:11.5px;margin-right:8px}
+.tl em{font-style:normal;color:var(--blue);font-size:11.5px;margin-left:6px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0f1b33;color:#fff;padding:10px 16px;border-radius:10px;font-size:12.5px;z-index:90;display:none}
+.pg{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;font-size:12px}
+.astrip{display:flex;gap:22px;flex-wrap:wrap;background:#f7faff;border:1px solid #d9e6ff;border-radius:12px;padding:12px 16px;font-size:11.5px;color:var(--muted)}
+.astrip b{display:block;font-size:16px;color:var(--ink)}
+
+#drawer{width:min(1400px,94vw)}
+.mbox:has(.jt){width:min(1390px,98vw)}
+#hList .t td,#hList .t th,.t.jt td,.t.jt th,#dTable .t td,#dTable .t th{padding:9px 7px}
+#dTable .t .cf{max-width:145px}
+#dTable .t thead th{background:#fbfcfe}
+#dTable td:nth-child(1){color:var(--blue)}
+.mbox .mh{z-index:3}.mbox .jt .lft{text-align:left}
+#hList .t{font-size:12px}#hList .t tr.row:hover td{background:#f0f6ff}
+#dTable .scroll{max-height:55vh}
+#dTable .t th{white-space:nowrap}
+#hList td:first-child,#hList th:first-child{min-width:135px}
+@media(max-width:760px){.mbox .mb{padding:12px}.mdl{padding:8px}.mk{grid-template-columns:1fr 1fr}#drawer{width:98vw}#dTable .t td,#dTable .t th{padding:8px}.hBody .hStats button:last-child{grid-column:1/-1}}
+
+#customerBack{z-index:65}#customerPanel{z-index:66;width:min(1480px,97vw);overflow:auto}
+#customerPanel .dh{position:sticky;top:0;background:white;z-index:4}
+.hBody{padding:18px 22px}.hBody h2{font-size:15px;margin:0}.hStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:9px;margin-bottom:24px}
+.hStats button{cursor:pointer;text-align:left;border-radius:12px;border:1px solid var(--line);color:var(--muted);font-size:11.5px;padding:11px;background:#fff}
+.hStats b{font-size:15px;display:block;font-weight:600;color:var(--ink);margin-top:4px}.hStats button:hover,.hStats button[aria-pressed=true]{background:#f4f8ff;border-color:#abcaff}
+#hCount{margin:16px 0 9px}.hBody .tools .sel{min-width:125px}.hBody .tools .inp[type=search]{flex:1 1 220px}.phone{white-space:nowrap;font-variant-numeric:tabular-nums}
+#hList th:first-child,#hList td:first-child,.qb th:first-child,.qb td:first-child{position:sticky;left:0;z-index:1;background:white;border-right:1px solid var(--line)}
+#hList th:first-child,.qb th:first-child{z-index:2}
+.qb td,.qb th{font-variant-numeric:tabular-nums}.t.qb th,.t.qb tbody td{padding:11px 9px}
+.qtitle{margin:21px 0 12px}.qplots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qanalytics{scroll-margin-top:144px}
+@media(max-width:760px){.qanalytics{scroll-margin-top:185px}}
+.qplot{padding:14px 16px 16px;border-radius:13px;border:1px solid var(--line)}
+.qmatrix{display:grid;grid-template-columns:minmax(83px,auto) repeat(var(--series),minmax(0,1fr));gap:5px 12px;align-items:center}
+.qlabel{font-size:11.5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.cap{text-align:right;font-size:11px;color:var(--muted);padding:0 5px}
+.qbar{display:grid;gap:5px;border:0;border-radius:6px;background:transparent;padding:4px 5px;cursor:pointer;font-size:12px;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.qbar:hover{background:var(--blue2)}.qbar i{border-radius:6px;background:#edf2f8;height:6px;overflow:hidden}.qbar b{display:block;border-radius:6px;height:100%}
+@media(max-width:1320px){.qplots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){.qplots{grid-template-columns:1fr}.qmatrix{gap:4px}.qplot{padding:9px}.hBody{padding:12px}.hStats{grid-template-columns:repeat(2,1fr)}}
+.sessionStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin:16px 0}.sessionStats .kpi{margin:0;padding:12px;border:1px solid var(--line);border-radius:12px}.sessionStats .v{font-size:16px}
+.subrow td{background:#f6f9ff}.subrow td:first-child{padding-left:30px;color:var(--blue)}
+#customerPanel .hStats b{font-variant-numeric:tabular-nums}
+#hList td:first-child,#hList th:first-child{min-width:155px}
+#customerPanel .hBody select{max-width:200px}
+@media(max-width:600px){.sessionStats{grid-template-columns:1fr 1fr}.hStats b{font-size:13px}.hBody .tools .sel{flex:1 1 120px}.hBody .tools .inp{max-width:185px}}
+ .drawer:not(.on){visibility:hidden;box-shadow:none}.drawer.on{visibility:visible}
+.t th[data-act], .t th[data-dir]{color:var(--ink)}
+.t th{vertical-align:bottom}.t th.lft,.t td.lft{text-align:left}
+.dh .muted,.chips .chip{overflow-wrap:anywhere}
+@media(max-width:760px){.ph span{display:none}.gs input{font-size:12px}.tsearch{display:none}.top .org{max-width:215px}.tabs .pills:first-child{flex-wrap:nowrap;max-width:100%;overflow:auto}.tabs .pills:first-child button{flex:none}.drawer .dh{padding:12px}}
+.kpi:focus-visible,[data-drill]:focus-visible,[data-chat]:focus-visible,[data-ticket]:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.t .lnk{font-size:inherit}.t .lnk:hover{text-decoration:underline}.astrip [data-drill], [data-drill]{cursor:pointer}
+.t tr.fr th{top:36px}.t .cf{max-width:175px}.dg{white-space:normal}.t th[data-act]{cursor:pointer}
+.t tr.fr{display:none!important}
+.filterBar,.filterEditor,.criterion,.filterChip,.addFilter{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;max-width:100%}
+.filterBar{margin:4px 0 10px}.tbar .filterBar{margin:0}.filterBar .sel{min-width:0;max-width:225px;padding:7px 9px;font-size:12px;height:34px;background:white;border:1px solid var(--line);border-radius:9px;color:var(--ink)}
+.filterBar input[type=number]{width:88px}.filterBar input[type=text]{width:155px}.filterEditor{font-size:12px;color:var(--muted)}
+.filterChip{gap:0;flex-wrap:nowrap;background:#ebf3ff;border-radius:10px;overflow:hidden}.filterChip button{padding:7px 8px;font-size:12px;color:#155bbd;overflow-wrap:anywhere;background:transparent;border:0;cursor:pointer}.filterChip button+button{font-size:16px;padding:3px 9px}.filterChip button:hover{background:#dbeaff}
+.addFilter .ico{width:15px;height:15px;color:var(--blue)}.addFilter{color:var(--blue);white-space:nowrap}
+.smalllink{font:inherit;font-size:10.5px;line-height:1.45;color:#586d93;padding:0;text-align:left;display:block;border:0;background:none;cursor:pointer;white-space:normal}.smalllink:hover{text-decoration:underline;color:var(--blue)}
+#timeCards .kg,.chatMain .kg{align-items:start;gap:14px 10px}#timeCards .kpi .s,.chatMain .kpi .s{font-size:10.5px;margin:1px 0;color:#586d93}
+#timeCards .kpi .v{font-size:clamp(16px,1.15vw,21px);white-space:normal}
+#timeCards .inner{min-width:0}#outcomes .tile .l{gap:6px;align-items:flex-start}
+@media(max-width:1360px){#timeCards .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#timeCards .g4,.chatMain{grid-template-columns:minmax(0,1fr)}.filterBar .sel{max-width:100%}}
+
+.kpi:after{display:none}.kpi .l{flex-wrap:wrap}.kpi .v{font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.tk.g4{grid-template-columns:1fr!important}.top .chipb{display:none}}
+@media(max-width:760px){.main .content{padding:12px}.top{padding:0 10px}.top .org{font-size:11px}.main .tabs{padding:8px 12px}.tabs>.faint{display:none}.card{padding:12px}.mk,.stats{grid-template-columns:repeat(2,1fr)}.drawer .db{padding:12px}.sr{grid-template-columns:1fr}.fbar .gs{flex-basis:100%}.tbar .ql{flex-wrap:wrap}.pills{border-radius:16px}}
+</style>
+
+<div class="dback" id="dback" data-act="closeDrawer"></div>
+<aside class="drawer" id="drawer" aria-label="KPI drill-down"></aside>
+<div class="mdl" id="mdl"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<div class="tip" id="tip"></div>
+<div class="dback" id="customerBack" data-history-close></div>
+<aside class="drawer" id="customerPanel" aria-label="Customer history" role="dialog"></aside>
+
+<script>
+{
+// ================= helpers =================
+const $=(s,el=document)=>el.querySelector(s);
+const fmtN=n=>n==null||isNaN(n)?'—':Math.round(n).toLocaleString('en-US');
+function fmtDur(s){if(s==null||isNaN(s))return '—';s=Math.round(s);if(s<60)return s+' sec';const m=s/60;if(m<60)return Math.floor(m)+' min'+(s%60?' '+s%60+'s':'');const h=Math.floor(m/60),mm=Math.floor(m-h*60);if(h<72)return h+'h '+mm+' min';const d=Math.floor(h/24);return d+'d '+(h%24)+'h'}
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const p2=n=>String(n).padStart(2,'0');
+const fmtDay=d=>`${DN[d.getDay()]}, ${p2(d.getDate())} ${MN[d.getMonth()]} ${d.getFullYear()}`;
+const fmtTime=d=>p2(d.getHours())+':'+p2(d.getMinutes());
+const fmtDT=d=>fmtDay(d)+' · '+fmtTime(d);
+const fmtDTs=d=>p2(d.getDate())+' '+MN[d.getMonth()]+' · '+fmtTime(d);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const avg=a=>a.length?sum(a)/a.length:null;
+function quant(a,q){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y);const i=(s.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)}
+const median=a=>quant(a,.5);
+const pctS=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+const isoDay=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mulberry32(1412);
+const pick=a=>a[Math.floor(R()*a.length)];
+function wpick(items){let s=0;for(const x of items)s+=x[1];let r=R()*s;for(const [v,w] of items){if((r-=w)<=0)return v}return items[items.length-1][0]}
+function gauss(){let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const logn=(med,sig)=>med*Math.exp(sig*gauss());
+
+// ================= sample data =================
+const NOW=new Date(2026,11,14,17,36,0), START=new Date(2026,10,1), DAY=864e5;
+const sod=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const CS_AGENTS=['Ahmed Samir','Mariam Adel','Youssef Hany','Nourhan Ezzat','Salma Tarek','Omar Khaled','Habiba Mostafa','Karim Fathy','Aya Mahmoud','Mohamed Reda','Farah Ashraf','Ziad Hossam'];
+const ONB_AGENTS=['Mai Hassan','Hassan Aly','Rana Wael','Seif Magdy'];
+const B2B_AGENTS=['Laila Nabil','Tamer Saad'];
+const ALL_AGENTS=[...CS_AGENTS,...ONB_AGENTS,...B2B_AGENTS];
+const SPEED={};ALL_AGENTS.forEach(a=>SPEED[a]=0.55+R()*1.3);SPEED['AI Chatbot']=1;
+const TOPICS=[['No topic',31],['Normal inquires',27],['Operation',15],['Website new UI',11],['iSchool Engagements messages',9],['Live session',4],['Education',2],['Billing',1]];
+const CHANNELS=[['WhatsApp',80],['Web chat',12],['Messenger',8]];
+const HOURS=[[9,3],[10,4],[11,6],[12,11],[13,10],[14,11],[15,11],[16,11],[17,10],[18,9],[19,8],[20,7],[21,5],[22,3],[23,1],[0,.4],[1,.3]];
+
+const CUST=[];
+function customer(){if(CUST.length>40&&R()<.12)return pick(CUST);const c={id:'CUS-'+(204117+CUST.length*13),phone:'+20 1'+pick(['0','1','2','5'])+' '+String(Math.floor(R()*1e4)).padStart(4,'0')+' '+String(Math.floor(R()*1e4)).padStart(4,'0')};CUST.push(c);return c}
+
+// Each conversation is a list of handling periods, one per queue assignment.
+// A period: q (queue), agent, recv (seconds after the first message), wait, frt, srt, end, out (Transferred | Resolved | Closed | Unresolved | Abandoned | In progress), dest.
+const QSLA={'Customer Support':{frt:60,handle:1800},'On boarding':{frt:120,handle:3600},'B2B Customer Support':{frt:300,handle:7200}};
+const POOL={'Customer Support':CS_AGENTS,'On boarding':ONB_AGENTS,'B2B Customer Support':B2B_AGENTS};
+const SHORT={'Customer Support':'CS','On boarding':'Onboarding','B2B Customer Support':'B2B'};
+const OUTL={Solved:'Resolved',Open:'In progress',Closed:'Closed',Unresolved:'Unresolved',Abandoned:'Abandoned'};
+const CHATS=[];
+for(let d=new Date(START);d<=NOW;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)){
+  const dow=d.getDay();const n=Math.round((dow===5?330:dow===6?520:440)*(.85+R()*.3));
+  for(let i=0;i<n;i++){
+    const hour=wpick(HOURS);const t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),hour,Math.floor(R()*60),Math.floor(R()*60));
+    if(t>NOW)continue;
+    const c=customer();const account=R()<.08?'iSchool B2B':'iSchool Support';
+    let st='Solved';const r=R();
+    if(r<.03)st='Abandoned';else if(r<.05)st='Bot';else if(r<.13)st='Closed';else if(r<.15)st='Unresolved';
+    const path=[];
+    if(account==='iSchool B2B')path.push('B2B Customer Support');
+    else{path.push(R()<.27?'On boarding':'Customer Support');
+      if(st!=='Abandoned'&&st!=='Bot'){let pr=path[0]==='On boarding'?.36:.06;while(path.length<4&&R()<pr){path.push(path[path.length-1]==='On boarding'?'Customer Support':'On boarding');pr=.13}}}
+    const segs=[];let cur=0;
+    path.forEach((q,k)=>{
+      const last=k===path.length-1;
+      const agent=st==='Abandoned'?null:st==='Bot'?'AI Chatbot':pick(POOL[q]);const f=SPEED[agent]||1;
+      let wait;if(k===0){wait=Math.max(0,logn(70,1.6));if(hour>=12&&hour<=17)wait*=1.6;if(hour<9)wait+=(9-hour)*3600*(.5+R()*.5)}else wait=Math.max(5,logn(45,1.2));
+      if(st==='Bot')wait=0;
+      let frt=st==='Abandoned'?null:st==='Bot'?2:Math.max(3,logn(30,1.3)*f);
+      let srt=st==='Abandoned'?null:st==='Bot'?(R()<.5?3:null):(R()<.85?Math.max(4,logn(55,1.1)*f):null);
+      const gap=logn(70,.8);
+      if(st==='Unresolved'&&last&&R()<.5){frt=null;srt=null}
+      let dur,out;
+      if(!last){dur=wait+frt+(srt?gap+srt:0)+Math.max(60,logn(q==='On boarding'?900:420,1.1)*f);out='Transferred'}
+      else if(st==='Abandoned'){dur=wait;out='Abandoned'}
+      else if(st==='Bot'){dur=Math.max(30,logn(150,.6));out='Resolved'}
+      else if(st==='Solved'){dur=wait+frt+(srt?gap+srt:0)+Math.max(60,logn(300,.9)*f);out='Resolved'}
+      else if(st==='Closed'){dur=wait+(frt||0)+1800;out='Closed'}
+      else{dur=wait+(frt||0)+3600;out='Unresolved'}
+      segs.push({q,agent,recv:cur,wait,frt,srt,gap,end:cur+dur,out,dest:last?null:path[k+1]});cur+=dur;
+    });
+    const age=(NOW-t)/1000;
+    if(age<10800&&st==='Solved'&&R()<.5)segs[segs.length-1].end+=4*3600;
+    let open=false;
+    for(let k=0;k<segs.length;k++){const s=segs[k];if(s.end>age){open=true;s.end=age;s.out='In progress';s.dest=null;
+      if(s.recv+s.wait>age||(s.frt!=null&&s.recv+s.wait+s.frt>age)){s.frt=null;s.srt=null}else if(s.srt!=null&&s.recv+s.wait+(s.frt||0)+s.gap+s.srt>age)s.srt=null;
+      segs.length=k+1;break}}
+    const status=open?'Open':st==='Bot'?'Solved':st;
+    const s0=segs[0],L=segs[segs.length-1],fs=segs.find(x=>x.srt!=null),tp=segs.filter(x=>x.out==='Transferred');
+    const msgsC=Math.max(1,Math.round(logn(2.6,.8))),msgsA=st==='Abandoned'?0:Math.max(1,Math.round(logn(3.4,.85)))+segs.length-1;
+    CHATS.push({t,cust:c.id,phone:c.phone,account,channel:wpick(CHANNELS),segs,status,origQueue:s0.q,queue:L.q,transferred:segs.length>1,agent:L.agent,
+      agents:[...new Set(segs.map(x=>x.agent).filter(Boolean))],wait:s0.wait,frt:s0.frt,srt:fs?fs.srt:null,res:status==='Solved'?L.end:null,qdur:L.end,
+      ttt:tp.length?sum(tp.map(x=>x.end-x.recv)):null,xin:segs.length-1,xout:segs.length-1,periods:segs.length,
+      topic:status==='Solved'?wpick(TOPICS):'No topic',msgsC,msgsA,msgs:msgsC+msgsA});
+  }
+}
+CHATS.sort((a,b)=>a.t-b.t);
+CHATS.forEach((r,i)=>{const y=r.t;r.id='TRX-'+String(y.getFullYear()).slice(2)+p2(y.getMonth()+1)+p2(y.getDate())+'-'+String(i+1).padStart(5,'0');r.chat='CH-'+(7300000+i*7+Math.floor(R()*6));r.day=fmtDay(r.t);r.hourL=p2(r.t.getHours())+':00';r.agentL=r.agent||'Unassigned';r.age=(NOW-r.t)/1000;
+  r.convRes=r.res;r.journey=r.segs.map(x=>SHORT[x.q]).join(' → ')+' → '+OUTL[r.status];r.resolvedBy=r.status==='Solved'?r.queue:'—';r.finalT=r.status==='Solved'?new Date(+r.t+r.res*1000):null;
+  r.tOnb=r.segs.some(x=>x.q==='On boarding')?sum(r.segs.filter(x=>x.q==='On boarding').map(x=>x.end-x.recv)):null;
+  r.tCs=r.segs.some(x=>x.q==='Customer Support')?sum(r.segs.filter(x=>x.q==='Customer Support').map(x=>x.end-x.recv)):null});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const CHAT_BY_ID=new Map(CHATS.map(r=>[r.id,r]));
+
+const TYPES=[['Incident',69],['No type',12],['Request',9],['Problem',5],['Question',3]];
+const SUBJ=[['Absent follow up',46],['Change tutor recovery',9],['Follow back',8],['Live session follows up',8],['Session incidents',3],['Ticket follow up',3],['Shift session - Change tutor',2],['Freeze session',2],['iSchool Talents 2026',2],['Other',2],['Session engagement complaint',2],['Change instructor',1]];
+const PRI=[['Low',50],['Normal',32],['High',10],['Urgent',9]];
+const SRC=[['Manual',83],['Chat',10],['Api',6],['Email',1]];
+const TEAMS=[['Customer Support',70],['Operation',18],['Education',8],['Billing',4]];
+const RT={Urgent:3600,High:4*3600,Normal:8*3600,Low:24*3600},ST={Urgent:8*3600,High:24*3600,Normal:48*3600,Low:72*3600},FMED={Urgent:1500,High:4000,Normal:3*3600,Low:6*3600};
+const REASONS=['Assigned late (outside working hours)','Waiting on tutor reply','Customer unreachable by phone','High backlog that day','Needed approval from Operation'];
+const TICKETS=[];
+for(let d=new Date(START);d<=NOW;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)){
+  const n=Math.round(130*(.65+R()*.7));
+  for(let i=0;i<n;i++){
+    const t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),8+Math.floor(R()*14),Math.floor(R()*60));if(t>NOW)continue;
+    const age=(NOW-t)/1000;const type=wpick(TYPES),pri=wpick(PRI);
+    const agent=age<3*86400&&R()<.06?null:pick([...CS_AGENTS,...ONB_AGENTS]);
+    const sf=agent?SPEED[agent]:1.5;
+    let frt=Math.max(60,logn(FMED[pri],1)*sf);
+    const wentP=R()<.13;const pending=wentP?logn(2.6*86400,.6):0;
+    const pbr=wentP&&R()<.3?Math.min(pending,frt*.6):0;
+    let work=logn(8*3600,1)*sf;if(type==='Problem')work*=3;if(type==='Question')work*=.08;
+    let res=frt+work+pending;
+    let status='Resolved';
+    if(!agent){frt=null;res=null;status='Open'}
+    else{if(frt>age)frt=null;if(res>age){res=null;status=wentP&&frt?'Pending':(R()<.2?'Waiting for team':'Open')}}
+    const frtNP=frt!=null?frt-pbr:null,resNP=res!=null?res-pending:null;
+    const pSoFar=Math.min(pending,age);
+    const rt=RT[pri],stt=ST[pri];
+    const respC=frt!=null?(frt<=rt?'On time':'Missed'):(age>rt?'Missed':'Pending');
+    const respL=frt!=null?(frtNP<=rt?'On time':'Missed'):(age-pbr>rt?'Missed':'Pending');
+    const solC=res!=null?(res<=stt?'On time':'Missed'):(age>stt?'Missed':'In progress');
+    const solL=res!=null?(resNP<=stt?'On time':'Missed'):(age-pSoFar>stt?'Missed':'In progress');
+    const missed=respC==='Missed'||solC==='Missed'||respL==='Missed'||solL==='Missed';
+    let reason='';if(missed){reason=!agent?'No owner assigned':pending>0?'Long time in Pending (waiting on customer)':type==='Problem'?'Escalated to Operation team':pick(REASONS)}
+    const c=customer();
+    TICKETS.push({t,age,cust:c.id,agent,agentL:agent||'Unassigned',team:wpick(TEAMS),type,pri,src:wpick(SRC),subject:wpick(SUBJ),frt,frtNP,res,resNP,pending,pbr,status,reopened:status==='Resolved'&&R()<.1,respC,respL,solC,solL,rt,stt,reason});
+  }
+}
+TICKETS.sort((a,b)=>a.t-b.t);
+TICKETS.forEach((r,i)=>{r.id='TK-'+(48210+i);r.day=fmtDay(r.t)});
+function ticketAccount(id){
+ let n=2166136261;
+ for(const ch of id)n=Math.imul(n^ch.charCodeAt(0),16777619);
+ return mulberry32(n)()<.08?'iSchool B2B':'iSchool Support'
+}
+TICKETS.forEach(t=>t.account=ticketAccount(t.id));
+const TK_BY_ID=new Map(TICKETS.map(r=>[r.id,r]));
+
+// ================= state =================
+const S={view:'chats',sub:'summary',date:'month',from:'',to:'',account:'all',queue:'all',team:'all',agent:'all',channel:'all',status:'all',priority:'all',wh:false,bk:'agent',bkSort:null,bkDir:-1,dept:'all',tdSort:null,bkAq:'all',bkHide:false,bkH:'all',bkD:'all',topQ:'all',topCh:'all',ttPri:'all',ttTeam:'all',tdDays:'all',tdMiss:false,hMulti:false,trSrc:'all',trDst:'all',trMin:'0',stTeam:'all',stPri:'all'};
+const RP={text:'',sort:'t',dir:-1,page:1,size:25,focus:null,metric:'none',min:'',xfer:false};
+const TP={text:'',sort:'t',dir:-1,page:1,size:25,focus:null,type:'all',sla:'all',mode:'counted'};
+let D=null;
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const DATES=[['today','Today'],['yesterday','Yesterday'],['7d','Last 7 days'],['month','This month'],['lastmonth','Last month'],['year','This year'],['range','Date range']];
+const offsetDay=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function dateRange(){
+ const t=sod(NOW),month=new Date(t.getFullYear(),t.getMonth(),1);
+ switch(S.date){
+ case 'today':return[t,NOW];
+ case 'yesterday':return[offsetDay(t,-1),new Date(+t-1)];
+ case '7d':return[offsetDay(t,-6),NOW];
+ case 'month':return[month,NOW];
+ case 'lastmonth':return[new Date(t.getFullYear(),t.getMonth()-1,1),new Date(+month-1)];
+ case 'year':return[new Date(t.getFullYear(),0,1),NOW];
+ default:return[new Date((S.from||isoDay(month))+'T00:00:00'),new Date(Math.min(+NOW,+new Date((S.to||isoDay(NOW))+'T23:59:59.999')))]}
+}
+function rangeLabel(){const[a,b]=dateRange();const f=d=>p2(d.getDate())+' '+MN[d.getMonth()];return sod(a)-sod(b)===0?fmtDay(a):f(a)+' – '+f(b)+' '+b.getFullYear()}
+const hours=d=>d.getHours()>=9&&d.getHours()<23;
+function elapsed(c,a,b){
+ if(a==null||b==null||b<a)return null;
+ if(!S.wh)return b-a;
+ const start=+c.t+a*1000,end=+c.t+b*1000;
+ let ms=0;
+ for(let d=sod(new Date(start));+d<end;d=offsetDay(d,1)){
+  const lo=+new Date(+d).setHours(9),hi=+new Date(+d).setHours(23);
+  ms+=Math.max(0,Math.min(end,hi)-Math.max(start,lo))
+ }
+ return ms/1000
+}
+function period(c,s,k){
+ const t=new Date(+c.t+s.recv*1000),at=s.recv+s.wait,first=s.frt==null?null:at+s.frt;
+ const assigned=!!s.agent&&at<=s.end,agent=assigned?s.agent:null;
+ const human=assigned&&agent!=='AI Chatbot';
+ const startWait=s.unansweredAt??s.recv;
+ const wait=human&&!s.alreadyOwned&&k===0?elapsed(c,startWait,at):null;
+ const assignedAt=human?new Date(+c.t+at*1000):null,firstAt=human&&first!=null&&first<=s.end?new Date(+c.t+first*1000):null;
+ const frt=human&&first!=null&&first<=s.end?elapsed(c,at,first):null;
+ const turns=(followups.get(c.id)?.[k]||[]).map(x=>({...x,time:new Date(+c.t+x.end*1000),seconds:elapsed(c,x.start,x.end)}));
+ const customerPause=sum(turns.map(x=>elapsed(c,x.previous,x.start)));
+ const srt=avg(turns.map(x=>x.seconds));
+ const inclusive=human?elapsed(c,at,s.end):null;
+
+ const qdur=elapsed(c,s.recv,s.end),rule=QSLA[s.q],status=s.out==='Resolved'?'Solved':s.out==='In progress'?'Open':s.out;
+ const breach=rule&&(qdur>rule.handle||(frt!=null?frt>rule.frt:agent==='AI Chatbot'&&first!=null&&first<=s.end?elapsed(c,at,first)>rule.frt:assigned?elapsed(c,at,s.end)>rule.frt:status==='Abandoned'&&qdur>rule.frt));
+ const sla=!rule?'Unavailable':breach?'Breached':status==='Open'?'In progress':'Met';
+ return {id:c.id,chat:c.chat,cust:c.cust,phone:c.phone,account:c.account,channel:c.channel,conv:c,t,queue:s.q,agent,agentL:agent||'Unassigned',
+  k,day:fmtDay(t),hourL:p2(t.getHours())+':00',wait,frt,srt,qdur,visitTime:qdur,turns,assignedAt,firstAt,customerPause,inclusive,assignmentStart:human?at:null,noReply:human&&frt==null&&!s.dest,ttt:s.dest?qdur:null,res:status==='Solved'&&human?Math.max(0,inclusive-customerPause):null,convRes:c.res==null?null:elapsed(c,0,c.res),
+  transferred:c.transferred,xin:+(k>0),xout:+!!s.dest,status,sla,periods:1,topic:status==='Solved'?c.topic:'No topic',dest:s.dest,
+  endT:new Date(+c.t+s.end*1000),age:elapsed(c,s.recv,s.end),units:+(assigned&&agent!=='AI Chatbot'),isQ:true}
+}
+const parts=rows=>rows.flatMap(r=>r.parts||[r]);
+// Preserve recorded conversation and queue clocks. Fill missing later-reply timestamps only
+// inside available handling time, using a deterministic stream separate from the sample generator.
+const followups=new Map();
+for(const c of CHATS){
+ const series=c.segs.map(s=>{
+  if(!s.agent||s.agent==='AI Chatbot'||s.frt==null||s.srt==null)return [];
+  const previous=s.recv+s.wait+s.frt,start=previous+s.gap,end=start+s.srt;
+  return end<=s.end?[{previous,start,end}]:[]
+ });
+ const recorded=series.reduce((n,v)=>n+v.length,0),initial=c.segs.filter(s=>s.frt!=null).length;
+ let extra=Math.max(0,Math.min(c.msgsC-1-recorded,c.msgsA-initial-recorded));
+ const rng=mulberry32(Number(c.chat.slice(3))^0x2db542b1);
+ const slots=series.map((a,k)=>({a,k})).filter(x=>x.a.length);
+ for(let i=0;i<slots.length&&extra;i++){
+  const {a,k}=slots[i],s=c.segs[k];
+  let previous=a.at(-1).end;
+  const n=Math.min(Math.ceil(extra/(slots.length-i)),Math.floor((s.end-previous)/12));
+  for(let j=0;j<n;j++){
+   const duration=Math.min((s.end-previous)/(n-j+1),30+rng()*180);
+   const start=previous+duration*(.15+.6*rng()),end=previous+duration;
+   a.push({previous,start,end});previous=end;extra--
+  }
+ }
+ followups.set(c.id,series)
+}
+const phoneCount=rows=>new Set(rows.map(r=>phoneKey(r.phone)||r.cust)).size;
+const isHuman=p=>p.agent!=null&&p.agent!=='AI Chatbot';
+function repliesOf(rows){
+ return parts(rows).flatMap(p=>p.replyEvent?[p]:(p.turns||[]).map((reply,i)=>({...p,reply:reply.seconds,srt:reply.seconds,replyType:'Reply '+(i+2),replyEvent:true,t:reply.time})))
+}
+function assignmentRows(rows){return parts(rows).filter(isHuman)}
+function statsForPeriod(){
+ const db=data(),[a,b]=dateRange();
+ const inside=t=>t!=null&&t>=a&&t<=b&&(!S.wh||hours(t));
+ const customers=[],assignments=[],solved=[],later=[],unresolved=[],abandoned=[];
+ const match=p=>(S.dept==='all'||chatDepartment(p)===S.dept)&&(S.queue==='all'||p.queue===S.queue);
+ for(const bundle of db.timeline){
+  const {c,ps}=bundle;
+  const scope=ps.filter(p=>p.t<=b&&match(p));
+  if(!scope.length)continue;
+  const last=scope.at(-1),local=S.dept!=='all'||S.queue!=='all'||S.agent!=='all';
+  const current=last.endT>b?'Open':last.status;
+  if(S.status!=='all'&&S.status!==current)continue;
+  const incoming=scope.flatMap(p=>{
+   const events=[];
+   if((p.k===0||local)&&inside(p.t))events.push(p.t);
+   for(const turn of p.turns){
+    const t=new Date(+c.t+turn.start*1000);
+    if(inside(t))events.push(t)
+   }
+   return events
+  });
+  if(incoming.length)customers.push({...grouped(c,scope,local),t:incoming[0],messageTimes:incoming,status:current});
+  for(const p of scope){
+   if(!isHuman(p))continue;
+   if(inside(p.assignedAt)){
+    const pending=p.firstAt==null||p.firstAt>b;
+    assignments.push({...p,t:p.assignedAt,frt:pending?null:p.frt,noReply:pending&&(!p.dest||p.endT>b),status:p.endT>b?'Open':p.status})
+   }
+   if(p.turns.length)for(const reply of repliesOf([p]))if(inside(reply.t))later.push(reply)
+  }
+  if(current==='Solved'&&inside(last.endT)){
+   const r=grouped(c,scope,local);
+   solved.push({...r,t:last.endT,day:fmtDay(last.endT),hourL:p2(last.endT.getHours())+':00'})
+  }
+  if(current==='Abandoned'&&inside(last.endT)&&!last.agent&&c.msgsA===0)abandoned.push({...last,t:last.endT});
+  if(last.assignedAt&&last.assignedAt<=b&&last.endT>=a&&current!=='Solved'&&current!=='Transferred'
+    &&(!S.wh||hours(last.assignedAt))&&isHuman(last)){
+   unresolved.push({...last,t:last.assignedAt,status:current,res:null,unsolvedTime:elapsed(c,(+last.assignedAt-c.t)/1000,Math.min((b-c.t)/1000,c.qdur))})
+  }
+ }
+ const waits=assignments.filter(p=>p.wait!=null),first=assignments.filter(p=>p.frt!=null),timed=solved.filter(r=>r.res!=null);
+ return {customers,assignments,solved,later,unresolved,abandoned,waits,first,timed,noReply:assignments.filter(p=>p.noReply)}
+}
+
+
+
+function grouped(c,ps,local){
+ const first=ps[0],last=ps.at(-1),tp=ps.filter(p=>p.xout),qdur=sum(ps.map(p=>p.qdur));
+ const sla=ps.some(p=>p.sla==='Breached')?'Breached':ps.some(p=>p.sla==='In progress')?'In progress':last.sla;
+ const firstOwned=ps.find(p=>p.assignedAt);
+ const inclusive=last.status!=='Solved'||!firstOwned?null:local?sum(ps.map(p=>p.inclusive??0)):elapsed(c,firstOwned.assignmentStart,c.qdur);
+ const pause=sum(ps.map(p=>p.customerPause));
+ const durations=ps.flatMap(p=>p.turns.map(t=>t.seconds));
+ const response=avg(durations);
+ return {...last,parts:ps,isQ:local,t:first.t,day:first.day,hourL:first.hourL,wait:first.wait,frt:first.frt,srt:response,inclusive,customerPause:pause,
+  qdur,res:inclusive==null?null:Math.max(0,inclusive-pause),sla,ttt:tp.length?sum(tp.map(p=>p.ttt)):null,xin:sum(ps.map(p=>p.xin)),xout:tp.length,periods:ps.length,units:sum(ps.map(p=>p.units)),
+  agents:[...new Set(ps.map(p=>p.agent).filter(Boolean))],msgs:c.msgs,msgsC:c.msgsC,msgsA:c.msgsA,journey:c.journey,age:qdur};
+}
+function byField(ps,key){const m=new Map();for(const p of ps){if(!m.has(p[key]))m.set(p[key],[]);m.get(p[key]).push(p)}return [...m.values()]}
+function availableQueues(){return QUEUES.filter(q=>S.account==='all'||CHATS.some(c=>c.account===S.account&&c.segs.some(p=>p.q===q)))}
+function availableAgents(){return [...ALL_AGENTS,'AI Chatbot'].filter(a=>a==='AI Chatbot'||(S.queue==='all'?availableQueues():[S.queue]).includes(AGQ(a)))}
+let cache=null;
+function data(){
+ const key=JSON.stringify([S.date,S.from,S.to,S.account,S.agent,S.channel,S.status,S.wh,S.queue]);
+ if(cache?.key===key)return cache;
+ const [a,b]=dateRange(),conv=[],qr=[],events=[],timeline=[];
+ const inRange=t=>t>=a&&t<=b&&(!S.wh||hours(t)),ok=r=>S.status==='all'||r.status===S.status;
+ for(const c of CHATS){
+  if(c.t>b||(S.account!=='all'&&c.account!==S.account)||(S.channel!=='all'&&c.channel!==S.channel))continue;
+  if(+c.t+c.qdur*1000<+a)continue;
+  const periods=c.segs.map((s,k)=>period(c,s,k));
+  const ps=periods.filter(p=>S.agent==='all'||p.agent===S.agent);
+  if(!ps.length)continue;
+  timeline.push({c,ps});
+  if(inRange(c.t)){
+   const r=grouped(c,ps,S.agent!=='all');
+   if(ok(r))conv.push(r)
+  }
+  const visits=ps.filter(p=>inRange(p.t)&&(S.queue==='all'||p.queue===S.queue));
+  for(const group of byField(visits,'queue')){
+   const r=grouped(c,group,true);
+   if(ok(r))qr.push(r)
+  }
+  for(const p of periods){
+   if(!p.dest)continue;
+   const dest=periods[p.k+1];
+   const owner=S.queue==='all'?conv.at(-1):qr.at(-1);
+   if(owner?.conv!==c||!owner.parts.some(x=>x===p||x===dest))continue;
+   events.push({...p,t:p.endT,destDur:dest.qdur,destOut:dest.status})
+  }
+ }
+ return cache={key,conv,qr,events,timeline}
+}
+const fConv=()=>data().conv;
+const fQ=q=>q?data().qr.filter(r=>r.queue===q):data().qr;
+const fChats=()=>S.queue==='all'?fConv():fQ(S.queue);
+function fTickets(){const[a,b]=dateRange();return TICKETS.filter(r=>r.t>=a&&r.t<=b&&(S.account==='all'||S.account===r.account)
+  &&(S.team==='all'||r.team===S.team)&&(S.agent==='all'||r.agent===S.agent)
+  &&(S.status==='all'||r.status===S.status)&&(S.priority==='all'||r.pri===S.priority))}
+function uniqueRows(rows){return [...new Map(rows.map(r=>[r.id,r])).values()]}
+// Chat summaries and breakdowns share a department scope. Ticket summaries stay account-wide.
+const departments={all:'All',cs:'CS',onb:'Onboarding'};
+const b2bGroup=new Map(CHATS.filter(c=>c.account==='iSchool B2B').map(c=>{
+  // The source has a single B2B queue. Use a separate seeded classification only for this demo.
+  const draw=mulberry32(Number(c.chat.slice(3))^0x68bd5a91);
+  return [c.id,draw()<.27?'onb':'cs']
+}));
+function chatDepartment(r){return b2bGroup.get(r.id)||(r.queue==='On boarding'?'onb':'cs')}
+function ticketDepartment(r){return ONB_AGENTS.includes(r.agent)?'onb':CS_AGENTS.includes(r.agent)?'cs':'unassigned'}
+function departmentQueues(){
+ return availableQueues().filter(q=>(S.queue==='all'||S.queue===q)&&
+  (S.dept==='all'||q==='B2B Customer Support'||(q==='On boarding'?'onb':'cs')===S.dept))
+}
+function deptQueueRows(){return S.dept==='all'?fQ():fQ().filter(r=>chatDepartment(r)===S.dept)}
+// B2B has one physical queue. Display its existing departments as comparison groups.
+// Keep queue IDs intact for SLA calculations, transfer events and detailed records.
+const b2bQueue='B2B Customer Support';
+const splitB2B=()=>S.account==='iSchool B2B'||S.queue===b2bQueue;
+function comparisonKeys(){
+ if(!splitB2B())return departmentQueues();
+ return (S.dept==='all'?['cs','onb']:[S.dept]).map(k=>departments[k])
+}
+const comparisonKey=r=>splitB2B()?departments[chatDepartment(r)]:r.queue;
+function comparisonScope(rows,key){
+ const dept=splitB2B()?(key===departments.cs?'cs':'onb'):'';
+ const label=dept&&S.dept===dept?'':key;
+ return scopeAttr(rows,label)+(dept?` data-rowdept="${dept}"`:'')
+}
+
+function deptChats(){return S.dept==='all'?fChats():deptQueueRows()}
+function deptTickets(rows=fTickets()){return S.dept==='all'?rows:rows.filter(r=>ticketDepartment(r)===S.dept)}
+function deptEvents(){
+ const d=data();
+ if(S.dept==='all')return d.events;
+ const included=new Set(deptQueueRows().map(r=>r.id));
+ return d.events.filter(r=>included.has(r.id)&&(chatDepartment(r)===S.dept||chatDepartment({...r,queue:r.dest})===S.dept))
+}
+function deptSwitch(place){
+ const tips=S.view==='chats'?'The summary and breakdown update together. CS and Onboarding use their own queue visits. A transferred chat may appear in both. B2B departments are simulated.':'Based on the assigned agent’s department. Unassigned tickets appear in All.';
+ const tally=S.view==='chats'?deptChats().length:deptTickets().length;
+ const isTop=place==='top',noun=S.view==='chats'?'chats':'tickets';
+ const text=`${fmtN(tally)} ${noun}`;
+ return `<div class="deptSwitch" data-place="${place}"><span class="deptLabel">${isTop?'Breakdown':S.view==='chats'?'Chat breakdown':'Ticket breakdown'}${ii(tips)}</span>
+ <div class="pills" role="group" aria-label="${noun} by department">${Object.entries(departments).map(([v,l])=>`<button data-act="dept" data-v="${v}" class="${S.dept===v?'on':''}" aria-pressed="${S.dept===v}" title="${v==='cs'?'Customer Support':l}">${l}</button>`).join('')}</div>
+ ${isTop&&S.sub==='summary'?`<button class="lnk deptCount" data-act="showBreakdown" title="Go to the breakdown">${text} <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></button>`:!isTop?`<button class="lnk" data-act="sub" data-v="report">${text} · View report</button>`:''}</div>`
+}
+function chooseDepartment(v,place){
+ if(S.dept===v)return;
+ S.dept=v;
+ S.topQ=S.bkAq='all';
+ S.trSrc=S.trDst='all';
+ for(const id of ['bk-agent','bk-hour','bk-queue','qperf','bk-day','topics','trf','hist'])delete TFS[id];
+ changed();
+ const el=document.querySelector(`[data-place="${place}"] [data-v="${v}"]`);
+ el?.focus({preventScroll:true})
+}
+
+function displayDept(r){
+ if(!r.chat)return departments[ticketDepartment(r)]||'Unassigned';
+ return [...new Set((r.parts||[r]).map(p=>departments[chatDepartment(p)]))].join(' / ')
+}
+function deptQueueName(q){
+ return S.dept!=='all'&&q==='B2B Customer Support'?'B2B · '+departments[S.dept]:q
+}
+
+function changed(clear=false){
+ RP.page=TP.page=1;RP.focus=TP.focus=null;HS.limit=25;
+ if(clear){for(const key in TFS)delete TFS[key];Object.assign(S,{trSrc:'all',trDst:'all',trMin:'0',bkAq:'all',bkHide:false,bkD:'all',bkH:'all',topQ:'all',topCh:'all',hMulti:false,ttPri:'all',ttTeam:'all',stTeam:'all',stPri:'all',tdDays:'all',tdMiss:false});
+ Object.assign(RP,{text:'',metric:'none',min:'',xfer:false});Object.assign(TP,{text:'',type:'all',sla:'all'})}
+ if(S.view==='chats'){
+  if(!availableQueues().includes(S.queue))S.queue='all';
+  if(!availableAgents().includes(S.agent))S.agent='all';
+  if(S.queue==='all'&&S.agent==='all'&&S.dept==='all'&&S.status==='Transferred')S.status='all'
+ }
+ render()
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ================= metrics =================
+const cnt=(rows,s)=>rows.filter(r=>r.status===s).length;
+const performanceRows=parts;
+function M(rows){
+  const perf=performanceRows(rows);
+  const nb=perf.filter(r=>r.agent!=='AI Chatbot');
+  const w=nb.filter(r=>r.wait!=null).map(r=>r.wait),fr=nb.filter(r=>r.frt!=null).map(r=>r.frt),sr=parts(rows).flatMap(p=>(p.turns||[]).map(x=>x.seconds));
+  const rs=rows.filter(r=>r.status==='Solved'&&r.res!=null).map(r=>r.res);
+  return{chats:rows.length,cust:phoneCount(rows),waits:w.length,avgWait:avg(w),medWait:median(w),p90Wait:quant(w,.9),abandoned:cnt(rows,'Abandoned'),
+    avgFrt:avg(fr),medFrt:median(fr),frt60:fr.length?fr.filter(x=>x<=60).length/fr.length:null,answered:fr.length,
+    medSrt:median(sr),srt35:sr.length?sr.filter(x=>x<=35).length/sr.length:null,replies:sr.length,
+    noReply:perf.filter(r=>r.noReply).length,
+    solved:cnt(rows,'Solved'),closed:cnt(rows,'Closed'),unresolved:cnt(rows,'Unresolved'),open:cnt(rows,'Open'),avgRes:avg(rs),medRes:median(rs),
+    bot:rows.filter(r=>r.agent==='AI Chatbot'&&r.status==='Solved').length,xfer:rows.filter(r=>r.transferred).length,solveRate:rows.length?cnt(rows,'Solved')/rows.length:null,
+    transferred:cnt(rows,'Transferred'),xinN:rows.filter(r=>r.xin>0).length,xoutN:rows.filter(r=>r.xout>0).length,periods:sum(rows.map(r=>r.periods||1)),
+    avgResponse:avg(sr),handled:rows.filter(r=>r.parts.some(p=>p.agent)).length,avgQdur:avg(rows.map(r=>r.qdur)),avgTtt:avg(parts(rows).filter(p=>p.xout).map(p=>p.ttt)),avgConvRes:avg(rows.filter(r=>r.convRes!=null).map(r=>r.convRes)),
+    slaRate:(()=>{const b=rows.filter(r=>r.sla!=='In progress');return b.length?b.filter(r=>r.sla==='Met').length/b.length:null})(),slaBreach:rows.filter(r=>r.sla==='Breached').length}}
+function TM(rows){const v=(f,p)=>rows.filter(r=>r[f]!=null&&(!p||p(r))).map(r=>r[f]);
+  const base=(f,ex)=>rows.filter(r=>r[f]!==ex);
+  const rc=base('respC','Pending'),rl=base('respL','Pending'),sc=base('solC','In progress'),sl=base('solL','In progress');
+  return{created:rows.length,solved:cnt(rows,'Resolved'),open:rows.filter(r=>r.status!=='Resolved').length,owner:rows.filter(r=>!r.agent).length,
+    avgFrt:avg(v('frt')),avgRes:avg(v('res')),avgResNP:avg(v('resNP')),reopened:rows.filter(r=>r.reopened).length,wentP:rows.filter(r=>r.pending>0).length,avgPend:avg(v('pending',r=>r.pending>0)),
+    respOnC:rc.length?rc.filter(r=>r.respC==='On time').length/rc.length:null,respOnL:rl.length?rl.filter(r=>r.respL==='On time').length/rl.length:null,
+    respMissC:rows.filter(r=>r.respC==='Missed').length,respMissL:rows.filter(r=>r.respL==='Missed').length,
+    solOnC:sc.length?sc.filter(r=>r.solC==='On time').length/sc.length:null,solOnL:sl.length?sl.filter(r=>r.solL==='On time').length/sl.length:null,
+    solMissC:rows.filter(r=>r.solC==='Missed').length,solMissL:rows.filter(r=>r.solL==='Missed').length}}
+const P=x=>x==null?'—':Math.round(x*100)+'%';
+
+// ================= per-table column filters =================
+// TFS[tableId][columnKey] = {t:type, op:'ge'|'le', v:value}
+// types: s = contains text, e = exact choice, n = number, d = minutes, h = hours, p = percent
+const TFS={};
+const PH={n:'#',d:'min',h:'hrs',p:'%'};
+const DATA_TABLES=['rpt','trpt','drill','hist'];
+function fctl(tid,k,t,o){
+  return `<span data-tid="${tid}" data-k="${k}" data-t="${t}" data-options="${esc(JSON.stringify(o||[]))}"></span>`
+}
+
+
+
+
+
+
+const frow=(tid,cols)=>`<tr class="fr">${cols.map(c=>`<th data-k="${c&&c.k||''}">${c&&c.t?fctl(tid,c.k,c.t,c.o):''}</th>`).join('')}</tr>`;
+function match(raw,f){
+  if(f.t==='s'&&String(raw).startsWith('+20'))return hasPhone(raw,f.v);if(f.t==='s')return String(raw??'').toLowerCase().includes(String(f.v).toLowerCase());
+  if(f.t==='e')return String(raw??'').split(" · ").includes(f.v)||String(raw??'')===f.v;
+  const x=raw==null||raw===''?null:+raw;if(x==null||isNaN(x))return false;
+  let thr=+f.v;if(f.t==='d'||f.t==='h')thr*=f.unit|| (f.t==='d'?60:3600);if(f.t==='p')thr/=100;
+  return f.op==='eq'?Math.abs(x-thr)<1e-8:f.op==='lt'?x<thr:f.op==='gt'?x>thr:f.op==='le'?x<=thr:x>=thr;
+}
+function passes(tid,r,get){const fs=TFS[tid];if(!fs)return true;for(const k in fs){const f=fs[k];if(f.v===''||f.v==null)continue;if(!match(get&&get[k]?get[k](r):r[k],f))return false}return true}
+const activeTF=tid=>Object.values(TFS[tid]||{}).filter(f=>f.v!==''&&f.v!=null).length;
+function applyDom(tid){
+  const tb=document.querySelector(`table[data-tid="${tid}"]`);if(!tb)return;
+  const fr=tb.querySelector('tr.fr');const idx={};[...fr.cells].forEach((c,i)=>{if(c.dataset.k)idx[c.dataset.k]=i});
+  const fs=TFS[tid]||{};let shown=0,total=0;
+  [...tb.tBodies[0].rows].forEach(tr=>{if(tr.cells.length<2)return;total++;let ok=true;
+    for(const k in fs){const f=fs[k];if(f.v===''||f.v==null||idx[k]==null)continue;const c=tr.cells[idx[k]];const raw=k==='period'?c.textContent:c.dataset.r!==undefined?c.dataset.r:c.textContent.trim();if(!match(raw,f)){ok=false;break}}
+    tr.style.display=ok?'':'none';if(ok)shown++});
+  let empty=tb.parentNode.querySelector('.noFilteredRows');
+  if(!shown&&total){
+    if(!empty){empty=document.createElement('div');empty.className='muted noFilteredRows';empty.style.cssText='padding:16px;text-align:center';empty.textContent='No rows match these filters';tb.after(empty)}
+  }else empty?.remove();
+  const cn=document.getElementById('cnt-'+tid);if(cn)cn.textContent=activeTF(tid)?`Showing ${shown} of ${total} rows`:`${total} rows`;
+}
+const tbar=(tid,quick='')=>`<div class="tbar">${quick}<span class="tbsp"></span><span class="muted" id="cnt-${tid}"></span><button class="lnk" data-act="clrTF" data-v="${tid}">Clear table filters</button></div>`;
+const qsel=(key,label,opts)=>`<label class="ql">${label}<select class="sel" data-sf="${key}">${(opts.some(o=>o[0]==='B2B Customer Support')&&key!=='trSrc'&&key!=='trDst'?opts.filter(o=>o[0]==='all'||departmentQueues().includes(o[0])):opts).map(([v,l])=>`<option value="${v}" ${S[key]===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
+const qchk=(key,label)=>`<label class="tog"><input type="checkbox" data-sf="${key}" ${S[key]?'checked':''}>${label}</label>`;
+function keepFocus(fn){const a=document.activeElement,id=a&&a.id;let pos=null;try{pos=a.selectionStart}catch(e){}fn();if(id){const el=document.getElementById(id);if(el&&el!==document.activeElement){el.focus();try{if(pos!=null)el.setSelectionRange(pos,pos)}catch(e){}}}}
+const QUEUES=[...new Set(CHATS.flatMap(c=>c.segs.map(s=>s.q)))].sort((a,b)=>Object.keys(QSLA).indexOf(a)-Object.keys(QSLA).indexOf(b));
+const AGQ=a=>CS_AGENTS.includes(a)?'Customer Support':ONB_AGENTS.includes(a)?'On boarding':B2B_AGENTS.includes(a)?'B2B Customer Support':'Other';
+const isWE=d=>d.getDay()===5||d.getDay()===6;
+
+// ================= drill definitions =================
+const FL={unsolvedTime:'Time since assignment',visitTime:'Visit length',inclusive:'Resolution including customer waits',reply:'Response time',contribution:'Contribution',units:'Assignments',destDur:'Time in destination queue',qdur:'Handling duration',ttt:'Time to transfer',convRes:'Whole-conversation resolution',wait:'Wait time',frt:'First response',srt:'Response time',res:'Resolution time',msgs:'Total messages',msgsC:'Customer messages',msgsA:'Our messages',xferAfter:'Time before transfer',age:'Open for',frtNP:'First response (Pending left out)',resNP:'Time to solve (Pending left out)',pending:'Time in Pending'};
+const nb=r=>r.agent!=='AI Chatbot';
+const CD={
+  handled:{t:'Conversations handled',agg:'count',f:'qdur',p:r=>r.parts.some(p=>p.agent),d:'Conversations with an assigned agent or chatbot.'},
+  periods:{t:'Handling periods',agg:'count',f:'qdur',expand:parts,d:'Each queue visit is a separate period.'},
+  response_avg:{t:'Average response time',agg:'avg',f:'reply',expand:repliesOf,d:'Each later human reply is timed from the customer’s first unanswered message. Each reply contributes once. First replies and chatbot messages are excluded.'},
+  response_med:{t:'Median response time',agg:'median',f:'reply',expand:repliesOf,d:'Half of later replies were faster than this.'},
+  response_35:{t:'Replies within 35 seconds',agg:'pct',f:'reply',expand:repliesOf,base:r=>r.reply!=null,num:r=>r.reply<=35,goal:'≤ 35 sec',d:'Share of later human replies within 35 seconds.'},
+  response_count:{t:'Replies',agg:'count',f:'reply',expand:repliesOf,d:'All later agent replies, with one record per reply.'},
+  inclusive_avg:{t:'Resolution including customer waits',agg:'avg',f:'inclusive',d:'From first assignment to solve, including time spent waiting for customer replies.'},
+  unsolved_end:{t:'Unresolved at period end',agg:'count',f:'unsolvedTime',d:'Chats assigned to an agent that remained unsolved at the end of this period. Includes closed but unsolved chats, excludes transfers away and does not enter the resolution average.'},
+  completed:{t:'Solved sessions',agg:'count',f:'res',d:'Every visit solved in this period, including visits that began earlier and chatbot-only solves. Two solves for the same customer count twice.'},
+  transfer_count:{t:'Transferred chats',agg:'count',f:'qdur',d:'Distinct chats moved between queues at least once. A chat transferred several times counts once.'},
+  p90:{expand:performanceRows,t:'90th percentile wait',agg:'p90',f:'wait',p:nb},
+  route_events:{t:'Transfer events',agg:'count',f:'ttt'},
+  route_before:{t:'Time before transfer',agg:'avg',f:'ttt'},
+  route_med:{t:'Median time before transfer',agg:'median',f:'ttt'},
+  route_dest:{t:'Time in destination queue',agg:'avg',f:'destDur'},
+  route_solved:{t:'Resolved in destination',agg:'pct',f:'destDur',base:()=>true,num:r=>r.destOut==='Solved'},
+  sla_met_count:{t:'SLA met',agg:'count',f:'qdur',p:r=>r.sla==='Met'},
+  sla_pending:{t:'SLA in progress',agg:'count',f:'qdur',p:r=>r.sla==='In progress'},
+  topic_agents:{t:'Agents involved',agg:'agents',f:'qdur'},
+  moved:{t:'Moved between queues',agg:'count',f:'qdur',p:r=>r.transferred,d:'Distinct conversations with at least one transfer, including transfers in either direction.'},
+  topic_xfer:{t:'Transferred solves',agg:'count',f:'qdur',p:r=>r.transferred},
+  topic_share:{t:'Share of solves',agg:'pct',f:'res',base:r=>r.status==='Solved',num:r=>r.topic===D.topic&&(!D.subtopic||r.subtopic===D.subtopic)},
+
+  solve_rate:{t:'Solve rate',agg:'pct',base:()=>true,num:r=>r.status==='Solved',f:'qdur'},
+  customers:{t:'Customers who messaged',agg:'unique',f:'wait',d:'Different phone numbers that messaged us in this period, including customers answered only by the chatbot. Each phone counts once.'},
+  unique_assigned:{t:'Unique customers assigned',agg:'unique',f:'wait',p:r=>r.units>0,d:'Distinct customers whose chat reached a human agent.'},
+  assignments:{t:'Total assignments',agg:'count',expand:assignmentRows,f:'units',d:'Every time an agent received a chat in this period. Returning to the same agent and moving to a different agent each count again.'},
+  all:{t:'Chats',agg:'count',f:'wait',d:'Every chat session that matches the filters.'},
+  solved:{t:'Solved chats',agg:'count',f:'res',p:r=>r.status==='Solved',d:'Of the visits received during this period, those marked solved by an agent or the chatbot. In queue view, only chats resolved while in that queue; transferred chats are not counted.'},
+  bot:{t:'Solved by the chatbot alone',agg:'count',f:'res',p:r=>r.agent==='AI Chatbot'&&r.status==='Solved',d:'Chats the AI chatbot solved without an agent.'},
+  closed:{t:'Closed without a solution',agg:'count',f:'frt',p:r=>r.status==='Closed',d:'The chat ended without being marked solved, for example when the customer stopped replying.'},
+  abandoned:{t:'Left before a reply',agg:'count',f:'visitTime',p:r=>r.status==='Abandoned'&&!r.agent&&r.conv.msgsA===0,d:'The customer wrote and left before reaching an agent. Neither an agent nor the chatbot answered. These visits are excluded from wait time.'},
+  unresolved:{t:'Unresolved chats',agg:'count',f:'wait',p:r=>r.status==='Unresolved',d:'Chats that ended without a solve or close.'},
+  open:{t:'In progress',agg:'count',f:'age',p:r=>r.status==='Open',d:'Chats still in progress.'},
+  waits:{expand:performanceRows,t:'Waits',agg:'count',f:'wait',p:r=>r.wait!=null,d:'Visits with a measured wait before the first assignment, including immediate pickups.'},
+  wait_avg:{expand:performanceRows,t:'Average wait time',agg:'avg',f:'wait',p:nb,d:'From the first unanswered customer message after any chatbot reply until an agent received the chat. Excludes chats that already had an owner and visits that ended without an assignment.'},
+  wait_med:{expand:performanceRows,t:'Median wait time',agg:'median',f:'wait',p:nb,d:'Half of the waits were shorter than this.'},
+  frt_avg:{expand:performanceRows,t:'Average first response',agg:'avg',f:'frt',p:nb,d:'From assignment to that agent’s own first message. The clock restarts with each new agent. Automatic and chatbot messages do not count.'},
+  frt_med:{expand:performanceRows,t:'Median first response',agg:'median',f:'frt',p:nb,d:'Half of the first responses were faster than this.'},
+  frt_60:{expand:performanceRows,t:'First response within 60 sec',agg:'pct',f:'frt',base:r=>r.frt!=null&&nb(r),num:r=>r.frt<=60,goal:'≤ 60 sec',d:'Share of first responses within the 60-second target.'},
+  answered:{expand:performanceRows,t:'Answered assignments',agg:'count',f:'frt',p:r=>r.frt!=null&&nb(r),d:'Assignments where the receiving agent sent a first reply.'},
+  noreply:{expand:performanceRows,t:'No reply',agg:'count',f:'units',p:r=>r.noReply,d:'Assignments an agent kept without writing to the customer by the end of the period. Excluded from the first response average.'},
+
+
+
+
+  res_avg:{t:'Average resolution time',agg:'avg',f:'res',p:r=>r.status==='Solved',d:'From first assignment to solve, excluding time waiting for the customer to write back. Department views count only their own handling periods.'},
+  res_med:{t:'Median resolution time',agg:'median',f:'res',p:r=>r.status==='Solved',d:'Half of solved chats with an agent took less than this.'},
+  msgs_c:{t:'Customer messages per session',agg:'avg',f:'msgsC',p:r=>r.status==='Solved',d:'Average messages the customer sent in each solved chat.'},
+  msgs_a:{t:'Our messages per session',agg:'avg',f:'msgsA',p:r=>r.status==='Solved',d:'Average messages sent by agents and the chatbot per solved visit. Excludes notes, broadcasts and automatic messages.'},
+  msgs_t:{t:'Total messages per session',agg:'avg',f:'msgs',p:r=>r.status==='Solved',d:'Customer and team messages together, averaged across solved chats.'},
+  len_q:{t:'Quick sessions (1–2 messages)',agg:'count',f:'msgs',p:r=>r.status==='Solved'&&r.msgs<=2},
+  len_s:{t:'Short sessions (3–6 messages)',agg:'count',f:'msgs',p:r=>r.status==='Solved'&&r.msgs>=3&&r.msgs<=6},
+  len_m:{t:'Medium sessions (7–14 messages)',agg:'count',f:'msgs',p:r=>r.status==='Solved'&&r.msgs>=7&&r.msgs<=14},
+  len_l:{t:'Long sessions (15+ messages)',agg:'count',f:'msgs',p:r=>r.status==='Solved'&&r.msgs>=15},
+  transferred_out:{t:'Transferred away (not resolved here)',agg:'count',f:'ttt',p:r=>r.status==='Transferred',d:'The queue handed the conversation to another queue and did not resolve it. These are never counted as resolved.'},
+  xin:{t:'Transferred in',agg:'count',f:'qdur',p:r=>r.xin>0,d:'Conversations this queue received from another queue. Its timer starts at the moment it received them.'},
+  xout:{t:'Transferred out',agg:'count',f:'ttt',p:r=>r.xout>0,d:'Conversations this queue passed to another queue (at least once).'},
+  qdur_avg:{t:'Average handling duration',agg:'avg',f:'qdur',d:'Queue view: time from the queue receiving the chat until it resolved or transferred it (or until now if still open). Several periods in the same queue are added together. All queues: the whole conversation, first message to last event.'},
+  ttt_avg:{t:'Average time to transfer',agg:'avg',expand:parts,f:'ttt',p:r=>r.ttt!=null,d:'Transfer time minus the queue’s receiving time, for periods that ended in a transfer.'},
+  sla_ok:{t:'SLA compliance',agg:'pct',f:'qdur',base:r=>r.sla!=='In progress',num:r=>r.sla==='Met',d:'Each queue is judged only on its own periods: first reply within the queue’s target and handling time within its limit. All queues: a conversation passes only if every queue it visited passed.'},
+  sla_breach:{t:'SLA breaches',agg:'count',f:'qdur',p:r=>r.sla==='Breached',d:'Breaches that happened while the conversation was in this queue.'},
+  conv_res:{t:'Whole-conversation resolution time',agg:'avg',f:'convRes',p:r=>r.convRes!=null,d:'First customer message until the final resolution, across every queue. Kept separate from queue time.'}
+};
+const TD={
+  frtnp_avg:{t:'Average first response without Pending',agg:'avg',f:'frtNP',sla:'respL',noElapsed:true},
+  miss_l:{t:'Missed a target',agg:'count',f:'age',sla:'solL',p:r=>r.respL==='Missed'||r.solL==='Missed'},
+  miss_c:{t:'Missed a target',agg:'count',f:'age',sla:'solC',p:r=>r.respC==='Missed'||r.solC==='Missed'},
+  wentP:{t:'Tickets that went Pending',agg:'count',f:'pending',p:r=>r.pending>0},created:{t:'Tickets created',agg:'count',f:'frt',d:'Tickets opened in the period.'},
+  solved:{t:'Tickets solved',agg:'count',f:'res',p:r=>r.status==='Resolved',d:'Tickets from the period that are now resolved.'},
+  open:{t:'Still open',agg:'count',f:'age',p:r=>r.status!=='Resolved',d:'Not resolved yet. Value shown = how long it has been open.'},
+  owner:{t:'Waiting for an owner',agg:'count',f:'age',p:r=>!r.agent,d:'No agent assigned yet.'},
+  frt_avg:{t:'Average first response',agg:'avg',f:'frt',d:'From ticket creation until the first public reply, on the clock (nights and weekends included).'},
+  res_avg:{t:'Average time to solve',agg:'avg',f:'res',d:'From creation until resolved, Pending time included.'},
+  resnp_avg:{t:'Time to solve without Pending',agg:'avg',f:'resNP',sla:'solL',noElapsed:true,d:'Time to solve with the Pending periods taken off.'},
+  reopened:{t:'Reopened tickets',agg:'count',f:'res',p:r=>r.reopened,d:'Resolved tickets the customer reopened.'},
+  pending:{t:'Time in Pending',agg:'avg',f:'pending',p:r=>r.pending>0,d:'Tickets that went Pending, and how long they stayed there.'},
+  resp_on_c:{t:'Response on time · Pending counted',agg:'pct',f:'frt',base:r=>r.respC!=='Pending',num:r=>r.respC==='On time',sla:'respC',d:'First reply within the priority target (Urgent 1h · High 4h · Normal 8h · Low 24h).'},
+  resp_on_l:{t:'Response on time · Pending left out',agg:'pct',f:'frtNP',base:r=>r.respL!=='Pending',num:r=>r.respL==='On time',sla:'respL',d:'Same target, with Pending time taken off first.'},
+  resp_miss_c:{t:'Response missed · Pending counted',agg:'count',f:'frt',p:r=>r.respC==='Missed',sla:'respC',d:'Tickets whose first reply came after the target, or still have none past it.'},
+  resp_miss_l:{t:'Response missed · Pending left out',agg:'count',f:'frtNP',p:r=>r.respL==='Missed',sla:'respL'},
+  sol_on_c:{t:'Solve on time · Pending counted',agg:'pct',f:'res',base:r=>r.solC!=='In progress',num:r=>r.solC==='On time',sla:'solC',d:'Resolved within the priority target (Urgent 8h · High 24h · Normal 48h · Low 72h).'},
+  sol_on_l:{t:'Solve on time · Pending left out',agg:'pct',f:'resNP',base:r=>r.solL!=='In progress',num:r=>r.solL==='On time',sla:'solL'},
+  sol_miss_c:{t:'Solve missed · Pending counted',agg:'count',f:'res',p:r=>r.solC==='Missed',sla:'solC',d:'Tickets that passed their solve target.'},
+  sol_miss_l:{t:'Solve missed · Pending left out',agg:'count',f:'resNP',p:r=>r.solL==='Missed',sla:'solL'}
+};
+
+// ================= nav & top =================
+const NAV=[['Tickets','M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'],['Refund','M6 3h9l4 4v14H6z M9 12h6 M9 16h6'],['Student CRM','M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5'],['Surveys','M9 4h6v3H9z M7 5H5v16h14V5h-2 M9 13l2 2 4-4'],['Views','M4 4h6v6H4z M14 5h6 M14 9h6 M4 14h6v6H4z M14 15h6 M14 19h6'],['Manual Pay…','M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h3'],['Broadcast','M3 11v3l11 4V7z M14 9h3a3 3 0 0 1 0 6h-3'],['Insights','M3 12h4l3-7 4 14 3-7h4',1],['Calls','M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'],['AI Quality','M12 5a3 3 0 0 0-6 1 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1z M12 5v14 M12 9h4 M12 14h5'],['AI Chatbot','M5 8h14v11H5z M12 4v4 M9 13h.01 M15 13h.01'],['Users','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c0-4 3-6 7-6s7 2 7 6 M17 3a4 4 0 0 1 0 8'],['System setti…','M4 6h10 M18 6h2 M4 12h4 M12 12h8 M4 18h12 M14 4v4 M8 10v4 M16 16v4']];
+$('#navItems').innerHTML=NAV.map(([l,d,on])=>`<a href="#" class="${on?'on':''}" data-act="${on?'':'soon'}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${l}</a>`).join('');
+
+function syncTop(){
+  document.querySelectorAll('#viewTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
+  const q=$('#qsel');
+  if(S.view==='chats')q.innerHTML=[['all','All queues'],...availableQueues().map(q=>[q,q])].map(([v,l])=>opt(v,l,S.queue)).join('');
+  else q.innerHTML=[['all','All teams'],...TEAMS.map(t=>[t[0],t[0]])].map(([v,l])=>`<option value="${v}" ${S.team===v?'selected':''}>${l}</option>`).join('');
+}
+$('#qsel').addEventListener('change',e=>{if(S.view==='chats'){S.queue=e.target.value;delete TFS['bk-queue'];delete TFS.qperf;}else S.team=e.target.value;changed()});
+
+// ================= filter bar =================
+const opt=(v,l,cur)=>`<option value="${v}" ${cur===v?'selected':''}>${l}</option>`;
+function filterBar(){
+  const chats=S.view==='chats';
+  const agents=chats?availableAgents():[...CS_AGENTS,...ONB_AGENTS];
+  const statuses=chats?(S.queue==='all'&&S.agent==='all'&&S.dept==='all'?['Solved','Closed','Abandoned','Unresolved','Open']:['Solved','Transferred','Closed','Abandoned','Unresolved','Open']):['Open','Pending','Waiting for team','Resolved'];
+  const n=S.sub==='summary'?(chats?deptChats():fTickets()).length:(chats?RP.focus?.rows||deptChats():TP.focus?.rows||deptTickets()).length;
+  const chips=[];
+  if(S.account!=='all')chips.push(['account',S.account]);
+  if(chats&&S.queue!=='all')chips.push(['queue','Queue: '+S.queue]);
+  if(!chats&&S.team!=='all')chips.push(['team','Team: '+S.team]);
+  if(S.agent!=='all')chips.push(['agent','Agent: '+S.agent]);
+  if(chats&&S.channel!=='all')chips.push(['channel',S.channel]);
+  if(!chats&&S.priority!=='all')chips.push(['priority','Priority: '+S.priority]);
+  if(S.status!=='all')chips.push(['status','Status: '+S.status]);
+  if(chats&&S.wh)chips.push(['wh','Working hours only']);
+  return `<section class="card fbar">
+    <div class="f1">
+      <div class="gs"><label><svg class="ico" viewBox="0 0 24 24" style="color:var(--muted)"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M21 21l-5-5"/></svg>
+        <input id="gq" autocomplete="off" placeholder="Search all dates by transaction, chat, ticket, customer, phone, agent or topic…" aria-label="Search anything"><kbd>/</kbd></label>
+        <div class="gres" id="gres"></div></div>
+      <div class="pills"><button data-act="sub" data-v="summary" class="${S.sub==='summary'?'on':''}">Summary</button><button data-act="sub" data-v="report" class="${S.sub==='report'?'on':''}">Detailed ${chats?'chat':'ticket'} report</button></div>
+    </div>
+    <div class="f2">
+      <div class="pills">${DATES.map(([v,l])=>`<button data-act="date" data-v="${v}" class="${S.date===v?'on':''}">${l}</button>`).join('')}</div>
+      ${S.date==='range'?`<input type="date" class="inp" id="dFrom" value="${S.from||'2026-12-01'}" min="2026-11-01" max="2026-12-14" aria-label="From"><span class="muted">to</span><input type="date" class="inp" id="dTo" value="${S.to||'2026-12-14'}" min="2026-11-01" max="2026-12-14" aria-label="To">`:''}
+      <div class="pills">${[['all','All numbers'],['iSchool B2B','iSchool B2B'],['iSchool Support','iSchool Support']].map(([v,l])=>`<button data-act="acct" data-v="${v}" class="${S.account===v?'on':''}">${l}</button>`).join('')}</div>
+      ${deptSwitch('top')}
+      ${chats&&S.sub==='summary'&&(splitB2B()||S.account==='iSchool Support'&&S.queue==='all')?'<button class="lnk" data-act="compareDepts">Compare CS &amp; Onboarding</button>':''}
+    </div>
+    <div class="f2">
+      <select class="sel" data-f="agent" aria-label="Agent">${opt('all','All agents',S.agent)}${agents.map(a=>opt(a,a,S.agent)).join('')}</select>
+      ${chats?`<select class="sel" data-f="channel" aria-label="Channel">${opt('all','All channels',S.channel)}${CHANNELS.map(c=>opt(c[0],c[0],S.channel)).join('')}</select>`
+             :`<select class="sel" data-f="priority" aria-label="Priority">${opt('all','All priorities',S.priority)}${PRI.map(c=>opt(c[0],c[0],S.priority)).join('')}</select>`}
+      <select class="sel" data-f="status" aria-label="Status">${opt('all',chats?'All chat statuses':'All ticket statuses',S.status)}${statuses.map(s=>opt(s,s,S.status)).join('')}</select>
+      ${chats?`<label class="tog"><input type="checkbox" id="wh" ${S.wh?'checked':''}>Working hours only · 09:00–23:00</label>`:''}
+      <button class="btn" data-act="reset">Reset filters</button>
+      <span class="muted" style="margin-left:auto;font-size:11.5px">${S.sub==='summary'?(chats&&S.dept!=='all'?departments[S.dept]+' · ':'Overall · '):''}<b style="color:var(--ink)">${fmtN(n)}</b> ${chats?'chats':'tickets'} · ${rangeLabel()}</span>
+    </div>
+    ${chips.length?`<div class="chips">${chips.map(([k,l])=>`<span class="chip">${l}<button data-act="clr" data-k="${k}" aria-label="Remove">×</button></span>`).join('')}</div>`:''}
+  </section>`;
+}
+
+// ================= chats summary =================
+function kpi(label,val,key,sub,extra='',note=''){
+ const help=note||(S.view==='chats'?CD:TD)[key]?.d||'';
+ return `<div class="kpi" data-drill="${key}" ${extra}><div class="l">${label}${help?ii(esc(help)):''}</div>${sub?`<div class="s">${sub}</div>`:''}<div class="v">${val}</div></div>`
+}
+let scopes=[];
+function scopeAttr(rows,label=''){return `data-scope="${scopes.push({rows,label})-1}"`}
+const agentCount=rows=>new Set(parts(rows).map(p=>p.agent).filter(Boolean)).size;
+function agentRows(rows){
+ return rows.flatMap(r=>byField(r.parts,'agentL').map(ps=>grouped(r.conv,ps,true))).filter(r=>S.status==='all'||r.status===S.status)
+}
+function historyRow(c){
+ const ps=c.segs.map((s,k)=>period(c,s,k));
+ return {...c,...grouped(c,ps,false),qrecs:byField(ps,'queue').map(g=>grouped(c,g,true)),qtl:ps.map(x=>x.queue).join(' ')}
+}
+function normalized(v){return String(v??'').toLowerCase().replace(/\s+/g,'')}
+function hasPhone(phone,q){
+ if(!/^[\d\s()+.-]+$/.test(q))return false;
+ const d=q.replace(/\D/g,'').replace(/^0020/,'20'),n=phone.replace(/\D/g,'');
+ return !!d&&(n.includes(d)||n.replace(/^20/,'0').includes(d))
+}
+function matchChat(r,q){return [r.id,r.chat,r.cust,r.agentL,...(r.agents||[])].some(x=>normalized(x).includes(normalized(q)))||hasPhone(r.phone,q)}
+function matchTicket(r,q){return [r.id,r.subject,r.cust,r.agentL].some(x=>normalized(x).includes(normalized(q)))}
+function exact(v){return v==null?'':Number(v.toFixed(6))}
+const seconds=v=>v==null?'—':`<span title="${exact(v)} seconds">${fmtDur(v)}</span>`;
+const chatLabel=r=>r.isQ?r.queue:r.parts.map(p=>p.queue).join(' · ');
+const agentLabel=r=>r.agents?.length?r.agents.join(' · '):r.agentL;
+
+// Customer history uses its own filters and the full sample period.
+let H=null;
+const phoneLink=r=>`<button type="button" class="lnk phone" data-customer="${r.cust||''}" data-phone="${r.phone}" title="Open customer history">${r.phone}</button>`;
+const phoneKey=p=>String(p||'').replace(/\D/g,'').replace(/^(?:0020|20|0)/,'');
+const hcCols=[['id','Transaction ID'],['chat','Chat ID'],['phone','Phone'],['t','Interaction'],['account','Account'],['queueLabel','Queue'],['agentNames','Agent'],['frt','First response'],['srt','Response time'],['wait','Wait time'],['res','Resolution'],['xin','Transfers'],['status','Status']];
+function lifetimeRow(c){
+ const clock=S.wh;
+ try{S.wh=false;return historyRow(c)}finally{S.wh=clock}
+}
+function openHistory(id,phone){
+ const c=(id&&CUST.find(x=>x.id===id))||CUST.find(x=>phoneKey(x.phone)===phoneKey(phone));if(!c)return;
+ const rows=CHATS.filter(x=>x.cust?x.cust===c.id:phoneKey(x.phone)===phoneKey(c.phone)).map(x=>{
+   const r=lifetimeRow(x);return {...r,queueLabel:chatLabel(r),agentNames:agentLabel(r)}
+ });
+ const root=$('#customerPanel'),modal=$('#mdl'),prior=modal.classList.contains('on')?$('#mbox').innerHTML:null;
+ if(H&&H.id===c.id){modal.classList.remove('on');return}
+ modal.classList.remove('on');
+ H={id:c.id,rows,prior,sort:'t',dir:-1,segment:'all',q:'',from:'',to:'',account:'',queue:'',agent:'',status:'',focus:document.activeElement};
+ const solved=rows.filter(r=>r.status==='Solved'),m=M(rows);
+ const stat=(label,value,key)=>`<button data-segment="${key}">${label}<b>${value}</b></button>`;
+ const sel=(field,values)=>`<select class="sel" data-hf="${field}" aria-label="History ${field}"><option value="">All ${field}s</option>${[...new Set(values)].sort().map(v=>`<option>${v}</option>`).join('')}</select>`;
+ root.innerHTML=`<div class="dh"><div><div class="k">CUSTOMER HISTORY</div><h3>${c.phone} <span class="muted sm">${c.id}</span></h3><div class="muted sm">All accounts · Available history · ${fmtDay(START)} – ${fmtDay(NOW)}</div></div><button class="x" data-history-close aria-label="Close customer history">×</button></div>
+ <div class="hBody"><div class="hStats">${stat('Conversations',fmtN(rows.length),'all')}${stat('Resolved',fmtN(solved.length),'solved')}${stat('Open',fmtN(m.open),'open')}${stat('Transferred',fmtN(m.xfer),'moved')}${stat('Avg resolution',fmtDur(m.avgRes),'average')}${stat('First interaction',rows.length?fmtDTs(rows[0].t):'—','first')}${stat('Latest interaction',rows.length?fmtDTs(rows.at(-1).t):'—','last')}</div>
+ <div class="sh"><h2>Historical conversations</h2><button class="lnk" data-history-clear>Clear filters</button></div>
+ <div class="tools"><input class="inp" id="hq" data-hf="q" type="search" placeholder="Search conversations…" aria-label="Search history">
+ <label class="ql">From <input class="inp" type="date" data-hf="from" min="${isoDay(START)}" max="${isoDay(NOW)}"></label><label class="ql">To <input class="inp" type="date" data-hf="to" min="${isoDay(START)}" max="${isoDay(NOW)}"></label>
+ ${sel('account',rows.map(x=>x.account))}${sel('queue',rows.flatMap(x=>x.parts.map(p=>p.queue)))}${sel('agent',rows.flatMap(x=>x.parts.map(p=>p.agentL)))}${sel('status',rows.map(x=>x.status)).replace('All statuss','All statuses')}</div>
+ <div class="sm muted" id="hCount"></div><div class="scroll tw" id="hList"></div></div>`;
+ root.classList.add('on');$('#customerBack').classList.add('on');$('#gres')?.classList.remove('on');
+ root.scrollTop=0;renderCustomer();$('#hq').focus()
+}
+function closeHistory(){
+ if(!H)return;
+ const old=H;H=null;$('#customerPanel').classList.remove('on');$('#customerBack').classList.remove('on');
+ if(old.prior){$('#mbox').innerHTML=old.prior;$('#mdl').classList.add('on')}else old.focus?.focus?.({preventScroll:true})
+}
+function renderCustomer(){
+ if(!H)return;
+ const {rows,segment,q,from,to,account,queue,agent,status,sort,dir}=H;
+ const list=sortRows(rows.filter((r,i)=>{
+  if(segment==='solved'&&r.status!=='Solved'||segment==='average'&&r.res==null||segment==='open'&&r.status!=='Open'||segment==='moved'&&!r.transferred||segment==='first'&&i!==0||segment==='last'&&i!==rows.length-1)return false;
+  if(from&&isoDay(r.t)<from||to&&isoDay(r.t)>to||account&&r.account!==account||status&&r.status!==status)return false;
+  return r.parts.some(p=>(!queue||p.queue===queue)&&(!agent||p.agentL===agent))&&(!q||matchChat(r,q)||normalized([r.account,r.queueLabel,r.status,r.topic,r.channel].join(' ')).includes(normalized(q)))
+ }),sort,dir);
+ $('#hCount').textContent=`${list.length} of ${rows.length} conversations · Elapsed time · Egypt time`;
+ $('#customerPanel').querySelectorAll('[data-segment]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.segment===segment)));
+ const val=(r,k)=>k==='t'?fmtDT(r.t):k==='phone'?phoneLink(r):['frt','srt','res','wait'].includes(k)?seconds(r[k]):k==='status'?bdg(r[k]):k==='id'||k==='chat'?`<span class="idl">${r[k]}</span>`:r[k];
+ $('#hList').innerHTML=`<table class="t"><thead><tr>${hcCols.map(([k,l])=>`<th class="lft ${sort===k?'on':''}" data-hsort="${k}">${l} ${sort===k?dir===1?'↑':'↓':'⇅'}</th>`).join('')}</tr></thead>
+ <tbody>${list.map(r=>`<tr data-chat="${r.id}" class="row">${hcCols.map(([k])=>`<td class="lft">${val(r,k)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="13">No conversations match these filters.</td></tr>'}</tbody></table>`;
+ interactive($('#hList'))
+}
+document.addEventListener('input',e=>{
+ const k=e.target.dataset.hf;if(!H||!k)return;H[k]=e.target.value;
+ if((k==='from'||k==='to')&&H.from&&H.to&&H.from>H.to){const other=k==='from'?'to':'from';H[other]=H[k];document.querySelector('[data-hf="'+other+'"]').value=H[k]}
+ renderCustomer()
+});
+function historyClick(t){
+ const p=t.closest('[data-customer]');
+ if(p){openHistory(p.dataset.customer,p.dataset.phone);return true}
+ if(!H)return false;
+ if(t.closest('[data-history-close]')){closeHistory();return true}
+ if(t.closest('[data-history-clear]')){H.segment='all';$('#customerPanel').querySelectorAll('[data-hf]').forEach(el=>{H[el.dataset.hf]='';el.value=''});renderCustomer();return true}
+ const card=t.closest('[data-segment]');
+ if(card){H.segment=card.dataset.segment===H.segment?'all':card.dataset.segment;if(H.segment==='average'){H.sort='res';H.dir=-1}renderCustomer();return true}
+ const th=t.closest('[data-hsort]');
+ if(th){const k=th.dataset.hsort;H.dir=H.sort===k?-H.dir:1;H.sort=k;renderCustomer();return true}
+ return false
+}
+
+// Supplemental demo metadata for the reference views. Does not consume the baseline RNG.
+const subtopics={'Normal inquires':['Account access','Schedule inquiry','Course information'],'Operation':['Tutor availability','Session changes','Attendance'],'Website new UI':['Sign in','Navigation','Student profile'],'iSchool Engagements messages':['Reminders','Announcements'],'Live session':['Join session','Audio or video','Late start'],'Education':['Course material','Progress review'],'Billing':['Payment link','Invoice']};
+let detailGroup='day',bySub=false;
+const expandedTopics=new Set();
+const extraData=new Map();
+for(const c of CHATS){
+ const rng=mulberry32(Number(c.chat.slice(3))),subs=subtopics[c.topic]||[];
+ const requests=c.status==='Solved'&&c.agent!=='AI Chatbot'&&rng()<.7?Math.min(c.msgsC,1+Math.floor(3*rng())):null;
+ const session=c.segs.some(p=>p.q==='Customer Support')&&rng()<.32?new Date(c.t.getFullYear(),c.t.getMonth(),c.t.getDate(),10+Math.floor(rng()*13),rng()<.5?0:30):null;
+ extraData.set(c.id,{requests,session,subtopic:subs[Math.floor(rng()*subs.length)]||'No sub-topic',reopened:rng()<.024})
+}
+Object.assign(FL,{requests:'Request count',perRequest:'Time per request',fromMessage:'Solve from message',fromAssign:'Solve from assignment'});
+Object.assign(CD,{
+ session_solved:{t:'Solved session-day chats',agg:'count',f:'fromMessage',p:r=>r.fromMessage!=null,d:'Conversations solved after a same-day message, including resolutions in another queue.'},
+ requests:{t:'Solves with request count',agg:'count',f:'requests',p:r=>r.requests!=null,d:'Solved chats where the agent recorded a request count.'},
+  req_avg:{t:'Resolution time per request',agg:'ratio',f:'perRequest',d:'Total active resolution time divided by all recorded requests. Only solves with a recorded count qualify. The target is 4 minutes per request.'},
+  req_target:{t:'On target',agg:'pct',f:'perRequest',base:r=>r.perRequest!=null,num:r=>r.perRequest<=240,goal:'≤ 4 min per request',d:'Share of eligible solved chats that took at most 4 minutes per request.'},
+ session_before:{t:'Solved before session',agg:'pct',f:'fromMessage',base:()=>true,num:r=>r.before,d:'Share of session-day chats solved before the scheduled start.'},
+ session_message:{t:'Solve from message',agg:'avg',f:'fromMessage',d:'First message until final resolution for solved session-day chats.'},
+ session_assign:{t:'Solve from assignment',agg:'avg',f:'fromAssign',d:'First assignment until final resolution for solved session-day chats.'},
+ reopened_topic:{t:'Reopened after solve',agg:'count',f:'res',p:r=>r.reopened},
+});
+function withFields(r){
+ const meta=extraData.get(r.id),c=r.conv;
+ const requests=r.res!=null?meta.requests:null;
+ const fromMessage=c.res==null?null:elapsed(c,0,c.res),fromAssign=c.res==null?null:elapsed(c,c.segs[0].wait,c.res);
+ return {...r,...meta,requests,perRequest:requests?r.res/requests:null,fromMessage,fromAssign,before:!!(c.finalT&&meta.session&&c.finalT<meta.session)}
+}
+function requestMetrics(rows){
+ const solved=rows.filter(r=>r.res!=null).map(withFields),eligible=solved.filter(r=>r.requests);
+ const n=sum(eligible.map(r=>r.requests)),active=sum(eligible.map(r=>r.res));
+ return kpi('Per request',fmtDur(n?active/n:null),'req_avg',null,scopeAttr(eligible))+kpi('On target',pctS(eligible.filter(CD.req_target.num).length,eligible.length),'req_target',null,scopeAttr(eligible))+kpi('Counted',fmtN(eligible.length)+' / '+fmtN(solved.length),'requests','Solves with a request count',scopeAttr(eligible))
+}
+function refCell(value,key,rs,label,raw=value){
+ return `<td class="c" data-r="${raw??''}" data-drill="${key}" ${scopeAttr(rs,label)}>${value}</td>`
+}
+function referenceTables(rows,ev){
+ const groups=new Map();
+ function add(r,k,t=r.t){
+  const stamp=detailGroup==='week'?offsetDay(sod(t),-t.getDay()):detailGroup==='month'?new Date(t.getFullYear(),t.getMonth(),1):sod(t);
+  if(!groups.has(+stamp))groups.set(+stamp,{received:[],customers:[],assignments:[],solved:[]});
+  groups.get(+stamp)[k].push(r)
+ }
+ for(const r of rows)add(r,'received');
+ for(const r of ev.customers)for(const t of r.messageTimes)add({...r,t},'customers',t);
+ for(const r of ev.assignments)add(r,'assignments');
+ for(const r of ev.solved)add(r,'solved');
+ const periods=[...groups].sort((a,b)=>a[0]-b[0]).map(([ts,group])=>{
+  const d=new Date(ts),label=detailGroup==='month'?MN[d.getMonth()]+' '+d.getFullYear():detailGroup==='week'?'Week of '+fmtDay(d):fmtDay(d);
+  const customers=uniqueRows(group.customers),{received,assignments,solved}=group;
+  const cell=(v,k,rs)=>refCell(fmtN(v),k,rs,label,v);
+  const messages=(k,field)=>{const v=avg(solved.map(r=>r[field]));return refCell(v?.toFixed(1)??'—',k,solved,label,v)};
+  return `<tr><td data-r="${ts}">${label}</td>${cell(phoneCount(customers),'customers',customers)}${cell(phoneCount(assignments),'unique_assigned',assignments)}${cell(assignments.length,'assignments',assignments)}${cell(received.length,'all',received)}${messages('msgs_c','msgsC')}${messages('msgs_a','msgsA')}</tr>`
+ }).join('');
+
+
+
+
+
+
+
+
+
+
+
+ const sessions=rows.filter(r=>extraData.get(r.id).session&&(!r.isQ||r.queue==='Customer Support')).map(withFields);
+ return sessionTable(sessions)+`<section class="card"><div class="sh"><h2>Breakdown${S.dept==='all'?'':`<small>${departments[S.dept]}</small>`}</h2><div class="pills">${['day','week','month'].map(g=>`<button data-period="${g}" class="${detailGroup===g?'on':''}">${g[0].toUpperCase()+g.slice(1)}</button>`).join('')}</div></div>
+ <div class="scroll tw"><table class="t" data-tid="periods"><thead><tr><th>Period</th><th>Customers</th><th>Unique assigned</th><th>Total assignments</th><th>Sessions received</th><th>Customer msgs / session</th><th>Our msgs / session</th></tr>${frow('periods',[{k:'period',t:'s'},...['customers','unique','assignments','sessions','customerAvg','teamAvg'].map(k=>({k,t:'n'}))])}</thead><tbody>${periods||'<tr><td colspan="7">No matching conversations</td></tr>'}</tbody></table></div></section>`
+}
+function sessionTable(rs){
+ if(!rs.length)return '';
+ const solved=rs.filter(r=>r.fromMessage!=null),metric=(label,val,k)=>kpi(label,val,k,null,scopeAttr(rs,'Session-day chats'));
+ const rate=l=>pctS(l.filter(r=>r.before).length,l.length);
+ const time=(l,k)=>fmtDur(avg(l.map(r=>r[k]).filter(v=>v!=null)));
+ const ranges=[['More than 4h before',240,Infinity],['2–4h before',120,240],['1–2h before',60,120],['Less than 1h before',0,60],['During / after session',-Infinity,0]];
+ return `<section class="card"><h2>Session-day chats ${ii('Customer Support chats on the date of a simulated iSchool session. Times include solved chats only.')}</h2>
+ <div class="sessionStats">${metric('Session-day chats',fmtN(rs.length),'all')}${metric('Unique customers',fmtN(phoneCount(rs)),'customers')}${metric('Solved',fmtN(solved.length),'session_solved')}${metric('Solved before session',rate(rs),'session_before')}${metric('Solve from message',time(rs,'fromMessage'),'session_message')}${metric('Solve from assignment',time(rs,'fromAssign'),'session_assign')}</div>
+ <div class="scroll"><table class="t" data-tid="sessionDay"><thead><tr><th>Customer wrote</th><th>Chats</th><th>Solved before session</th><th>Solve from message</th><th>Solve from assignment</th></tr></thead><tbody>
+ ${ranges.map(([name,lo,hi])=>{const group=rs.filter(r=>{const mins=(r.session-r.conv.t)/60000;return mins>lo&&mins<=hi});const cell=(v,k)=>refCell(v,k,group,name);
+ return `<tr><td>${name}</td>${cell(fmtN(group.length),'all')}${cell(rate(group),'session_before')}${cell(time(group,'fromMessage'),'session_message')}${cell(time(group,'fromAssign'),'session_assign')}</tr>`}).join('')}</tbody></table></div></section>`
+}
+function topics(all){
+ const s=all.filter(r=>r.status==='Solved'&&(S.topQ==='all'||r.queue===S.topQ)&&(S.topCh==='all'||r.channel===S.topCh)).map(withFields);
+ const quick=qsel('topQ','Queue',[['all','All queues'],...QUEUES.map(q=>[q,q])])+qsel('topCh','Channel',[['all','All channels'],...CHANNELS.map(c=>[c[0],c[0]])]);
+ const cols=[{k:'topic',t:'s'},{k:'solves',t:'n'},{k:'share',t:'p'},{k:'res',t:'d'},{k:'agents',t:'n'},{k:'xfer',t:'n'},{k:'reopened',t:'n'},null];
+ function row(tr,nested=false){
+  const k=tr[0].topic,name=nested?tr[0].subtopic:k,v=tr.length,ar=avg(tr.map(r=>r.res).filter(x=>x!=null)),ag=agentCount(tr),xf=tr.filter(r=>r.transferred).length,re=tr.filter(r=>r.reopened).length;
+  const subs=byField(tr,'subtopic').sort((a,b)=>b.length-a.length),expand=!nested&&!bySub&&subtopics[k],shown=expandedTopics.has(k);
+  const label=nested&&bySub?k+' · '+name:name;
+  const hit=(v,key,raw)=>refCell(v,key,tr,label,raw);
+  const share=`<td class="c" data-r="${v/s.length}" data-drill="topic_share" data-topic="${k}" data-subtopic="${nested?name:''}" ${scopeAttr(s,label)}>${(100*v/s.length).toFixed(1)}%</td>`;
+  return `<tr class="${nested&&!bySub?'subrow':''}">${hit(label,'solved',label)}${hit(fmtN(v),'solved',v)}${share}${hit(fmtDur(ar),'res_avg',ar)}${hit(ag,'topic_agents',ag)}${hit(fmtN(xf),'topic_xfer',xf)}${hit(fmtN(re),'reopened_topic',re)}<td>${expand?`<button class="lnk" data-toggle-topic="${k}">${shown?'Hide':'Show '+subs.length}</button>`:'—'}</td></tr>`+(expand&&shown?subs.map(a=>row(a,true)).join(''):'')
+ }
+ const groups=byField(s,'topic').sort((a,b)=>b.length-a.length);
+ return `<section class="card"><div class="sh"><h2>Solve topics <span class="pills"><button data-topic-mode="topic" class="${bySub?'':'on'}">By topic</button><button data-topic-mode="sub" class="${bySub?'on':''}">By sub-topic</button></span></h2><button class="lnk" data-drill="solved" ${scopeAttr(s)}>${fmtN(s.length)} solves</button></div>
+ ${tbar('topics',quick)}<div class="scroll tw"><table class="t" data-tid="topics"><thead><tr><th>${bySub?'Topic · sub-topic':'Topic'}</th><th>Solves</th><th>Share</th><th>Avg resolution</th><th>Agents involved</th><th>Transferred</th><th>Reopened after solve</th><th>Sub-topics</th></tr>${frow('topics',cols)}</thead>
+ <tbody>${groups.map(g=>bySub?byField(g,'subtopic').map(s=>row(s,true)).join(''):row(g)).join('')||'<tr><td colspan="8">No matching solves</td></tr>'}</tbody></table></div></section>`
+}
+function referenceClick(t){
+ const x=t.closest('[data-period],[data-topic-mode],[data-toggle-topic]');if(!x)return false;
+ if(x.dataset.period)detailGroup=x.dataset.period;
+ if(x.dataset.topicMode)bySub=x.dataset.topicMode==='sub';
+ const k=x.dataset.toggleTopic;if(k)expandedTopics.has(k)?expandedTopics.delete(k):expandedTopics.add(k);
+ render();return true
+}
+
+function chatsSummary(){
+ const rows=deptChats(),detail=rows,m=M(rows),ev=statsForPeriod();
+ const {assignments,solved,waits,first,later,noReply,timed,abandoned,unresolved}=ev;
+ const wc=waits.map(r=>r.wait),fc=first.map(r=>r.frt),rc=later.map(r=>r.reply),active=timed.map(r=>r.res);
+ const pauses=avg(timed.map(r=>r.inclusive)),p90=quant(wc,.9);
+ const solvedBot=solved.filter(r=>r.agent==='AI Chatbot'),moved=rows.filter(r=>r.transferred);
+ const item=(label,val,key,rs,sub='',note='')=>kpi(label,val,key,sub,scopeAttr(rs),note);
+ const msg=(label,k,key)=>item(label,avg(solved.map(r=>r[k]))?.toFixed(1)??'—',key,solved);
+ const bands=[['len_q','Quick','1–2 msgs','#1769ff'],['len_s','Short','3–6','#5b9bff'],['len_m','Medium','7–14','#fb923c'],['len_l','Long','15+','#f97316']].map(([key,label,desc,color])=>({key,label,desc,color,rs:solved.filter(CD[key].p)}));
+ const scoped=S.dept!=='all'||S.agent!=='all'||S.queue!=='all';
+ const states=[['solved','Solved',m.solved,'green'],...(scoped?[['transferred_out','Transferred out',m.transferred,'purple']]:[]),['closed','Closed without a solution',m.closed,'muted'],['abandoned','Left before a reply',m.abandoned,'red'],['unresolved','Unresolved',m.unresolved,'amber'],['open','In progress',m.open,'blue']];
+ return `<div class="g2 chatMain">
+ <section class="card"><h2>Volume</h2><div class="kg">
+ ${item('Customers who messaged',fmtN(phoneCount(ev.customers)),'customers',ev.customers)}
+ ${item('Unique assigned',fmtN(phoneCount(assignments)),'unique_assigned',assignments)}
+ ${item('Total assignments',fmtN(assignments.length),'assignments',assignments)}
+ ${item('Solved sessions',fmtN(solved.length),'completed',solved,`<button class="smalllink" data-drill="bot" ${scopeAttr(solvedBot)}>${fmtN(solvedBot.length)} by the chatbot alone</button>`)}
+ ${item('Transferred chats',fmtN(moved.length),'transfer_count',moved)}
+ </div></section>
+ <section class="card"><h2>Messages per session <small>Average · solved chats</small></h2><div class="kg">
+ ${msg('Customer messages','msgsC','msgs_c')}${msg('Our messages','msgsA','msgs_a')}${msg('Total messages','msgs','msgs_t')}
+ </div><div class="muted sm" style="margin-top:14px">Session length · messages from both sides</div>
+ <div class="slen">${bands.map(b=>`<i style="width:${100*b.rs.length/(solved.length||1)}%;background:${b.color}" data-drill="${b.key}" ${scopeAttr(b.rs)} aria-label="${b.label}"></i>`).join('')}</div>
+ <div class="g4" style="gap:8px">${bands.map(b=>`<div class="kpi" data-drill="${b.key}" ${scopeAttr(b.rs)}><div><span style="color:${b.color}">●</span> ${b.label}</div><div class="muted sm">${b.desc}</div><div class="sm">${pctS(b.rs.length,solved.length)} · ${fmtN(b.rs.length)}</div></div>`).join('')}</div>
+ </section></div>
+ <section class="card" id="outcomes"><h2>Chat outcomes ${ii('Visits received during the selected period, grouped by their outcome.')}</h2>
+ <div class="g5" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))">${states.map(([key,label,n,color])=>`<div class="tile" data-drill="${key}" ${scopeAttr(rows)}><div class="l"><span>${label}${ii(esc(CD[key].d))}</span><span>${pctS(n,rows.length)}</span></div><div class="v">${fmtN(n)}</div><div class="bar"><i style="width:${rows.length?n/rows.length*100:0}%;background:var(--${color})"></i></div></div>`).join('')}</div></section>
+ <section class="card" id="timeCards"><h2>Response times <small>${S.wh?'Working hours · 09:00–23:00 daily':'Egypt time'}</small></h2>
+ <div class="g4" style="margin-top:14px">
+ <div class="inner"><h3>Wait time</h3><div class="kg">
+ ${item('Average',fmtDur(avg(wc)),'wait_avg',waits)}
+ ${item('Median',fmtDur(median(wc)),'wait_med',waits,`<button class="smalllink" data-drill="p90" ${scopeAttr(waits)}>${p90==null?"90th percentile —":"90% within "+fmtDur(p90)}</button>`,CD.wait_med.d+(p90==null?'':' 90% were within '+fmtDur(p90)+'.'))}
+ ${item('Waits',fmtN(waits.length),'waits',waits)}
+ ${item('Abandoned',fmtN(abandoned.length),'abandoned',abandoned)}
+ </div></div>
+ <div class="inner"><h3>First response</h3><div class="kg">
+ ${item('Average',fmtDur(avg(fc)),'frt_avg',first)}
+ ${item('Within 60s',pctS(fc.filter(x=>x<=60).length,fc.length),'frt_60',first)}
+ ${item('Median',fmtDur(median(fc)),'frt_med',first)}
+ ${item('Answered',fmtN(fc.length),'answered',first)}
+ ${item('No reply',fmtN(noReply.length),'noreply',noReply)}
+ </div></div>
+ <div class="inner"><h3>Response time</h3><div class="kg">
+ ${item('Average',fmtDur(avg(rc)),'response_avg',later)}
+ ${item('Within 35s',pctS(rc.filter(x=>x<=35).length,rc.length),'response_35',later)}
+ ${item('Median',fmtDur(median(rc)),'response_med',later)}
+ ${item('Replies',fmtN(rc.length),'response_count',later)}
+ </div></div>
+ <div class="inner"><h3>Resolution</h3><div class="kg">
+ ${item('Average',fmtDur(avg(active)),'res_avg',timed,`<button class="smalllink" data-drill="inclusive_avg" title="View average including customer waits · ${fmtDur(pauses)}" aria-label="View resolution including customer waits · ${fmtDur(pauses)}" ${scopeAttr(timed)}>Excludes customer waits</button>`,CD.res_avg.d+(pauses==null?'':' Including customer waits, the average is '+fmtDur(pauses)+'.'))}
+ ${item('Median',fmtDur(median(active)),'res_med',timed)}
+ ${requestMetrics(timed)}
+ ${item('Unresolved',fmtN(unresolved.length),'unsolved_end',unresolved)}
+ </div></div></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <section class="card deptSection" id="deptStart">
+    <div class="deptHeading">${deptSwitch('detail')}
+    <div class="deptDims">
+      <div class="pills">${[['agent','By agent'],['hour','By hour'],['queue',splitB2B()?'By department':'By queue'],['day','By day']].map(([v,l])=>`<button data-act="bk" data-v="${v}" class="${S.bk===v?'on':''}">${l}</button>`).join('')}</div>
+
+    </div></div>
+    ${!detail.length&&S.dept!=='all'?`<div class="muted sm">No chats match these filters. <button class="lnk" data-act="reset">Reset filters</button></div>`:''}${breakdown(detail)}
+  </section>
+  ${queueSections()}
+  ${historySection()}
+  ${referenceTables(detail,ev)}
+  ${topics(detail)}`;
+}
+
+const BC=[['Chats','chats','all','n'],['Waits','waits','waits','n'],['Avg wait','avgWait','wait_avg','d'],['Median wait','medWait','wait_med','d'],['Abandoned','abandoned','abandoned','n'],['First response','avgFrt','frt_avg','d'],['Median first','medFrt','frt_med','d'],['First ≤ 60s','frt60','frt_60','p'],['Response time','avgResponse','response_avg','d'],['Median reply','medSrt','response_med','d'],['Reply ≤ 35s','srt35','response_35','p'],['Replies','replies','response_count','n'],['No reply','noReply','noreply','n'],['Solved','solved','solved','n'],['Closed','closed','closed','n'],['Resolution','avgRes','res_avg','d'],['Median resolution','medRes','res_med','d'],['Unresolved','unresolved','unresolved','n'],['Transferred out','xoutN','xout','n'],['Time in queue','avgQdur','qdur_avg','d'],['Time to transfer','avgTtt','ttt_avg','d'],['SLA met','slaRate','sla_ok','p']];
+const fmtC=(v,t)=>t==='n'?fmtN(v):t==='d'?fmtDur(v):P(v);
+function breakdown(rows){
+  if(S.bk==='queue')rows=deptQueueRows();
+  const totals=rows;if(S.bk==='agent')rows=agentRows(rows);
+  const dim={agent:'agentL',queue:'queue',day:'day',hour:'hourL'}[S.bk];
+  const g=new Map();rows.forEach(r=>{const k=dim==='queue'?comparisonKey(r):r[dim];if(!g.has(k))g.set(k,{k,ts:r.t,rows:[]});g.get(k).rows.push(r)});
+  let list=[...g.values()].map(x=>({...x,m:M(x.rows)}));
+  if(S.bk==='agent'){if(S.bkAq!=='all')list=list.filter(x=>AGQ(x.k)===S.bkAq);if(S.bkHide)list=list.filter(x=>x.k!=='Unassigned'&&x.k!=='AI Chatbot')}
+  if(S.bk==='hour'&&S.bkH!=='all')list=list.filter(x=>{const h=+x.k.slice(0,2),w=h>=9&&h<23;return S.bkH==='work'?w:!w});
+  if(S.bk==='day'&&S.bkD!=='all')list=list.filter(x=>S.bkD==='weekend'?isWE(x.ts):!isWE(x.ts));
+  if(S.bkSort)list.sort((a,b)=>((a.m[S.bkSort]??-1)-(b.m[S.bkSort]??-1))*S.bkDir);
+  else if(dim==='day')list.sort((a,b)=>a.ts-b.ts);else if(dim==='hourL')list.sort((a,b)=>a.k<b.k?-1:1);else list.sort((a,b)=>b.m.chats-a.m.chats);
+  const tm=M(totals);
+  const hot=(k,v)=>(k==='avgWait'&&v>tm.avgWait*1.5)||(k==='avgFrt'&&v>tm.avgFrt*1.5)||(k==='avgRes'&&v>tm.avgRes*1.4)||(k==='avgResponse'&&v>tm.avgResponse*1.5);
+  const tid='bk-'+S.bk;
+  const quick=S.bk==='agent'?qsel('bkAq','Agent’s queue',[['all','All queues'],...QUEUES.map(q=>[q,q])])+qchk('bkHide','Hide chatbot and unassigned')
+    :S.bk==='hour'?qsel('bkH','Hours',[['all','All hours'],['work','Working hours (09–23)'],['off','Off hours']])
+    :S.bk==='day'?qsel('bkD','Days',[['all','All days'],['weekday','Weekdays (Sun–Thu)'],['weekend','Weekend (Fri–Sat)']]):'';
+  const first=S.bk==='queue'?{k:'k',t:'e',o:comparisonKeys()}:{k:'k',t:'s'};
+  return tbar(tid,quick)+`<div class="scroll tw"><table class="t" data-tid="${tid}"><thead><tr><th>${S.bk==='queue'&&splitB2B()?'Department':S.bk}</th>${BC.map(c=>`<th data-act="bksort" data-v="${c[1]}" class="${S.bkSort===c[1]?'on':''}">${c[0]} ${S.bkSort===c[1]?(S.bkDir<0?'↓':'↑'):'⇅'}</th>`).join('')}</tr>${frow(tid,[first,...BC.map(c=>({k:c[1],t:c[3]}))])}</thead><tbody>
+  ${list.map(x=>`<tr><td data-r="${x.k}">${S.bk==='agent'&&x.k!=='Unassigned'&&x.k!=='AI Chatbot'?`<button class="lnk" data-act="agentReport" ${scopeAttr(x.rows)} data-v="${x.k}">${x.k}</button>`:S.bk==='queue'?deptQueueName(x.k):x.k}</td>${BC.map(c=>`<td class="c ${hot(c[1],x.m[c[1]])?'hot':''}" data-r="${x.m[c[1]]??''}" data-drill="${c[2]}" ${dim==='queue'?comparisonScope(x.rows,x.k):scopeAttr(x.rows,x.k)}>${fmtC(x.m[c[1]],c[3])}</td>`).join('')}</tr>`).join('')}
+  </tbody><tfoot><tr><td>${S.bk==='queue'?(splitB2B()?'Total (B2B)':'Total (queue records)'):S.dept==='all'?'Total (all chats)':'Total ('+departments[S.dept]+')'}</td>${BC.map(c=>`<td class="c" data-drill="${c[2]}" ${scopeAttr(totals)}>${fmtC(tm[c[1]],c[3])}</td>`).join('')}</tr></tfoot></table></div>`;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ================= queue analytics =================
+let XP={};
+const ii=t=>`<i class="ii" role="button" tabindex="0" aria-label="${t}" data-tip="${t}">i</i>`;
+const QPAL=['#2563eb','#7c3aed','#0d9488','#db2777','#ea580c','#475569'];
+const qcol=q=>QPAL[Math.max(0,QUEUES.indexOf(q===departments.cs?'Customer Support':q===departments.onb?'On boarding':q))%QPAL.length];
+const qdot=q=>`<span class="qd" style="background:${qcol(q)}"></span>`;
+const OUTB={Transferred:['tr','Transferred'],Resolved:['ok','Resolved'],'In progress':['prog','Ongoing'],Closed:['cl','Closed'],Abandoned:['miss','Abandoned'],Unresolved:['prog','Unresolved'],
+  Solved:['ok','Resolved'],Open:['prog','Ongoing'],Met:['ok','SLA met'],Breached:['miss','SLA breached']};
+const bdg=x=>{const o=OUTB[x]||['cl',x];return `<span class="b ${o[0]}">${o[1]}</span>`};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const legend=items=>`<div class="legend">${items.map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`;
+const QB=[['Total conversations received','chats','all','n','Unique conversations received. Coming back to the same queue does not count twice.'],
+  ['Conversations handled','handled','handled','n','Assigned to an agent or chatbot.'],['Ongoing conversations','open','open','n','Conversations still open here.'],['Average response time','avgResponse','response_avg','d','All later human replies, timed from the oldest unanswered customer message.'],
+  ['Transferred in','xinN','xin','n','Received from another queue. The queue’s timer starts when it receives the chat.'],
+  ['Transferred out','xoutN','xout','n','Passed to another queue at least once.'],
+  ['Resolved conversations','solved','solved','n','Resolved while in this queue. A conversation can return to a queue and be resolved there.'],
+  ['Average waiting time','avgWait','wait_avg','d','Unanswered customer message to first human assignment. Excludes abandoned and already-owned chats.'],
+  ['Average first response','avgFrt','frt_avg','d','Assignment until the agent’s first reply in this queue.'],
+  ['Replies within 35 seconds','srt35','response_35','p','Share of later human replies within 35 seconds.'],
+  ['Average time in queue','avgQdur','qdur_avg','d','Receipt until resolved, transferred or now. Several periods in the same queue are added together.'],
+  ['Average time to transfer','avgTtt','ttt_avg','d','Receipt until transfer, for periods that ended in a transfer.'],
+  ['Average time to resolve','avgRes','res_avg','d','From first assignment in this queue to solve, excluding customer waits and time in other queues.'],
+  ['SLA compliance','slaRate','sla_ok','p','Assessed conversations where the queue met its own first-reply and handling targets.'],
+  ['SLA breaches','slaBreach','sla_breach','n','Conversations with at least one breached handling period in this queue.']];
+const compactNames={chats:'Received',handled:'Handled',xinN:'Transfers in',xoutN:'Transfers out',solved:'Resolved',open:'Ongoing',avgWait:'Avg wait',avgFrt:'First reply',avgResponse:'Avg reply',srt35:'Reply ≤ 35s',avgQdur:'In queue',avgTtt:'To transfer',avgRes:'To resolve',slaRate:'SLA met',slaBreach:'Breaches'};
+const queueMetrics=Object.keys(compactNames).map(key=>QB.find(x=>x[1]===key));
+function secB(qs){
+ const cell=([label,k,dr,u],q,m,rows)=>`<td class="c ${k==='slaBreach'&&m[k]?'bad':''}" data-r="${m[k]??''}" data-drill="${dr}" ${comparisonScope(rows,q)}>${fmtC(m[k],u)}</td>`;
+ return `<div class="sh"><h2>${splitB2B()?'Department':'Queue'} performance</h2><span class="muted sm">${rangeLabel()}</span></div>
+ <div class="scroll tw"><table class="t qb" data-tid="qperf"><thead><tr><th>${splitB2B()?'Department':'Queue'}</th>${queueMetrics.map(([label,k,dr,u,tip])=>`<th data-tip="${esc(label+' · '+tip)}">${compactNames[k]}</th>`).join('')}</tr>${frow('qperf',[{k:'queue',t:'e',o:comparisonKeys()},...queueMetrics.map(([,k,,t])=>({k,t}))])}</thead>
+ <tbody>${qs.map(([q,r,m])=>`<tr><td data-r="${q}">${qdot(q)}${deptQueueName(q)}${ii('First reply ≤ '+fmtDur(QSLA[splitB2B()?b2bQueue:q].frt)+' · Handling ≤ '+fmtDur(QSLA[splitB2B()?b2bQueue:q].handle))}</td>${queueMetrics.map(row=>cell(row,q,m,r)).join('')}</tr>`).join('')||'<tr><td colspan="16">No matching queue visits</td></tr>'}</tbody></table></div>`
+}
+function queueSections(){
+ const qr=deptQueueRows(),qs=comparisonKeys().map(q=>{const r=qr.filter(x=>comparisonKey(x)===q);return [q,r,M(r)]});
+ const plot=(title,keys)=>{
+   const cols=keys.map(k=>queueMetrics.find(x=>x[1]===k));
+   const same=cols[0][3]===cols.at(-1)[3],max=Math.max(0,...qs.flatMap(([,r,m])=>keys.map(k=>m[k]??0)));
+   return `<div class="qplot"><div class="ct">${title}</div>
+   <div class="qmatrix" style="--series:${keys.length}"><span></span>${keys.map(k=>`<div class="cap">${compactNames[k]}</div>`).join('')}
+   ${qs.map(([q,r,m])=>`<div class="qlabel" title="${q}">${qdot(q)}${SHORT[q]||q}</div>${cols.map(([l,k,d,u,tip])=>{
+     const top=u==='p'?1:same?max:Math.max(...qs.map(x=>x[2][k]??0)),v=m[k];
+     return `<button class="qbar" data-drill="${d}" ${comparisonScope(r,q)} title="${q} · ${l} · ${fmtC(v,u)}"><span>${fmtC(v,u)}</span><i><b style="width:${top&&v!=null?v/top*100:0}%;background:${qcol(q)}"></b></i></button>`
+    }).join('')}`).join('')}</div></div>`
+ };
+ return `<section class="card qanalytics" tabindex="-1">${secB(qs)}
+ <div class="sh qtitle"><h2>${splitB2B()?(S.dept==='all'?'CS vs Onboarding':'Department comparison'):'Queue comparison'}</h2>${legend(qs.map(([q])=>[deptQueueName(q),qcol(q)]))}</div>
+ <div class="qplots">${plot('Conversation volume',['chats','handled'])}${plot('Resolution and transfers',['solved','xoutN'])}${plot('Average response time',['avgFrt','avgResponse'])}${plot('Average time in queue',['avgQdur'])}${plot('Average transfer and resolution time',['avgTtt','avgRes'])}${plot('SLA compliance and breaches',['slaRate','slaBreach'])}</div>
+ </section>${secD()}`
+}
+
+
+
+
+
+
+
+
+
+
+
+
+function secD(conv){
+  const all=deptEvents().map(e=>({c:e.conv,a:e.queue,b:e.dest,before:e.ttt,recv:e.destDur,nout:e.destOut,event:e}));
+  const mn=+S.trMin||0;
+  const tr=all.filter(t=>(S.trSrc==='all'||t.a===S.trSrc)&&(S.trDst==='all'||t.b===S.trDst)&&t.before>=mn*60);
+  const g={};tr.forEach(t=>{const k=t.a+'|'+t.b;(g[k]=g[k]||{a:t.a,b:t.b,l:[]}).l.push(t)});
+  const rows=Object.values(g).sort((x,y)=>y.l.length-x.l.length);
+  const qo=[['all','All queues'],...QUEUES.map(q=>[q,q])];
+  const quick=qsel('trSrc','Source',qo)+qsel('trDst','Destination',qo)+qsel('trMin','Time before transfer',[['0','Any'],['15','≥ 15 min'],['30','≥ 30 min'],['60','≥ 1h'],['120','≥ 2h']]);
+  return `<section class="card"><div class="sh"><h2>Transfer analytics${ii('Uses conversation date across all queues, or receipt date for a selected queue. Time in destination uses the next visit only.')}</h2><span class="muted sm"><button class="lnk" data-drill="route_events" ${scopeAttr(tr.map(t=>t.event))}>${fmtN(tr.length)} transfers</button> · <button class="lnk" data-drill="all" ${scopeAttr(uniqueRows(tr.map(t=>t.event)))}>${fmtN(new Set(tr.map(t=>t.c.id)).size)} conversations</button></span></div>
+    ${tbar('trf',quick)}<div class="scroll tw"><table class="t" data-tid="trf"><thead><tr><th>Source queue</th><th>Destination queue</th><th>Transfers</th><th>Conversations</th><th>Avg. time before transfer${ii('Source queue receipt until the transfer.')}</th><th>Median</th><th>Avg. time in destination queue${ii('Destination queue receipt until it resolved, transferred or ended the conversation (or now). Earlier time is not included.')}</th><th>Resolved in destination</th></tr>
+    ${frow('trf',[{k:'a',t:'e',o:QUEUES},{k:'b',t:'e',o:QUEUES},{k:'n',t:'n'},{k:'c',t:'n'},{k:'bf',t:'d'},{k:'md',t:'d'},{k:'rc',t:'d'},{k:'rs',t:'p'}])}</thead><tbody>
+    ${rows.map(o=>{
+      const ev=o.l.map(x=>x.event),cs=uniqueRows(ev),values=ev.map(x=>x.ttt);
+      const hit=(key,v,unit,rs=ev)=>`<td class="c" data-r="${v??''}" data-drill="${key}" ${scopeAttr(rs,o.a+' to '+o.b)}>${fmtC(v,unit)}</td>`;
+      return `<tr><td data-r="${o.a}">${qdot(o.a)}${o.a}</td><td data-r="${o.b}">${qdot(o.b)}${o.b}</td>${hit('route_events',ev.length,'n')}${hit('all',cs.length,'n',cs)}${hit('route_before',avg(values),'d')}${hit('route_med',median(values),'d')}${hit('route_dest',avg(ev.map(x=>x.destDur)),'d')}${hit('route_solved',ev.filter(x=>x.destOut==='Solved').length/ev.length,'p')}</tr>`}).join('')||'<tr><td colspan="8" class="muted" style="text-align:center;padding:24px">No transfers match</td></tr>'}
+
+
+    </tbody></table></div></section>`;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ---- transferred conversations (no journey arrows)
+const HS={sort:'t',dir:-1,limit:25};
+const qtimes=r=>r.qrecs.map(q=>`<span class="qt">${qdot(q.queue)}${SHORT[q.queue]} <b>${fmtDur(q.qdur)}</b></span>`).join('');
+const HCOLS=[['id','Transaction ID',{t:'s'}],['chat','Chat ID',{t:'s'}],['phone','Phone',{t:'s'}],['cust','Customer',{t:'s'}],['origQueue','Initial queue',{t:'e',o:QUEUES}],['queue','Final queue',{t:'e',o:QUEUES}],['xin','Transfers',{t:'n'}],['t','Received',{t:'s'}],['qtl','Time per queue',{t:'s'}],['finalT','Resolved at',{t:'s'}],['resolvedBy','Resolved by',{t:'e',o:[...QUEUES,'—']}],['qdur','Total duration',{t:'d'}],['status','Status',{t:'e',o:['Solved','Closed','Unresolved','Open']}]];
+function historySection(){
+  return `<section class="card"><div class="sh"><h2>Transferred conversations</h2>${tbar('hist',qchk('hMulti','Transferred more than once'))}</div><div id="histT"></div></section>`;
+}
+function histRows(){let rows=uniqueRows(deptEvents().map(e=>e.conv)).filter(c=>!S.hMulti||c.xin>1).map(historyRow);
+  rows=rows.filter(r=>passes('hist',r,{t:r=>fmtDTs(r.t),finalT:r=>r.finalT?fmtDTs(r.finalT):'',qtl:r=>r.qrecs.map(q=>q.queue).join(' ')}));return sortRows(rows,HS.sort,HS.dir)}
+function renderHist(){const el=$('#histT');if(!el)return;const rows=histRows();const sl=rows.slice(0,HS.limit);
+  const c=$('#cnt-hist');if(c)c.textContent=`${fmtN(rows.length)} conversations`;
+  el.innerHTML=`<div class="scroll tw"><table class="t" data-tid="hist"><thead><tr>${HCOLS.map(([k,l])=>`<th class="lft ${HS.sort===k?'on':''}" data-act="hsort" data-v="${k}">${l} ${HS.sort===k?(HS.dir<0?'↓':'↑'):'⇅'}</th>`).join('')}</tr>${frow('hist',HCOLS.map(([k,,f])=>({k,...f})))}</thead><tbody>
+  ${sl.map(r=>`<tr class="row" data-chat="${r.id}"><td class="lft"><span class="idl">${r.id}</span></td><td>${r.chat}</td><td>${phoneLink(r)}</td><td class="lft">${r.cust}</td><td class="lft">${qdot(r.origQueue)}${SHORT[r.origQueue]}</td><td class="lft">${qdot(r.queue)}${SHORT[r.queue]}</td><td class="lft">${r.xin}</td><td class="lft">${fmtDTs(r.t)}</td><td class="lft">${qtimes(r)}</td><td class="lft">${r.finalT?fmtDTs(r.finalT):'—'}</td><td class="lft">${r.resolvedBy==='—'?'—':SHORT[r.resolvedBy]}</td><td class="lft">${fmtDur(r.qdur)}</td><td class="lft">${bdg(r.status)}</td></tr>`).join('')||'<tr><td colspan="13" class="muted" style="text-align:center;padding:24px">No transferred conversations match</td></tr>'}
+  </tbody></table></div>${rows.length>HS.limit?`<div style="text-align:center;margin-top:10px"><button class="btn" data-act="hmore">Show ${Math.min(50,rows.length-HS.limit)} more</button></div>`:''}`;
+  interactive(el)
+}
+
+// ================= tickets summary =================
+function ticketsSummary(){
+  const overall=fTickets(),m=TM(overall),rows=deptTickets(overall);
+  const brows=rows.filter(r=>(S.stTeam==='all'||r.team===S.stTeam)&&(S.stPri==='all'||r.pri===S.stPri));
+  const bars=(title,field,items)=>{const g={};brows.forEach(r=>g[r[field]]=(g[r[field]]||0)+1);const list=(items||Object.keys(g)).map(k=>[k,g[k]||0]).sort((a,b)=>b[1]-a[1]);const lid='bl-'+field;const f=(TFS[lid]||{});
+    return `<section class="card"><h2>${title}</h2><div class="tbar"><input class="cf bf" id="bfs-${field}" data-list="${lid}" data-bk="s" value="${esc(f.s)}" placeholder="Search ${title.toLowerCase()}…" style="max-width:220px"><label class="ql">Min<input class="cf bf" id="bfn-${field}" data-list="${lid}" data-bk="n" type="number" min="0" value="${f.n||''}" style="width:70px"></label><span class="tbsp"></span><span class="muted" id="cnt-${lid}"></span></div>
+    <div class="blist" id="${lid}" style="margin-top:4px;display:grid;gap:4px">${list.map(([k,v])=>`<div class="r" data-name="${k.toLowerCase()}" data-n="${v}" data-drill="created" ${scopeAttr(brows.filter(x=>x[field]===k),k)} data-ff="${field}" data-fv="${k}" ${S.stTeam!=='all'?`data-ff2="team" data-fv2="${S.stTeam}"`:''} ${S.stPri!=='all'&&field!=='pri'?`data-ff3="pri" data-fv3="${S.stPri}"`:''}><div><span>${k}</span><span>${fmtN(v)} · ${pctS(v,brows.length)}</span></div><div class="bar"><i style="width:${brows.length?v/brows.length*100:0}%"></i></div></div>`).join('')}</div></section>`};
+  const types=TYPES.map(t=>t[0]);
+  const trows=rows.filter(r=>(S.ttPri==='all'||r.pri===S.ttPri)&&(S.ttTeam==='all'||r.team===S.ttTeam));
+  const ty=types.map(k=>{const r=trows.filter(x=>x.type===k);return[k,r,TM(r)]});
+  const tc=(k,v,key,raw)=>`<td class="c" data-r="${raw??''}" data-drill="${key}" ${scopeAttr(ty.find(x=>x[0]===k)[1],k)} data-ff="type"  data-fv="${k}" ${S.ttPri!=='all'?`data-ff2="pri" data-fv2="${S.ttPri}"`:''} ${S.ttTeam!=='all'?`data-ff3="team" data-fv3="${S.ttTeam}"`:''}>${v}</td>`;
+  return `<div class="g4 tk" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <section class="card"><h2>Volume</h2><div class="kg">${kpi('Tickets created',fmtN(m.created),'created')}${kpi('Tickets solved',fmtN(m.solved),'solved')}${kpi('Still open',fmtN(m.open),'open')}${kpi('Waiting for an owner',fmtN(m.owner),'owner')}</div></section>
+    <section class="card"><h2>Speed</h2><div class="kg">${kpi('First response',fmtDur(m.avgFrt),'frt_avg')}${kpi('Time to solve',fmtDur(m.avgRes),'res_avg')}${kpi('Reopened',fmtN(m.reopened),'reopened')}${kpi('Time to solve without Pending',fmtDur(m.avgResNP),'resnp_avg')}${kpi('Time in Pending',fmtDur(m.avgPend),'pending',`<button class="lnk" data-drill="wentP">${fmtN(m.wentP)} tickets went Pending</button>`)}</div></section>
+    <section class="card"><h2>SLA</h2><div class="kg"><div class="faint" style="font-size:10.5px;font-weight:600">PENDING COUNTED</div><div class="faint" style="font-size:10.5px;font-weight:600">PENDING LEFT OUT</div>
+      ${kpi('Response on time',P(m.respOnC),'resp_on_c')}${kpi('Response on time',P(m.respOnL),'resp_on_l')}
+      ${kpi('Response missed',`<span style="color:var(--red)">${fmtN(m.respMissC)}</span>`,'resp_miss_c')}${kpi('Response missed',`<span style="color:var(--red)">${fmtN(m.respMissL)}</span>`,'resp_miss_l')}
+      ${kpi('Solve on time',P(m.solOnC),'sol_on_c')}${kpi('Solve on time',P(m.solOnL),'sol_on_l')}
+      ${kpi('Solve missed',`<span style="color:var(--red)">${fmtN(m.solMissC)}</span>`,'sol_miss_c')}${kpi('Solve missed',`<span style="color:var(--red)">${fmtN(m.solMissL)}</span>`,'sol_miss_l')}</div>
+      <button class="btn" style="margin-top:12px" data-act="missedReport">See every ticket that missed its SLA</button></section>
+  </div>
+  <section class="card deptSection" id="deptStart"><div class="deptHeading">${deptSwitch('detail')}</div><h2>Ticket types <small>Tickets opened in this period, by type</small></h2>
+    ${tbar('ttypes',qsel('ttPri','Priority',[['all','All priorities'],...PRI.map(p=>[p[0],p[0]])])+qsel('ttTeam','Team',[['all','All teams'],...TEAMS.map(p=>[p[0],p[0]])]))}
+    <div class="scroll tw"><table class="t" data-tid="ttypes"><thead><tr><th>Type</th><th>Opened</th><th>Solved</th><th>Still open</th><th>First response</th><th>Time to solve</th><th>Without Pending</th><th>Went Pending</th><th>Response on time</th><th>Solve on time</th><th>Reopened</th></tr>
+    ${frow('ttypes',[{k:'type',t:'e',o:types},{k:'created',t:'n'},{k:'solved',t:'n'},{k:'open',t:'n'},{k:'frt',t:'h'},{k:'res',t:'h'},{k:'resNP',t:'h'},{k:'wentP',t:'n'},{k:'respOn',t:'p'},{k:'solOn',t:'p'},{k:'reopened',t:'n'}])}</thead><tbody>
+    ${ty.map(([k,r,x])=>`<tr><td data-r="${k}">${k}</td>${tc(k,fmtN(x.created)+` <span class="faint" style="font-size:10px">${pctS(x.created,trows.length)}</span>`,'created',x.created)}${tc(k,fmtN(x.solved),'solved',x.solved)}${tc(k,fmtN(x.open),'open',x.open)}${tc(k,fmtDur(x.avgFrt),'frt_avg',x.avgFrt)}${tc(k,fmtDur(x.avgRes),'res_avg',x.avgRes)}${tc(k,fmtDur(x.avgResNP),'resnp_avg',x.avgResNP)}${tc(k,fmtN(x.wentP),'wentP',x.wentP)}${tc(k,`<b>${P(x.respOnC)}</b> ·  <button class="lnk" data-drill="resp_on_l" ${scopeAttr(r,k)}>${P(x.respOnL)}</button>`,'resp_on_c',x.respOnC)}${tc(k,`<b>${P(x.solOnC)}</b> ·  <button class="lnk" data-drill="sol_on_l" ${scopeAttr(r,k)}>${P(x.solOnL)}</button>`,'sol_on_c',x.solOnC)}${tc(k,fmtN(x.reopened),'reopened',x.reopened)}</tr>`).join('')}
+    </tbody></table></div><div class="note" style="margin-top:8px">On time: first number counts Pending time, second leaves it out (the column filter uses the first). “No type” = tickets saved without a type.</div></section>
+  <div class="card" style="padding:12px 16px">${tbar('bars',`<b style="font-size:12.5px">Status, priority, subjects and sources</b>`+qsel('stTeam','Team',[['all','All teams'],...TEAMS.map(p=>[p[0],p[0]])])+qsel('stPri','Priority',[['all','All priorities'],...PRI.map(p=>[p[0],p[0]])]))}</div>
+  <div class="g2">${bars('Status now','status',['Open','Pending','Waiting for team','Resolved'])}${bars('Priority','pri',PRI.map(p=>p[0]))}</div>
+  <div class="g2">${bars('Subjects','subject')}${bars('Opened from','src',SRC.map(p=>p[0]))}</div>
+  ${ticketByDay(rows)}`;
+}
+function ticketByDay(rows){
+  const g=new Map();rows.forEach(r=>{if(!g.has(r.day))g.set(r.day,{k:r.day,ts:r.t,rows:[]});g.get(r.day).rows.push(r)});
+  let list=[...g.values()].sort((a,b)=>a.ts-b.ts).map(x=>({...x,m:TM(x.rows)}));
+  if(S.tdDays!=='all')list=list.filter(x=>S.tdDays==='weekend'?isWE(x.ts):!isWE(x.ts));
+  if(S.tdMiss)list=list.filter(x=>x.m.respMissC+x.m.solMissC>0);
+  const c=(k,v,key,raw,cls='')=>`<td class="c ${cls}" data-r="${raw??''}" data-drill="${key}" ${scopeAttr(g.get(k).rows,k)} data-ff="day"  data-fv="${k}">${v}</td>`;
+  const quick=qsel('tdDays','Days',[['all','All days'],['weekday','Weekdays (Sun–Thu)'],['weekend','Weekend (Fri–Sat)']])+qchk('tdMiss','Only days with SLA misses');
+  return `<section class="card"><h2>By day</h2>${tbar('tday',quick)}<div class="scroll tw"><table class="t" data-tid="tday"><thead><tr><th>Period</th><th>Created</th><th>Solved</th><th>Still open</th><th>First response</th><th>Time to solve</th><th>Response missed</th><th>Solve missed</th></tr>
+  ${frow('tday',[{k:'k',t:'s'},{k:'created',t:'n'},{k:'solved',t:'n'},{k:'open',t:'n'},{k:'frt',t:'h'},{k:'res',t:'h'},{k:'rm',t:'n'},{k:'sm',t:'n'}])}</thead><tbody>
+  ${list.map(x=>`<tr><td data-r="${x.k}">${x.k}</td>${c(x.k,fmtN(x.m.created),'created',x.m.created)}${c(x.k,fmtN(x.m.solved),'solved',x.m.solved)}${c(x.k,fmtN(x.m.open),'open',x.m.open)}${c(x.k,fmtDur(x.m.avgFrt),'frt_avg',x.m.avgFrt)}${c(x.k,fmtDur(x.m.avgRes),'res_avg',x.m.avgRes)}${c(x.k,fmtN(x.m.respMissC),'resp_miss_c',x.m.respMissC,x.m.respMissC>25?'hot':'')}${c(x.k,fmtN(x.m.solMissC),'sol_miss_c',x.m.solMissC,x.m.solMissC>25?'hot':'')}</tr>`).join('')}
+  </tbody></table></div><div class="note" style="margin-top:8px">Times are measured on the clock, including nights and weekends. Pending counted = the clock keeps running while the ticket is Pending. Pending left out = time in Pending is taken off before checking the target.</div></section>`;
+}
+
+// ================= detailed chat report =================
+const RC=[['id','Transaction ID','s'],['chat','Chat ID','s'],['phone','Phone','s'],['cust','Customer ID','s'],['account','Account','s'],['agentL','Agent','s'],['queue','Queue','s'],['t','Case date','t'],['wait','Wait time','d'],['frt','First response','d'],['srt','Response time','d'],['res','Resolution time','d'],['qdur','Time in queue','d'],['transfers','Transfers','n'],['sla','SLA','s'],['status','Chat status','s']];
+const HOT={wait:600,frt:300,srt:120,res:3600};
+const RCF=[{k:'id',t:'s'},{k:'chat',t:'s'},{k:'phone',t:'s'},{k:'cust',t:'s'},{k:'account',t:'e',o:['iSchool Support','iSchool B2B']},{k:'agentL',t:'e',o:[...ALL_AGENTS,'AI Chatbot','Unassigned']},{k:'queue',t:'s'},{k:'t',t:'s'},{k:'wait',t:'d'},{k:'frt',t:'d'},{k:'srt',t:'d'},{k:'res',t:'d'},{k:'qdur',t:'d'},{k:'transfers',t:'n'},{k:'sla',t:'e',o:['Met','Breached','In progress']},{k:'status',t:'e',o:['Solved','Transferred','Closed','Abandoned','Unresolved','Open']}];
+function chatReport(){
+  return `<section class="card"><div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+    <div><h2>Detailed chat report</h2><div class="muted" style="font-size:12px;margin-top:3px">${RP.focus?'Records from selected metric':S.dept!=='all'?departments[S.dept]+' handling periods, grouped by conversation':S.queue==='all'?'One row per conversation':'One row per conversation handled by '+S.queue+', measured on that queue’s own periods'}. Uses the page filters above (date, number, queue, agent, channel, status), plus these:</div></div>
+    <div style="margin-left:auto;display:flex;gap:8px"><button class="btn" data-act="copyCsv" data-v="chat">Export CSV</button><button class="btn" data-act="sub" data-v="summary">Back to summary</button></div></div>
+    <div class="f2" style="margin-top:14px">
+      <label class="gs" style="flex:1 1 300px;position:static"><label style="padding:7px 12px"><svg class="ico" viewBox="0 0 24 24" style="color:var(--muted);width:16px"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M21 21l-5-5"/></svg><input id="rq" value="${esc(RP.text)}" placeholder="Transaction ID, chat ID, customer ID or phone" aria-label="Find a transaction"></label></label>
+      <span class="muted" style="font-size:12px">Show only chats where</span>
+      <select class="sel" id="rMetric" style="min-width:150px">${opt('none','any time',RP.metric)}${[['wait','Wait time'],['frt','First response'],['srt','Response time'],['res','Resolution time']].map(([v,l])=>opt(v,l,RP.metric)).join('')}</select>
+      ${RP.metric!=='none'?`<span class="muted">is over</span><input class="inp" id="rMin" type="number" min="0" style="width:80px" value="${RP.min}" placeholder="10"><span class="muted">min</span>`:''}
+      <label class="tog"><input type="checkbox" id="rX" ${RP.xfer?'checked':''}>Transferred chats only</label>
+    </div>
+    ${RP.focus?`<div class="chips" style="margin-top:10px"><span class="chip">From drill-down: ${RP.focus.label} (${fmtN(RP.focus.rows.length)} records)<button data-act="clrFocus" aria-label="Remove">×</button></span></div>`:''}
+    <div id="aStrip"></div>
+    <div id="rptTable" style="margin-top:12px"></div></section>`;
+}
+function reportRows(){
+  let rows=RP.focus?.rows||deptChats();const q=RP.text.trim();
+  if(q)rows=rows.filter(r=>matchChat(r,q));
+  if(RP.xfer)rows=rows.filter(r=>r.transferred);
+  if(RP.metric!=='none'&&RP.min!=='')rows=rows.filter(r=>r[RP.metric]!=null&&r[RP.metric]>RP.min*60);
+  rows=rows.map(r=>({...r,transfers:r.conv.xin,queueLabel:r.queue===b2bQueue?'B2B · '+displayDept(r):deptQueueName(chatLabel(r)),agentNames:agentLabel(r)}))
+    .filter(r=>passes('rpt',r,{t:r=>fmtDT(r.t),queue:r=>r.queueLabel,agentL:r=>r.agentNames}));
+
+
+
+
+
+  return sortRows(rows,({queue:"queueLabel",agentL:"agentNames"})[RP.sort]||RP.sort,RP.dir);
+}
+function sortRows(rows,k,dir){return[...rows].sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y,'en',{numeric:true}):x<y?-1:x>y?1:0)*dir})}
+function renderReportTable(){scopes=[];
+  const el=$('#rptTable');if(!el)return;
+  if(S.view==='chats'){
+    const rows=reportRows();const pages=Math.max(1,Math.ceil(rows.length/RP.size));RP.page=Math.min(RP.page,pages);
+    const slice=rows.slice((RP.page-1)*RP.size,RP.page*RP.size);
+    const as=$('#aStrip');
+    if(as)as.innerHTML=S.agent!=='all'&&!RP.focus?.metric?agentStrip(rows):'';
+    const local=S.queue!=='all'||S.agent!=='all'||rows.some(r=>r.isQ);
+    const cols=RC.map(([k,l])=>[k,k==='qdur'?(local?'Handling time':'Conversation length'):k==='res'&&local?'Resolution in scope':l]);
+    const filters=[...RCF];
+    if(RP.focus?.metric){cols.push(['metricValue',RP.focus.metric]);filters.push({k:'metricValue',t:'n'})}
+    el.innerHTML=`${tbar('rpt','<span class="muted" style="font-size:11.5px"></span>')}<div class="scroll" style="border:1px solid var(--line);border-radius:12px;max-height:68vh"><table class="t"><thead><tr>${cols.map(([k,l])=>`<th class="${RP.sort===k?'on':''} lft" data-act="rsort" data-v="${k}">${l} ${RP.sort===k?(RP.dir<0?'↓':'↑'):'⇅'}</th>`).join('')}</tr>${frow('rpt',filters)}</thead><tbody>
+      ${slice.map(r=>`<tr class="row" data-chat="${r.id}"><td><b style="font-weight:500;color:var(--blue)">${r.id}</b></td><td>${r.chat}</td><td>${phoneLink(r)}</td><td>${r.cust}</td><td>${r.account}</td><td>${r.agentNames}</td><td>${r.queueLabel}${!r.parts?' · visit '+(r.k+1):''}${r.replyType?' · '+r.replyType:''}</td><td>${fmtDT(r.t)}</td>${['wait','frt','srt','res'].map(k=>`<td class="lft ${r[k]>HOT[k]?'hot':''}">${seconds(r[k])}</td>`).join('')}<td class="lft">${seconds(r.qdur)}</td><td>${r.transfers}</td><td class="lft"><span class="b ${r.sla==='Met'?'ok':r.sla==='Breached'?'miss':'prog'}">${r.sla}</span></td><td class="lft"><span class="b ${r.status}">${r.status}</span></td>${RP.focus?.metric?`<td>${exact(r.metricValue)|| (r.metricValue===0?'0':'—')}</td>`:''}</tr>`).join('')||`<tr><td colspan="${cols.length}" class="muted" style="text-align:center;padding:30px">No chats match these filters</td></tr>`}
+      </tbody></table></div>${pager(rows.length,RP)}`;
+  }else renderTicketTable();
+  interactive(el)
+}
+function pager(n,st){const pages=Math.max(1,Math.ceil(n/st.size));return `<div class="pg"><span class="muted">Showing ${n?fmtN((st.page-1)*st.size+1):0}–${fmtN(Math.min(n,st.page*st.size))} of <b style="color:var(--ink)">${fmtN(n)}</b></span>
+  <div style="display:flex;gap:6px;align-items:center"><select class="sel" id="pgSize" style="min-width:0">${[25,50,100].map(s=>`<option ${st.size===s?'selected':''}>${s}</option>`).join('')}</select><span class="muted">per page</span>
+  <button class="btn" data-act="pg" data-v="-1" ${st.page<=1?'disabled':''}>‹</button><span>Page ${st.page} of ${pages}</span><button class="btn" data-act="pg" data-v="1" ${st.page>=pages?'disabled':''}>›</button></div></div>`}
+
+// ================= detailed ticket report =================
+const TC=[['id','Ticket ID'],['account','Account'],['subject','Subject'],['agentL','Agent'],['t','Case date'],['type','Type'],['pri','Priority'],['frtX','Response time'],['resX','Resolution time'],['status','Ticket status'],['respX','Response SLA'],['solX','Resolution SLA'],['overX','Missed by'],['reason','Likely reason']];
+const TCF=[{k:'id',t:'s'},{k:'account',t:'e',o:['iSchool Support','iSchool B2B']},{k:'subject',t:'e',o:SUBJ.map(x=>x[0])},{k:'agentL',t:'e',o:[...CS_AGENTS,...ONB_AGENTS,'Unassigned']},{k:'t',t:'s'},{k:'type',t:'e',o:TYPES.map(x=>x[0])},{k:'pri',t:'e',o:PRI.map(x=>x[0])},{k:'frtX',t:'h'},{k:'resX',t:'h'},{k:'status',t:'e',o:['Open','Pending','Waiting for team','Resolved']},{k:'respX',t:'e',o:['On time','Missed','Pending']},{k:'solX',t:'e',o:['On time','Missed','In progress']},{k:'overX',t:'h'},{k:'reason',t:'e',o:['No owner assigned','Long time in Pending (waiting on customer)','Escalated to Operation team',...REASONS]}];
+function ticketReport(){
+  return `<section class="card"><div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+    <div><h2>Detailed ticket report</h2><div class="muted" style="font-size:12px;margin-top:3px">One row per ticket. Uses the page filters above (date, account, team, agent, priority, status), plus these.</div></div>
+    <div style="margin-left:auto;display:flex;gap:8px"><button class="btn" data-act="copyCsv" data-v="ticket">Export CSV</button><button class="btn" data-act="sub" data-v="summary">Back to summary</button></div></div>
+    <div class="f2" style="margin-top:14px">
+      <label class="gs" style="flex:1 1 260px;position:static"><label style="padding:7px 12px"><svg class="ico" viewBox="0 0 24 24" style="color:var(--muted);width:16px"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M21 21l-5-5"/></svg><input id="tq" value="${esc(TP.text)}" placeholder="Ticket ID, subject or customer ID" aria-label="Find a ticket"></label></label>
+      <select class="sel" id="tType">${opt('all','All types',TP.type)}${TYPES.map(t=>opt(t[0],t[0],TP.type)).join('')}</select>
+      <select class="sel" id="tSla">${[['all','All SLA results'],['any','Missed any target'],['resp','Response missed'],['sol','Resolution missed'],['ok','Met both targets']].map(([v,l])=>opt(v,l,TP.sla)).join('')}</select>
+      <div class="pills">${[['counted','Pending counted'],['left','Pending left out']].map(([v,l])=>`<button data-act="tmode" data-v="${v}" class="${TP.mode===v?'on':''}">${l}</button>`).join('')}</div>
+    </div>
+    ${TP.focus?`<div class="chips" style="margin-top:10px"><span class="chip">From drill-down: ${TP.focus.label} (${fmtN(TP.focus.ids.size)} tickets)<button data-act="clrFocus" aria-label="Remove">×</button></span></div>`:''}
+    <div id="rptTable" style="margin-top:12px"></div></section>`;
+}
+function ticketRows(){
+  const L=TP.mode==='left';
+  let rows=(TP.focus?fTickets():deptTickets()).map(r=>{const resp=L?r.respL:r.respC,sol=L?r.solL:r.solC;const fr=L?r.frtNP:r.frt,rs=L?r.resNP:r.res;
+    let over=null;if(sol==='Missed')over=(rs??(L?r.age-Math.min(r.pending,r.age):r.age))-r.stt;else if(resp==='Missed')over=(fr??(L?r.age-r.pbr:r.age))-r.rt;
+    return Object.assign({},r,{frtX:fr,resX:rs,respX:resp,solX:sol,overX:over})});
+  const q=TP.text.trim().toLowerCase();
+  if(q)rows=rows.filter(r=>matchTicket(r,q));
+  if(TP.type!=='all')rows=rows.filter(r=>r.type===TP.type);
+  if(TP.sla==='any')rows=rows.filter(r=>r.respX==='Missed'||r.solX==='Missed');
+  if(TP.sla==='resp')rows=rows.filter(r=>r.respX==='Missed');
+  if(TP.sla==='sol')rows=rows.filter(r=>r.solX==='Missed');
+  if(TP.sla==='ok')rows=rows.filter(r=>r.respX==='On time'&&r.solX==='On time');
+  if(TP.focus)rows=rows.filter(r=>TP.focus.ids.has(r.id));
+  rows=rows.filter(r=>passes('trpt',r,{t:r=>fmtDT(r.t)}));
+  return sortRows(rows,TP.sort,TP.dir);
+}
+const slaB=v=>`<span class="b ${v==='On time'?'ok':v==='Missed'?'miss':'prog'}">${v}</span>`;
+function renderTicketTable(){
+  const el=$('#rptTable');const rows=ticketRows();const pages=Math.max(1,Math.ceil(rows.length/TP.size));TP.page=Math.min(TP.page,pages);
+  const slice=rows.slice((TP.page-1)*TP.size,TP.page*TP.size);
+  const missed=rows.filter(r=>r.respX==='Missed'||r.solX==='Missed').length;
+    el.innerHTML=ticketStrip(rows)+`
+  ${tbar('trpt','<span class="muted" style="font-size:11.5px"></span>')}<div class="scroll" style="border:1px solid var(--line);border-radius:12px;max-height:68vh"><table class="t"><thead><tr>${TC.map(([k,l])=>`<th class="${TP.sort===k?'on':''} lft" data-act="tsort" data-v="${k}">${l} ${TP.sort===k?(TP.dir<0?'↓':'↑'):'⇅'}</th>`).join('')}</tr>${frow('trpt',TCF)}</thead><tbody>
+  ${slice.map(r=>`<tr class="row" data-ticket="${r.id}"><td><b style="font-weight:500;color:var(--blue)">${r.id}</b></td><td>${r.account}</td><td style="max-width:180px;overflow:hidden;text-overflow:ellipsis" class="lft">${r.subject}</td><td class="lft">${r.agentL}</td><td class="lft">${fmtDT(r.t)}</td><td class="lft">${r.type}</td><td class="lft">${r.pri}</td><td class="lft">${fmtDur(r.frtX)}</td><td class="lft">${fmtDur(r.resX)}</td><td class="lft"><span class="b ${r.status.split(' ')[0]}">${r.status}</span></td><td class="lft">${slaB(r.respX)}</td><td class="lft">${slaB(r.solX)}</td><td class="lft ${r.overX>0?'hot':''}">${r.overX>0?fmtDur(r.overX):'—'}</td><td class="lft muted">${r.reason||'—'}</td></tr>`).join('')||`<tr><td colspan="14" class="muted" style="text-align:center;padding:30px">No tickets match these filters</td></tr>`}
+  </tbody></table></div>${pager(rows.length,TP)}`;
+}
+const ticketModes=r=>D.def.sla?.endsWith('L')?[r.respL,r.solL]:[r.respC,r.solC];
+const stripItem=(label,val,key,rows)=>`<div data-drill="${key}" ${scopeAttr(rows)}><span>${label}</span><b>${val}</b></div>`;
+function agentStrip(rows){
+ const m=M(rows);
+ return `<div class="astrip" style="margin-top:12px"><div>Agent<b>${S.agent}</b></div>${[
+ ['Chats',fmtN(m.chats),'all'],['Solved',fmtN(m.solved),'solved'],['Solve rate',P(m.solveRate),'solve_rate'],
+ ['Avg wait',fmtDur(m.avgWait),'wait_avg'],['Avg first response',fmtDur(m.avgFrt),'frt_avg'],['Avg response',fmtDur(m.avgResponse),'response_avg'],['Avg resolution',fmtDur(m.avgRes),'res_avg'],['Transferred in',fmtN(m.xinN),'xin']
+ ].map(x=>stripItem(...x,rows)).join('')}</div>`
+}
+function ticketStrip(rows){
+ const m=TM(rows),l=TP.mode==='left',k=l?'l':'c';
+ return `<div class="astrip" style="margin-bottom:12px">${[
+ ['Tickets',fmtN(rows.length),'created'],['Response on time',P(l?m.respOnL:m.respOnC),'resp_on_'+k],
+ ['Solve on time',P(l?m.solOnL:m.solOnC),'sol_on_'+k],['Missed a target',fmtN(rows.filter(missedEither).length),'miss_'+k],
+ ['Avg response',fmtDur(avg(rows.map(r=>r.frtX).filter(v=>v!=null))),l?'frtnp_avg':'frt_avg'],
+ ['Avg resolution',fmtDur(l?m.avgResNP:m.avgRes),l?'resnp_avg':'res_avg']
+ ].map(x=>stripItem(...x,rows)).join('')}</div>`
+}
+function missedEither(r){return r.respX==='Missed'||r.solX==='Missed'}
+
+// ================= drill-down drawer =================
+const CB=[[30,'<30s'],[60,'30s–1m'],[300,'1–5m'],[900,'5–15m'],[1800,'15–30m'],[3600,'30–60m'],[14400,'1–4h'],[Infinity,'4h+']];
+const TB=[[3600,'<1h'],[14400,'1–4h'],[28800,'4–8h'],[86400,'8–24h'],[172800,'1–2d'],[259200,'2–3d'],[604800,'3–7d'],[Infinity,'7d+']];
+const isCount=f=>f&&(f.startsWith('msgs')||['units','contribution','requests'].includes(f));
+const fV=(f,v)=>v==null?'—':isCount(f)?(Number.isInteger(v)?v:v.toFixed(1)):fmtDur(v);
+function openDrill(kind,key,extra,source,topic,subtopic){
+  const def=(kind==='chat'?CD:TD)[key];if(!def)return;
+  const md=(extra||[]).map(e=>e.mode).find(Boolean);
+  let scope=source??(kind==='chat'?(md==='q'?deptQueueRows():md==='c'?fConv():deptChats()):fTickets());
+  (extra||[]).forEach(e=>scope=scope.filter(e.pred));
+  if(def.expand)scope=def.expand(scope);
+  if(kind==='ticket'&&def.sla&&!def.noElapsed)scope=scope.map(r=>{
+    const left=def.sla.endsWith('L'),solve=def.sla.startsWith('sol');
+    const spent=solve?(left?r.age-Math.min(r.pending,r.age):r.age):(left?r.age-r.pbr:r.age);
+    return r[def.f]!=null?r:{...r,[def.f]:spent,elapsed:true}
+  });
+  scope=scope.filter(def.agg==='pct'?def.base:(def.p||(()=>true)));
+  if(['avg','median','p90'].includes(def.agg))scope=scope.filter(r=>r[def.f]!=null);
+  if(kind==='chat'&&['wait','frt','srt'].includes(def.f)&&!['all','assignments','unique_assigned','customers','closed','unresolved','noreply'].includes(key)){
+    scope=scope.map(r=>{
+      const p=def.f==='srt'?r.parts?.find(x=>x.srt!=null):r.parts?.[0];
+      return p?{...r,agent:p.agent,agentL:p.agentL,queue:p.queue}:r
+    })
+  }
+  delete TFS.drill;
+  D={subtopic,topic,kind,key,def,extra:extra||[],scope,q:'',dir:-1,sort:'val',bucket:null,part:'all',limit:60};
+  const lbl=D.extra.map(e=>e.label).join(' · ');
+  $('#drawer').innerHTML=`<div class="dh"><div><div class="k">KPI DRILL-DOWN · ${kind==='chat'?'CHATS':'TICKETS'}</div><h3>${def.t}</h3><div class="muted" style="font-size:12px">${rangeLabel()} · ${S.account==='all'?'All numbers':S.account}${lbl?' · '+lbl:''}${S.agent!=='all'?' · '+S.agent:''}</div></div><button class="x" data-act="closeDrawer" aria-label="Close">×</button></div>
+   <div class="db"><div class="calc"><div class="formula" id="dCalc"></div><div class="dist" id="dDist"></div></div>
+   <div class="tools"><label class="gs" style="flex:1 1 220px;position:static"><label style="padding:6px 10px"><svg class="ico" viewBox="0 0 24 24" style="width:15px;color:var(--muted)"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M21 21l-5-5"/></svg><input id="dq" placeholder="Filter by ID, agent or customer" aria-label="Filter list"></label></label>
+     <div class="pills" id="dDir"><button data-act="ddir" data-v="-1" class="on">Highest first</button><button data-act="ddir" data-v="1">Lowest first</button></div>
+     ${def.agg==='pct'?`<div class="pills" id="dPart"><button data-act="dpart" data-v="all" class="on">All</button><button data-act="dpart" data-v="yes">${key==='topic_share'?'This topic':'Met target'}</button><button data-act="dpart" data-v="no">${key==='topic_share'?'Other topics':'Missed target'}</button></div>`:''}
+     <button class="btn" data-act="dcopy">Export CSV</button><button class="btn p" data-act="dreport">Open in detailed report</button></div>
+   <div id="dTable"></div></div>`;
+  renderDrill();
+  $('#dq').addEventListener('input',e=>{D.q=e.target.value;D.limit=60;renderDrillTable()});
+  $('#drawer').classList.add('on');$('#dback').classList.add('on');
+}
+function renderDrill(){
+  const{def,scope,kind}=D;const f=def.f;const noun=kind==='chat'?'records':'tickets';
+  const vals=scope.filter(r=>r[f]!=null).map(r=>r[f]);const n=vals.length,lab=(FL[f]||f).toLowerCase();
+  let h='';
+  if(def.agg==='avg'||def.agg==='median'||def.agg==='p90'){
+    const s=sum(vals),a=n?s/n:null,md=median(vals),ex=scope.length-n;
+    h=`<div class="big">${f.startsWith('msgs')&&a!=null?a.toFixed(1):fV(f,def.agg==='p90'?quant(vals,.9):def.agg==='avg'?a:md)}</div>
+      <div><b>Average</b> = total ÷ count = <b>${isCount(f)?fmtN(s):Number(s.toFixed(3)).toLocaleString('en-US',{maximumFractionDigits:3})+' sec'}</b> ÷ <b>${fmtN(n)}</b> ${noun} = <b>${f.startsWith('msgs')&&a!=null?a.toFixed(1):fV(f,a)}</b></div>
+      <div><b>Median</b> = middle value of the ${fmtN(n)} sorted values = <b>${fV(f,md)}</b></div>
+      ${ex?`<div class="muted">${fmtN(ex)} ${noun} in scope have no ${lab} yet (e.g. abandoned, no reply or still open) and are left out.</div>`:''}`;
+  }else if(def.agg==='pct'){
+    const k=scope.filter(def.num).length;
+    h=`<div class="big">${pctS(k,scope.length)}</div><div><b>${fmtN(k)}</b> of <b>${fmtN(scope.length)}</b> ${noun} met the target${def.goal?' ('+def.goal+')':''}.</div><div class="muted">${fmtN(scope.length-k)} missed it. Use “Missed target” to list them.</div>`;
+  }else if(def.agg==='agents'){h=`<div class="big">${agentCount(scope)}</div>Distinct agents across ${fmtN(scope.length)} solved chats.`}else if(def.agg==='unique'){
+    h=`<div class="big">${fmtN(phoneCount(scope))}</div><div>Distinct customers across <b>${fmtN(scope.length)}</b> records. A customer with several chats counts once.</div>`;
+  }else if(def.agg==='assign'){
+    const x=sum(scope.map(r=>r.units-1));h=`<div class="big">${fmtN(scope.length+x)}</div><div><b>${fmtN(scope.length)}</b> assigned chats + <b>${fmtN(x)}</b> extra assignments from transfers between queues.</div>`;
+  }else h=`<div class="big">${fmtN(scope.length)}</div><div>${noun[0].toUpperCase()+noun.slice(1)} that match. The list shows each one’s ${lab}.</div>`;
+  if(D.key==='topic_share')h=`<div class="big">${scope.length?(100*scope.filter(def.num).length/scope.length).toFixed(1)+'%':'—'}</div>${fmtN(scope.filter(def.num).length)} of ${fmtN(scope.length)} solves`;
+  if(scope.some(r=>r.elapsed))h+='<div class="muted">An asterisk marks elapsed time for a ticket still awaiting reply or resolution.</div>';
+
+  if(def.agg==='ratio'||D.key==='req_target'){
+    const n=sum(scope.map(r=>r.requests)),time=sum(scope.map(r=>r.res));
+    if(def.agg==='ratio')h=`<div class="big">${fmtDur(n?time/n:null)}</div><div>${fmtN(scope.length)} solved chats · ${Number(time.toFixed(3)).toLocaleString("en-US",{maximumFractionDigits:3})} seconds ÷ ${fmtN(n)} requests</div>`;
+    h+='<div class="muted">Target ≤ 4 min per request</div>'
+  }
+  if(D.key==='requests')h=`<div class="big">${fmtN(scope.length)} / ${fmtN(statsForPeriod().timed.length)}</div><div>${fmtN(scope.length)} solves with recorded request counts.</div>`;
+  if(D.key==='wait_med'&&vals.length)h+=`<div>90% of waits were within ${fmtDur(quant(vals,.9))}.</div>`;
+  if(D.key==='res_avg'&&vals.length)h+=`<div>Including customer waits, the average was ${fmtDur(avg(scope.map(x=>x.inclusive)))}.</div>`;
+  if(def.d)h+=`<div class="muted" style="border-top:1px solid #d9e6ff;padding-top:6px;margin-top:2px">${def.d}</div>`;
+  $('#dCalc').innerHTML=h;
+  if(isCount(f)||!n){$('#dDist').innerHTML=`<div class="muted" style="font-size:12px">${n?'Spread of values':'No values to plot'}</div>`+(n?`<div class="stats" style="margin-top:8px"><div>Min<b>${fV(f,Math.min(...vals))}</b></div><div>Median<b>${fV(f,median(vals))}</b></div><div>90th pct<b>${fV(f,quant(vals,.9))}</b></div><div>Max<b>${fV(f,Math.max(...vals))}</b></div></div>`:'');}
+  else{const B=kind==='chat'&&f!=='age'?CB:TB;const counts=B.map(()=>0);vals.forEach(v=>{counts[B.findIndex(b=>v<b[0])]++});const mx=Math.max(...counts)||1;
+    $('#dDist').innerHTML=`<div class="stats"><div>Min<b>${fV(f,Math.min(...vals))}</b></div><div>Median<b>${fV(f,median(vals))}</b></div><div>90th pct<b>${fV(f,quant(vals,.9))}</b></div><div>Max<b>${fV(f,Math.max(...vals))}</b></div></div>
+    <div class="hist">${counts.map((c,i)=>`<div data-act="dbucket" data-v="${i}" class="${D.bucket===i?'on':''}" title="${B[i][1]}: ${c} ${noun}"><span style="height:${c/mx*100}%"></span></div>`).join('')}</div><div class="hlab">${B.map(b=>`<div>${b[1]}</div>`).join('')}</div><div class="faint" style="font-size:10.5px;margin-top:4px">Click a bar to list only those ${noun}</div>`;}
+  renderDrillTable();
+}
+function drillRows(){
+  const{def,kind}=D;const f=def.f;let rows=D.scope;
+  const q=D.q.trim().toLowerCase();
+  if(q)rows=rows.filter(r=>kind==='chat'?matchChat(r,q):matchTicket(r,q));
+  if(D.part!=='all')rows=rows.filter(r=>D.part==='yes'?def.num(r):!def.num(r));
+  if(D.bucket!=null){const B=kind==='chat'&&f!=='age'?CB:TB;const lo=D.bucket?B[D.bucket-1][0]:-1,hi=B[D.bucket][0];rows=rows.filter(r=>r[f]!=null&&r[f]>=lo&&r[f]<hi)}
+  rows=rows.filter(r=>passes('drill',r,drillGet()));
+  return sortRows(rows,D.sort==='val'?f:D.sort,D.dir);
+}
+function drillGet(){return{t:r=>fmtDT(r.t),tgt:r=>D.def.num&&D.def.num(r)?'Met':'Missed',tp:r=>r.type+' · '+r.pri,sla:r=>ticketModes(r).join(' ')}}
+function drillCols(){const{def,kind}=D,f=def.f,vt=isCount(f)?'n':kind==='ticket'?'h':'d';
+  return kind==='chat'?[{k:'id',t:'s'},{k:'chat',t:'s'},{k:'phone',t:'s'},{k:'account',t:'e',o:['iSchool Support','iSchool B2B']},{k:'agentL',t:'e',o:[...ALL_AGENTS,'AI Chatbot','Unassigned']},{k:'queue',t:'e',o:QUEUES},{k:'t',t:'s'},{k:f,t:vt},...(def.agg==='pct'?[{k:'tgt',t:'e',o:['Met','Missed']}]:[]),{k:'status',t:'e',o:['Solved','Transferred','Closed','Abandoned','Unresolved','Open']}]
+  :[{k:'id',t:'s'},{k:'account',t:'e',o:['iSchool Support','iSchool B2B']},{k:'agentL',t:'e',o:[...CS_AGENTS,...ONB_AGENTS,'Unassigned']},{k:'tp',t:'s'},{k:'t',t:'s'},{k:f,t:vt},...(def.agg==='pct'?[{k:'tgt',t:'e',o:['Met','Missed']}]:[]),{k:'sla',t:'s'}]}
+function renderDrillTable(){
+  const{def,kind}=D;const f=def.f;const rows=drillRows();const sl=rows.slice(0,D.limit);
+  const vh=`<th class="on lft" data-act="dsort" data-v="val">${FL[f]||f} ${D.sort==='val'?(D.dir<0?'↓':'↑'):'⇅'}</th>`;
+  const th=(k,l)=>`<th class="lft ${D.sort===k?'on':''}" data-act="dsort" data-v="${k}">${l}${D.sort===k?(D.dir<0?' ↓':' ↑'):''}</th>`;
+  const pct=def.agg==='pct'?`<th class="lft">Target</th>`:'';
+  let body;
+  if(kind==='chat')body=sl.map(r=>`<tr class="row" data-chat="${r.id}"><td><b style="font-weight:500;color:var(--blue)">${r.id}</b></td><td>${r.chat}</td><td>${phoneLink(r)}</td><td>${r.account}</td><td class="lft">${D.key==='topic_agents'?agentLabel(r):r.agentL}</td><td class="lft">${r.queue==='B2B Customer Support'?'B2B · '+displayDept(r):r.queue}${r.dest?' · to '+r.dest:''}${r.replyType?' · '+r.replyType:''}${r.parts?'':' · visit '+(r.k+1)}</td><td class="lft">${fmtDT(r.t)}</td><td class="lft"><b title="${exact(r[f])}${isCount(f)?'':' seconds'}">${fV(f,r[f])}${f==='perRequest'?`<span class="muted sm"> · ${fmtDur(r.res)} / ${r.requests} req.</span>`:''}${r.elapsed?'*':''}</b></td>${pct?`<td class="lft">${D.key==='topic_share'?(def.num(r)?'This topic':'Other'):def.num(r)?'<span class="b ok">Met</span>':'<span class="b miss">Missed</span>'}</td>`:''}<td class="lft"><span class="b ${r.status}">${r.status}</span></td></tr>`).join('');
+  else body=sl.map(r=>`<tr class="row" data-ticket="${r.id}"><td><b style="font-weight:500;color:var(--blue)">${r.id}</b></td><td>${r.account}</td><td class="lft">${r.agentL}</td><td class="lft">${r.type} · ${r.pri}</td><td class="lft">${fmtDT(r.t)}</td><td class="lft"><b title="${exact(r[f])}${isCount(f)?'':' seconds'}">${fV(f,r[f])}${r.elapsed?'*':''}</b></td>${pct?`<td class="lft">${def.num(r)?'<span class="b ok">Met</span>':'<span class="b miss">Missed</span>'}</td>`:''}<td class="lft">${ticketModes(r).map(slaB).join(' ')}</td></tr>`).join('');
+  $('#dTable').innerHTML=`<div class="tbar" style="margin:0 0 6px"><span class="muted" style="font-size:11.5px">${fmtN(rows.length)} ${kind==='chat'?'records':'tickets'} listed · click a row for the full timeline</span><span class="tbsp"></span>${activeTF('drill')?'<button class="lnk" data-act="clrTF" data-v="drill">Clear table filters</button>':''}</div>
+  <div class="scroll" style="border:1px solid var(--line);border-radius:12px"><table class="t"><thead><tr>${th('id',kind==='chat'?'Transaction ID':'Ticket ID')}${kind==='chat'?th('chat','Chat ID')+th('phone','Phone'):''}${th('account','Account')}${th('agentL','Agent')}<th class="lft">${kind==='chat'?'Queue':'Type · priority'}</th>${th('t','Case date')}${vh}${pct}<th class="lft">${kind==='chat'?'Status':'Response · solve SLA'}</th></tr>${frow('drill',drillCols())}</thead><tbody>${body||'<tr><td colspan="${drillCols().length}" class="muted" style="text-align:center;padding:24px">Nothing here</td></tr>'}</tbody></table></div>
+  ${rows.length>D.limit?`<div style="text-align:center;margin-top:10px"><button class="btn" data-act="dmore">Show ${Math.min(100,rows.length-D.limit)} more</button></div>`:''}`;
+  const table=$('#dTable table');
+  const valueIndex=kind==='chat'?7:5,position=kind==='chat'?3:1;
+  for(const row of table.rows)if(row.cells.length>valueIndex)row.insertBefore(row.cells[valueIndex],row.cells[position]);
+  interactive($('#dTable'))
+}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#dback').classList.remove('on')}
+
+// ================= detail modals =================
+function openChat(id){
+  const c=CHAT_BY_ID.get(id);if(!c)return;const r=H?lifetimeRow(c):historyRow(c);const m=M(H?H.rows:fConv());
+  const t0=+r.t,at=x=>fmtTime(new Date(t0+x*1000)),atD=x=>fmtDT(new Date(t0+x*1000)),atS=x=>csvTime(new Date(t0+x*1000));
+  const ev=[[0,`Customer sent the first message on ${r.channel}`,'']];
+  r.segs.forEach((s,k)=>{
+    const lbl=SHORT[s.q];
+    if(k===0)ev.push([s.recv,`${s.q} received the chat`,'p']);
+    if(s.out==='Abandoned'){ev.push([s.end,`Customer left the ${lbl} queue before any reply`,'r',`waited ${fmtDur(r.parts[k].qdur)}`]);return}
+    if(s.agent&&s.recv+s.wait<=s.end)ev.push([s.recv+s.wait,`Assigned to ${s.agent} (${lbl})`,'',r.parts[k].wait==null?'':`wait in ${lbl} ${fmtDur(r.parts[k].wait)}`]);
+    if(s.agent==='AI Chatbot'&&s.frt!=null&&s.recv+s.wait+s.frt<=s.end)ev.push([s.recv+s.wait+s.frt,'Chatbot replied','']);else if(r.parts[k].frt!=null)ev.push([s.recv+s.wait+s.frt,`${s.agent} sent the first reply in ${lbl}`,'',`first response ${fmtDur(r.parts[k].frt)}`]);
+    for(const turn of r.parts[k].turns){
+      ev.push([turn.start,'Customer wrote again','']);ev.push([turn.end,`${s.agent} replied`,'',`response time ${fmtDur(turn.seconds)}`])
+    }
+    if(s.out==='Transferred')ev.push([s.end,`Transferred from ${lbl} to ${SHORT[s.dest]}`,'p',`${fmtDur(r.parts[k].qdur)} in ${lbl}`]);
+    if(s.out==='Resolved')ev.push([s.end,`Resolved by ${s.q}${r.topic!=='No topic'?' · topic: '+r.topic:''}`,'g',`${fmtDur(r.parts[k].qdur)} in ${lbl} · ${fmtDur(r.qdur)} whole conversation`]);
+    if(s.out==='Closed')ev.push([s.end,'Closed after 30 min without a customer reply','']);
+    if(s.out==='Unresolved')ev.push([s.end,'Session ended unresolved','r']);
+    if(s.out==='In progress')ev.push([s.end,`Still open in ${lbl} now`,'']);
+  });
+  ev.sort((a,b)=>a[0]-b[0]);
+  const cmp=(v,t)=>H||v==null||t==null?'':`<span style="font-size:11px;color:${v>t?'var(--red)':'var(--green)'}">${v>t?'▲':'▼'} vs avg ${fmtDur(t)}</span>`;
+  const slaB2=x=>`<span class="b ${x==='Met'?'ok':x==='Breached'?'miss':'prog'}">${x}</span>`;
+  $('#mbox').innerHTML=`<div class="mh"><div><div class="faint" style="font-size:10.5px;font-weight:600">${H?'HISTORICAL CONVERSATION':'CONVERSATION'}</div><h3>${r.id}</h3></div><span class="b ${r.status}">${OUTL[r.status]}</span><button class="x" data-act="closeModal" aria-label="Close">×</button></div>
+  <div class="mb"><div class="info"><div><span>Chat ID</span>${r.chat}</div><div><span>Customer</span>${r.cust} · ${phoneLink(r)}</div><div><span>Case date</span>${fmtDT(r.t)}</div>
+    <div><span>Account</span>${r.account}</div><div><span>Department</span>${displayDept(r)}</div><div><span>Channel</span>${r.channel}</div><div><span>Messages</span>${r.msgsC} from customer · ${r.msgsA} from us</div>
+    <div><span>Final resolution</span>${r.finalT?fmtDT(r.finalT):'—'}</div><div><span>Resolved by</span>${r.resolvedBy}</div><div><span>Topic</span>${r.topic}${subtopics[r.topic]&&r.res!=null?' · '+extraData.get(r.id).subtopic:''}</div><div><span>Including customer waits</span>${fmtDur(r.inclusive)}</div><div><span>Requests</span>${extraData.get(r.id).requests??'—'}</div><div><span>Time per request</span>${fmtDur(withFields(r).perRequest)}</div><div><span>Session start</span>${extraData.get(r.id).session?fmtDT(extraData.get(r.id).session):'—'}</div></div>
+   <div class="mk"><div>First wait<b>${fmtDur(r.wait)}</b>${cmp(r.wait,m.avgWait)}</div><div>First response<b>${fmtDur(r.frt)}</b>${cmp(r.frt,m.avgFrt)}</div><div>Response time<b>${fmtDur(r.srt)}</b>${cmp(r.srt,m.avgResponse)}</div><div>Active resolution<b>${fmtDur(r.res)}</b>${cmp(r.res,m.avgRes)}</div></div>
+   <div><b style="font-size:13px">Queue handling history</b>
+    <div class="scroll" style="margin-top:8px;border:1px solid var(--line);border-radius:12px"><table class="t jt"><thead><tr><th class="lft">Queue</th><th class="lft">Assigned agent</th><th class="lft">Received at</th><th>First response at</th><th>SLA</th><th class="lft">Transferred at</th><th class="lft">Resolved at</th><th>Duration</th><th class="lft">Transferred to</th><th class="lft">Outcome</th></tr></thead><tbody>
+    ${r.segs.map((s,i)=>`<tr><td class="lft">${qdot(s.q)}${s.q}</td><td>${r.parts[i].agent||'Unassigned'}</td><td class="lft">${atS(s.recv)}</td><td>${r.parts[i].frt==null?'—':atS(s.recv+s.wait+s.frt)}</td><td>${slaB2(r.parts[i].sla)}</td><td class="lft">${s.out==='Transferred'?atS(s.end):'—'}</td><td class="lft">${s.out==='Resolved'?atS(s.end):'—'}</td><td><b style="font-weight:600">${fmtDur(r.parts[i].qdur)}</b></td><td class="lft">${s.dest||'—'}</td><td class="lft">${bdg(s.out)}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="psum" style="margin-top:10px">${r.qrecs.map(q=>`<div><span>${qdot(q.queue)}${q.queue}</span><b>${fmtDur(q.qdur)}</b><span>${q.periods>1?q.periods+' periods · ':''}${q.sla==='In progress'?'SLA in progress':q.sla==='Met'?'<span class="good">SLA met</span>':'<span class="bad">SLA breached</span>'}</span></div>`).join('')}<div><span>Total conversation</span><b>${fmtDur(r.qdur)}</b><span>${r.xin} transfer${r.xin===1?'':'s'}</span></div></div></div>
+   <div><b style="font-size:13px">Timeline</b><div class="tl" style="margin-top:10px">${ev.map(e=>`<div class="${e[2]}"><time>${at(e[0])}</time>${e[1]}${e[3]?`<em>${e[3]}</em>`:''}</div>`).join('')}</div></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">${H?'':r.agents.filter(a=>a!=='AI Chatbot').map(a=>`<button class="btn" data-act="agentReport" data-v="${a}">All chats by ${a}</button>`).join('')}<button class="btn" data-customer="${r.cust}" data-phone="${r.phone}">Customer history</button></div></div>`;
+  $('#mbox').scrollTop=0;$('#mdl').classList.add('on');
+}
+function openTicket(id){
+  const r=TK_BY_ID.get(id);if(!r)return;const t0=+r.t,at=s=>fmtDT(new Date(t0+s*1000));
+  const ev=[[0,`Ticket created (${r.src})`,'']];
+  if(r.agent)ev.push([Math.min(r.frt??r.age,900),`Assigned to ${r.agent} · ${r.team}`,'']);else ev.push([0,'No owner assigned yet','r']);
+  if(r.frt!=null)ev.push([r.frt,'First response sent',r.respC==='Missed'?'r':'g',`${fmtDur(r.frt)} · target ${fmtDur(r.rt)}`]);
+  if(r.pending>0){const ps=(r.frt||0)+600;ev.push([ps,'Moved to Pending (waiting on customer)','p']);if(r.res!=null||r.age>ps+r.pending)ev.push([ps+r.pending,'Back from Pending','p',`${fmtDur(r.pending)} in Pending`])}
+  if(r.res!=null)ev.push([r.res,'Resolved',r.solC==='Missed'?'r':'g',`${fmtDur(r.res)} · target ${fmtDur(r.stt)}`]);else ev.push([r.age,`Still ${r.status.toLowerCase()} now`,'']);
+  if(r.reopened)ev.push([(r.res||0)+7200,'Reopened by customer','r']);
+  ev.sort((a,b)=>a[0]-b[0]);
+  const box=(l,v,tg,st)=>`<div>${l}<b>${fmtDur(v)}</b><span style="font-size:11px">target ${fmtDur(tg)} · </span>${slaB(st)}</div>`;
+  $('#mbox').innerHTML=`<div class="mh"><div><div class="faint" style="font-size:10.5px;font-weight:600">TICKET</div><h3>${r.id} · ${r.subject}</h3></div><span class="b ${r.status.split(' ')[0]}">${r.status}</span><button class="x" data-act="closeModal" aria-label="Close">×</button></div>
+  <div class="mb"><div class="info"><div><span>Account</span>${r.account}</div><div><span>Department</span>${displayDept(r)}</div><div><span>Agent</span>${r.agentL}</div><div><span>Team</span>${r.team}</div><div><span>Case date</span>${fmtDT(r.t)}</div><div><span>Type</span>${r.type}</div><div><span>Priority</span>${r.pri}</div><div><span>Customer</span>${r.cust}</div></div>
+   <div class="mk">${box('Response · Pending counted',r.frt,r.rt,r.respC)}${box('Response · Pending left out',r.frtNP,r.rt,r.respL)}${box('Solve · Pending counted',r.res,r.stt,r.solC)}${box('Solve · Pending left out',r.resNP,r.stt,r.solL)}</div>
+   ${r.reason?`<div class="astrip" style="background:var(--red2);border-color:#f8c9ca"><div><span>Why it missed (likely reason)</span><b style="font-size:13.5px">${r.reason}</b></div><div><span>Time in Pending</span><b style="font-size:13.5px">${fmtDur(r.pending)||'—'}</b></div><div><span>Reopened</span><b style="font-size:13.5px">${r.reopened?'Yes':'No'}</b></div></div>`:''}
+   <div><b style="font-size:13px">Timeline</b><div class="tl" style="margin-top:10px">${ev.map(e=>`<div class="${e[2]}"><time>${at(e[0])}</time>${e[1]}${e[3]?`<em>${e[3]}</em>`:''}</div>`).join('')}</div></div>
+   ${r.agent?`<div><button class="btn" data-act="agentReport" data-v="${r.agent}">All tickets by ${r.agent}</button></div>`:''}</div>`;
+  $('#mbox').scrollTop=0;$('#mdl').classList.add('on');
+}
+
+// ================= global search =================
+let gsSel=-1;
+const inAccount=r=>S.account==='all'||r.account===S.account;
+function gsearch(raw){
+  const box=$('#gres');if(!box)return;const q=raw.trim().toLowerCase(),qn=q.replace(/\s/g,'');
+  if(q.length<2){box.classList.remove('on');return}
+  const ch=CHATS.filter(r=>inAccount(r)&&(r.id.toLowerCase().includes(qn)||r.chat.toLowerCase().includes(qn)||r.cust.toLowerCase().includes(qn)||hasPhone(r.phone,q))).slice(-6).reverse();
+  const tk=TICKETS.filter(r=>inAccount(r)&&(r.id.toLowerCase().includes(qn)||r.subject.toLowerCase().includes(q)||r.cust.toLowerCase().includes(qn))).slice(-6).reverse();
+  const ag=[...new Set([...(S.view==='chats'?ALL_AGENTS.filter(a=>availableQueues().includes(AGQ(a))):[]),...(S.view==='chats'?['AI Chatbot']:[]),...TICKETS.filter(inAccount).map(r=>r.agent).filter(Boolean)])].filter(a=>a.toLowerCase().includes(q));
+  const tp=TOPICS.map(t=>t[0]).filter(t=>t.toLowerCase().includes(q)&&CHATS.some(r=>inAccount(r)&&r.topic===t));
+  let h='';
+  if(ag.length)h+=`<h4>AGENTS</h4>`+ag.map(a=>`<div class="it" data-act="gsAgent" data-v="${a}"><span>${a}</span><span class="muted">filter by this agent</span></div>`).join('');
+  if(ch.length)h+=`<h4>CHATS</h4>`+ch.map(r=>`<div class="it" data-chat="${r.id}"><span><b style="font-weight:500">${r.id}</b> · ${r.chat} · ${phoneLink(r)} · ${r.account}</span><span class="muted">${fmtDay(r.t)} <span class="b ${r.status}">${r.status}</span></span></div>`).join('');
+  if(tk.length)h+=`<h4>TICKETS</h4>`+tk.map(r=>`<div class="it" data-ticket="${r.id}"><span><b style="font-weight:500">${r.id}</b> · ${r.subject} · ${r.account}</span><span class="muted">${r.agentL} · ${r.status}</span></div>`).join('');
+  if(tp.length)h+=`<h4>TOPICS</h4>`+tp.map(t=>`<div class="it" data-act="gsTopic" data-v="${t}"><span>${t}</span><span class="muted">see solved chats</span></div>`).join('');
+  box.innerHTML=(h||`<div class="it muted">No matches for “${raw.replace(/[<>&"]/g,'')}”</div>`)+`<div class="ft">All dates · ${S.account==='all'?'All numbers':S.account} · press <kbd>Enter</kbd> to open matching records in the detailed report</div>`;
+  box.classList.add('on');gsSel=-1;
+}
+
+// ================= render & events =================
+function render(){
+  scopes=[];  syncTop();
+  $('#content').innerHTML=filterBar()+(S.sub==='summary'?(S.view==='chats'?chatsSummary():ticketsSummary()):(S.view==='chats'?chatReport():ticketReport()));
+  if(S.sub==='report')renderReportTable();
+  renderHist();
+  bindInputs();
+  interactive(document);
+  bindSummarySort();
+  if(S.sub==='report')interactive($('#rptTable'));
+}
+function bindInputs(){
+  document.querySelectorAll('[data-sf]').forEach(el=>el.addEventListener('change',e=>{const k=e.target.dataset.sf;S[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;render()}));
+  document.querySelectorAll('table[data-tid]').forEach(t=>{if(t.querySelector('tr.fr')&&!DATA_TABLES.includes(t.dataset.tid))applyDom(t.dataset.tid)});
+  document.querySelectorAll('.blist[id]').forEach(l=>applyBars(l.id));
+  const gq=$('#gq');
+  gq.addEventListener('input',e=>gsearch(e.target.value));
+  gq.addEventListener('keydown',e=>{const its=[...document.querySelectorAll('#gres .it[data-chat],#gres .it[data-ticket],#gres .it[data-act]')];
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();gsSel=Math.max(0,Math.min(its.length-1,gsSel+(e.key==='ArrowDown'?1:-1)));its.forEach((x,i)=>x.classList.toggle('sel',i===gsSel));return}
+    if(e.key==='Enter'){if(gsSel>=0&&its[gsSel]){its[gsSel].click();return}const v=gq.value.trim();if(!v)return;
+      searchReport(v)}
+    if(e.key==='Escape')$('#gres').classList.remove('on')});
+  document.querySelectorAll('[data-f]').forEach(s=>s.addEventListener('change',e=>{S[e.target.dataset.f]=e.target.value;changed()}));
+  const wh=$('#wh');if(wh)wh.addEventListener('change',e=>{S.wh=e.target.checked;changed()});
+  ['dFrom','dTo'].forEach(id=>{const el=$('#'+id);if(el)el.addEventListener('change',e=>{
+    const v=e.target.value;
+    if(!v||v<isoDay(START)||v>isoDay(NOW)){render();toast('Choose a date in the available sample range');return}
+    S[id==='dFrom'?'from':'to']=v;
+    if((S.from||'2026-12-01')>(S.to||'2026-12-14'))S[id==='dFrom'?'to':'from']=v;
+    changed()
+  })});
+  const rq=$('#rq');if(rq)rq.addEventListener('input',e=>{RP.text=e.target.value;RP.page=1;renderReportTable()});
+  const rm=$('#rMetric');if(rm)rm.addEventListener('change',e=>{RP.metric=e.target.value;if(RP.metric!=='none'&&RP.min==='')RP.min='10';RP.page=1;render()});
+  const rmin=$('#rMin');if(rmin)rmin.addEventListener('input',e=>{RP.min=e.target.value;RP.page=1;renderReportTable()});
+  const rx=$('#rX');if(rx)rx.addEventListener('change',e=>{RP.xfer=e.target.checked;RP.page=1;renderReportTable()});
+  const tq=$('#tq');if(tq)tq.addEventListener('input',e=>{TP.text=e.target.value;TP.page=1;renderReportTable()});
+  const tt=$('#tType');if(tt)tt.addEventListener('change',e=>{TP.type=e.target.value;TP.page=1;renderReportTable()});
+  const ts=$('#tSla');if(ts)ts.addEventListener('change',e=>{TP.sla=e.target.value;TP.page=1;renderReportTable()});
+}
+document.addEventListener('change',e=>{if(e.target.id==='pgSize'){const st=S.view==='chats'?RP:TP;st.size=+e.target.value;st.page=1;renderReportTable()}});
+
+function applyBars(lid){const f=TFS[lid]||{},q=(f.s||'').toLowerCase(),n=f.n===''||f.n==null?null:+f.n;let sh=0,tot=0;
+  document.querySelectorAll('#'+lid+' .r').forEach(r=>{tot++;const ok=(!q||r.dataset.name.includes(q))&&(n==null||+r.dataset.n>=n);r.style.display=ok?'':'none';if(ok)sh++});
+  const c=document.getElementById('cnt-'+lid);if(c)c.textContent=q||n!=null?`${sh} of ${tot}`:''}
+function onCf(e){const el=e.target;if(!el.classList||!el.classList.contains('cf'))return;
+  if(el.classList.contains('bf')){const lid=el.dataset.list;TFS[lid]=TFS[lid]||{};TFS[lid][el.dataset.bk]=el.value;applyBars(lid);return}
+  const{tid,k,t}=el.dataset;if(!tid)return;TFS[tid]=TFS[tid]||{};const f=TFS[tid][k]=TFS[tid][k]||{op:'ge',v:''};f.t=t;
+  if(el.dataset.part==='op')f.op=el.value;else f.v=el.value;
+  if(tid==='rpt'||tid==='trpt'){(tid==='rpt'?RP:TP).page=1;keepFocus(renderReportTable)}else if(tid==='drill'){D.limit=60;keepFocus(renderDrillTable)}else if(tid==='hist'){HS.limit=25;keepFocus(renderHist)}else applyDom(tid)}
+document.addEventListener('input',onCf);document.addEventListener('change',onCf);
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2200)}
+function exportCSV(head,rows,name){
+ const csv=[head,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+ link.download=`${name}-${(name==='chats'||name==='tickets'?S.dept:D?.dept||'all')==='all'?'':departments[name==='chats'||name==='tickets'?S.dept:D.dept]+'-'}${S.account==='all'?'all':S.account.replaceAll(' ','-')}-${isoDay(dateRange()[0])}.csv`;
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+const csvTime=d=>isoDay(d)+' '+fmtTime(d)+':'+p2(d.getSeconds());
+function downloadReport(kind){
+ if(kind==='chat'){
+  const fields=['wait','frt','srt','res','qdur'];
+  exportCSV(['Transaction ID','Chat ID','Phone','Customer ID','Account','Department','Agent','Queue','Case date','Channel',...fields.map(k=>FL[k]+' (s)'),'Resolution including customer waits (s)','Active seconds per request','Recorded requests','Transfer count','SLA','Chat status','Journey',...(RP.focus?.metric?[RP.focus.metric]:[])],
+   reportRows().map(r=>[r.id,r.chat,r.phone,r.cust,r.account,displayDept(r),r.agentNames,chatLabel(r)+(r.parts?'':' · visit '+(r.k+1))+(r.replyType?' · '+r.replyType:''),csvTime(r.t),r.channel,...fields.map(k=>exact(r[k])),exact(r.inclusive),exact(withFields(r).perRequest),withFields(r).requests,r.transfers,r.sla,r.status,r.conv.journey.replaceAll(" → "," / "),...(RP.focus?.metric?[exact(r.metricValue)]:[])]),'chats')
+ }else{
+  exportCSV(['Ticket ID','Account','Department','Subject','Agent','Case date','Team','Type','Priority','Response time (s)','Resolution time (s)','Ticket status','Response SLA','Resolution SLA','Missed by (s)','Reason','Pending mode'],
+   ticketRows().map(r=>[r.id,r.account,displayDept(r),r.subject,r.agentL,csvTime(r.t),r.team,r.type,r.pri,exact(r.frtX),exact(r.resX),r.status,r.respX,r.solX,exact(r.overX),r.reason,TP.mode]),'tickets')
+ }
+}
+const metricLabel=()=> (FL[D.def.f]||D.def.f)+(isCount(D.def.f)?'':' (s)');
+function downloadDrill(){
+ const chat=D.kind==='chat',f=D.def.f;
+ exportCSV([...(chat?['Transaction ID','Chat ID','Phone']:['Ticket ID']),'Customer ID','Account','Department','Agent','Case date',metricLabel(),'Status',
+ ...(chat?['Queue','Visit','Destination','Reply','SLA','Active resolution (s)','Recorded requests']:['Type','Priority','Response SLA','Resolution SLA','Elapsed only']),...(D.def.num?['In numerator']:[])],
+ drillRows().map(r=>[...(chat?[r.id,r.chat,r.phone]:[r.id]),r.cust,r.account,displayDept(r),D.key==='topic_agents'?agentLabel(r):r.agentL,csvTime(r.t),exact(r[f]),r.status,
+ ...(chat?[r.queue,r.parts?'':r.k+1,r.dest,r.replyType,r.sla,exact(r.res),r.requests??(r.res==null?'':extraData.get(r.id)?.requests)]:[r.type,r.pri,...ticketModes(r),r.elapsed?'Yes':'No']),...(D.def.num?[D.def.num(r)?'Yes':'No']:[])]),D.key)
+}
+function toReport(label,rows){
+ closeDrawer();$('#mdl').classList.remove('on');S.sub='report';
+ const st=S.view==='chats'?RP:TP;
+ delete TFS[st===RP?'rpt':'trpt'];
+ Object.assign(st,{page:1,text:'',focus:null,sort:'t',dir:-1});
+ if(st===RP)Object.assign(st,{metric:'none',min:'',xfer:false});
+ else Object.assign(st,{type:'all',sla:'all'});
+ if(rows)st.focus={label,rows,ids:new Set(rows.map(r=>r.id))};
+}
+function showReport(){render();window.scrollTo({top:0,behavior:'smooth'})}
+function searchReport(v){
+ const tk=/^tk-/i.test(v)||(/^cus-/i.test(v)&&S.view==='tickets'&&TICKETS.some(r=>inAccount(r)&&matchTicket(r,v)))||(!/^(ch-|trx-)/i.test(v)&&!CHATS.some(r=>inAccount(r)&&matchChat(r,v))&&TICKETS.some(r=>inAccount(r)&&matchTicket(r,v)));
+ const st=tk?TP:RP;
+ S.view=tk?'tickets':'chats';Object.assign(S,{dept:'all',date:'year',agent:'all',channel:'all',priority:'all',wh:false,status:'all',queue:'all',team:'all'});
+ toReport();st.text=v;showReport()
+}
+
+
+
+
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(historyClick(t))return;
+  if(t.closest('.ii'))return;
+  if(referenceClick(t))return;
+  if(!t.closest('.gs'))$('#gres')?.classList.remove('on');
+  const a=t.closest('[data-act]');
+  const dr=t.closest('[data-drill]');
+  if(dr&&!(a&&dr.contains(a)&&a!==dr)){
+    const kind=dr.dataset.kind||(S.view==='chats'?'chat':'ticket');const ex=[];
+    const within=!!dr.closest('#deptStart,.qanalytics,[data-tid],.qplots,.astrip,.sessionStats,.sh')||S.sub==='report';
+    const dept=kind==='chat'||within?S.dept:'all';
+    if(dept!=='all')ex.push({label:departments[dept],pred:()=>true});
+    const selected=scopes[dr.dataset.scope];
+    if(selected){openDrill(kind,dr.dataset.drill,ex.concat(selected.label?[{label:selected.label,pred:()=>true}]:[]),selected.rows,dr.dataset.topic,dr.dataset.subtopic);if(D)D.dept=dr.dataset.rowdept||dept;return}
+
+    if(dr.dataset.qa)ex.push({label:'All queues, each on its own periods',pred:()=>true,mode:'q'});
+    if(dr.dataset.cm)ex.push({label:'All conversations, each counted once',pred:()=>true,mode:'c'});
+
+    if(dr.dataset.ff){const ff=dr.dataset.ff,fv=dr.dataset.fv;ex.push({label:fv,pred:r=>String(r[ff])===fv})}
+    ['2','3'].forEach(n=>{const ff=dr.dataset['ff'+n],fv=dr.dataset['fv'+n];if(ff)ex.push({label:fv,pred:r=>String(r[ff])===fv})});
+    if(dr.dataset.xq){if(S.topQ!=='all'){const q=S.topQ;ex.push({label:q,pred:r=>r.queue===q})}if(S.topCh!=='all'){const c=S.topCh;ex.push({label:c,pred:r=>r.channel===c})}}
+    openDrill(kind,dr.dataset.drill,ex);if(D)D.dept=dept;return;
+  }
+  if(a){const v=a.dataset.v;switch(a.dataset.act){
+    case 'soon':e.preventDefault();toast('Not part of this demo — only the Overall tab is built');return;
+    case 'view':if(S.view===v)return;S.view=v;S.status='all';S.agent='all';changed(true);return;
+    case 'sub':S.sub=v;render();if(a.closest('[data-place="detail"]'))window.scrollTo(0,0);return;
+    case 'date':S.date=v;changed();return;
+    case 'acct':if(S.account===v)return;S.account=v;changed(true);return;
+    case 'dept':chooseDepartment(v,a.closest('[data-place]').dataset.place);return;
+    case 'showBreakdown':$('#deptStart')?.scrollIntoView({block:'start'});return;
+    case 'compareDepts':{
+      delete TFS.qperf;
+      if(S.dept!=='all')chooseDepartment('all','top');else render();
+      const target=$('.qanalytics');target.focus({preventScroll:true});target.scrollIntoView({block:'start'});return
+    }
+    case 'bk':S.bk=v;S.bkSort=null;render();return;
+    case 'bksort':if(S.bkSort===v)S.bkDir*=-1;else{S.bkSort=v;S.bkDir=-1}render();return;
+    case 'reset':detailGroup='day';bySub=false;expandedTopics.clear();Object.assign(S,{dept:'all',date:'month',from:'',to:'',account:'all',queue:'all',team:'all',agent:'all',channel:'all',status:'all',priority:'all',wh:false});Object.assign(RP,{text:'',focus:null,metric:'none',min:'',xfer:false,page:1});Object.assign(TP,{text:'',focus:null,type:'all',sla:'all',page:1});TP.mode='counted';changed(true);return;
+    case 'clr':{const k=a.dataset.k;S[k]=k==='wh'?false:'all';changed(k==='account'||k==='queue');return}
+    case 'clrTF':{delete TFS[v];const Q={trf:['trSrc','trDst','trMin'],hist:['hMulti'],'bk-agent':['bkAq','bkHide'],'bk-hour':['bkH'],'bk-day':['bkD'],topics:['topQ','topCh'],ttypes:['ttPri','ttTeam'],tday:['tdDays','tdMiss'],bars:['stTeam','stPri']};
+      (Q[v]||[]).forEach(k=>S[k]=typeof S[k]==='boolean'?false:'all');if(v==='bars')Object.keys(TFS).filter(k=>k.startsWith('bl-')).forEach(k=>delete TFS[k]);
+      if(v==='drill')keepFocus(renderDrillTable);else if(v==='rpt'||v==='trpt')render();else render();return}
+    case 'qall':S.queue='all';render();return;
+    case 'qpick':S.queue=v;render();window.scrollTo({top:0,behavior:'smooth'});return;
+    case 'hsort':if(HS.sort===v)HS.dir*=-1;else{HS.sort=v;HS.dir=-1}renderHist();return;
+    case 'hmore':HS.limit+=50;renderHist();return;
+    case 'clrFocus':RP.focus=TP.focus=null;RP.page=TP.page=1;render();return;
+    case 'rsort':if(RP.sort===v)RP.dir*=-1;else{RP.sort=v;RP.dir=-1}renderReportTable();return;
+    case 'tsort':if(TP.sort===v)TP.dir*=-1;else{TP.sort=v;TP.dir=-1}renderReportTable();return;
+    case 'tmode':TP.mode=v;TP.page=1;TP.focus=null;render();return;
+    case 'pg':{const st=S.view==='chats'?RP:TP;st.page+=+v;renderReportTable();return}
+    case 'agentReport':{if(a.closest('#mbox'))S.dept='all';
+      const row=scopes[a.dataset.scope];if(a.closest('#mbox'))S.view=a.closest('#mbox').querySelector('.mh .faint')?.textContent==='TICKET'?'tickets':'chats';
+      S.agent=v;if(S.view==='chats'&&!availableAgents().includes(v)){S.queue='all'}
+      toReport();if(row&&(S.status!=='all'||S.dept!=='all'))RP.focus={label:v,rows:row.rows,ids:new Set(row.rows.map(r=>r.id))};showReport();return}
+    case 'custReport':S.view='chats';toReport();RP.text=v;showReport();return;
+    case 'missedReport':S.dept='all';toReport();TP.sla='any';TP.mode='counted';showReport();return;
+    case 'gsAgent':S.dept='all';S.queue='all';if(S.view==='tickets'&&(B2B_AGENTS.includes(v)||v==='AI Chatbot'))S.view='chats';else if(S.view==='chats'&&!availableAgents().includes(v))S.view='tickets';
+      S.queue=S.team=S.channel=S.status=S.priority='all';S.date='year';S.wh=false;S.agent=v;toReport();showReport();return;
+    case 'gsTopic':S.dept='all';S.view='chats';S.sub='summary';S.date='year';S.wh=false;S.queue=S.agent=S.channel=S.status='all';changed(true);openDrill('chat','solved',[{label:v,pred:r=>r.topic===v}]);return;
+
+
+
+
+    case 'closeDrawer':closeDrawer();return;
+    case 'closeModal':$('#mdl').classList.remove('on');return;
+    case 'ddir':D.dir=+v;document.querySelectorAll('#dDir button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderDrillTable();return;
+    case 'dsort':if(D.sort===v)D.dir*=-1;else{D.sort=v;D.dir=-1}renderDrillTable();return;
+    case 'dpart':D.part=v;document.querySelectorAll('#dPart button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderDrillTable();return;
+    case 'dbucket':D.bucket=D.bucket===+v?null:+v;renderDrill();return;
+    case 'dmore':D.limit+=100;renderDrillTable();return;
+    case 'dreport':{
+      const rows=drillRows(),label=[D.def.t,...D.extra.map(x=>x.label)].join(' · ');
+      S.dept=D.dept||'all';toReport(label,rows);
+      if(D.kind==='chat'){
+        RP.focus.rows=rows.map(r=>({...r,metricValue:r[D.def.f]}));RP.focus.metric='KPI · '+metricLabel();
+        RP.sort='metricValue';RP.dir=D.dir
+      }else TP.mode=D.def.sla?.endsWith('L')?'left':'counted';
+      showReport();return}
+    case 'dcopy':downloadDrill();return;
+    case 'copyCsv':downloadReport(v);return;
+
+
+
+
+
+
+  }}
+  const c=t.closest('[data-chat]');if(c){openChat(c.dataset.chat);return}
+  const k=t.closest('[data-ticket]');if(k){openTicket(k.dataset.ticket);return}
+  if(t.id==='mdl')$('#mdl').classList.remove('on');
+});
+function interactive(el){
+ el.querySelectorAll('[data-drill],[data-chat],[data-ticket]').forEach(t=>{if(t.tagName!=='BUTTON'){t.setAttribute('tabindex','0');t.setAttribute('role','button')}})
+  setupTableFilters(el);
+}
+function setupTableFilters(root){
+ for(const table of root.querySelectorAll('table.t')){
+  const row=table.querySelector('tr.fr'),wrap=table.closest('.scroll');
+  if(!row||!wrap||table.dataset.filtersReady)continue;
+  const fields=[...row.cells].map((cell,i)=>{
+   const desc=cell.querySelector('[data-tid]');if(!desc)return null;
+   const header=table.tHead.rows[0].cells[i].cloneNode(true);
+   header.querySelectorAll('.ii').forEach(x=>x.remove());
+   const label=header.textContent.replace(/[⇅↓↑↕]/g,'').trim();
+   return {...desc.dataset,label:label.charAt(0).toUpperCase()+label.slice(1),choices:JSON.parse(desc.dataset.options||'[]')}
+  }).filter(Boolean);
+  if(!fields.length)continue;
+  table.dataset.filtersReady='1';
+  const tid=fields[0].tid,bar=document.createElement('div'),tb=wrap.previousElementSibling;
+  bar.className='filterBar';bar.dataset.table=tid;
+  if(tb?.classList.contains('tbar')){tb.prepend(bar);const clear=tb.querySelector('[data-act="clrTF"]');if(clear)clear.textContent='Reset table'}
+  else wrap.before(bar);
+  const comparisons={ge:'At least',le:'At most',eq:'Exactly',lt:'Less than',gt:'More than'},units={1:'Seconds',60:'Minutes',3600:'Hours'};
+  function save(){
+   if(tid==='rpt'||tid==='trpt'){(tid==='rpt'?RP:TP).page=1;renderReportTable()}
+   else if(tid==='drill'){D.limit=60;renderDrillTable()}
+   else if(tid==='hist'){HS.limit=25;renderHist()}
+   else {applyDom(tid);paint()}
+  }
+  function paint(){
+   bar.innerHTML='<button type="button" class="btn addFilter"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18L14 13v6l-4 2v-8z"/></svg>Add filter</button>';
+   bar.firstChild.onclick=()=>edit();
+   for(const field of fields){
+    const f=TFS[tid]?.[field.k];if(f==null||f.v===''||f.v==null)continue;
+    const op=f.t==='s'?'contains':f.t==='e'?'is':comparisons[f.op].toLowerCase();
+    const unit=f.t==='p'?'%':f.unit?' '+units[f.unit].toLowerCase():'';
+    const chip=document.createElement('span');chip.className='filterChip';
+    chip.innerHTML=`<button type="button">${esc(field.label)} ${op} ${esc(String(f.v))}${unit}</button><button type="button" aria-label="Remove ${esc(field.label)} filter">×</button>`;
+    chip.firstChild.onclick=()=>edit(field.k);
+    chip.lastChild.onclick=()=>{delete TFS[tid][field.k];save()};
+    bar.append(chip)
+   }
+  }
+  function edit(key){
+   paint();
+   const form=document.createElement('form');form.className='filterEditor';
+   const opts=o=>Object.entries(o).map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
+   form.innerHTML=`<select class="sel" aria-label="Column">${opts(Object.fromEntries(fields.map(f=>[f.k,f.label])))}</select><span class="criterion"></span><button class="btn p" type="submit">Apply</button><button type="button" class="lnk">Cancel</button>`;
+   bar.firstChild.replaceWith(form);
+   const col=form.firstChild,criterion=form.querySelector('.criterion');
+   form.lastChild.onclick=paint;
+   if(key)col.value=key;
+   function fill(){
+    const {k,t,choices}=fields.find(x=>x.k===col.value),f=TFS[tid]?.[k];
+    const num=t!=='s'&&t!=='e',time=t==='d'||t==='h';
+    criterion.innerHTML=(num?`<select class="sel" name="op" aria-label="Comparison">${opts(comparisons)}</select>`:t==='s'?'contains':'is')+
+     (t==='e'?`<select name="value" aria-label="Filter value" class="sel" required><option value="">Select…</option>${choices.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input class="sel" name="value" aria-label="Filter value" ${num?'type="number" min="0" step="any"':'type="text"'} required placeholder="${num?'Value':'Search…'}">`)+
+     (time?`<select class="sel" name="unit" aria-label="Time unit">${opts(units)}</select>`:t==='p'?'%':'');
+    if(time)form.elements.unit.value=f?.unit||(t==='h'?3600:60);
+    if(num)form.elements.op.value=f?.op||'ge';
+    form.elements.value.value=f?.v??'';
+   }
+   col.onchange=fill;fill();col.focus();
+   form.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();paint();bar.firstChild.focus()}};
+   form.onsubmit=e=>{
+    e.preventDefault();
+    const {t,k}=fields.find(x=>x.k===col.value),el=form.elements,v=el.value.value.trim();
+    if(!v){el.value.focus();return}
+    (TFS[tid]??={})[k]={t,op:el.op?.value,v,unit:Number(el.unit?.value)||null};
+    save()
+   }
+  }
+  paint()
+ }
+}
+
+document.addEventListener('keydown',e=>{
+  if(['Enter',' '].includes(e.key)&&e.target.matches('[role="button"]')){e.preventDefault();e.target.click();return}
+  if(e.key==='Escape'){if($('#mdl').classList.contains('on'))$('#mdl').classList.remove('on');else if(H)closeHistory();else closeDrawer()}
+  if(!H&&e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#gq').focus()}
+  if(!H&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#gq').focus()}
+});
+$('#topq').addEventListener('focus',()=>{$('#gq').focus();window.scrollTo({top:0,behavior:'smooth'})});
+
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');const tp=$('#tip');if(!el){tp.style.display='none';return}
+  tp.textContent=el.dataset.tip;tp.style.display='block';const r=el.getBoundingClientRect(),w=tp.offsetWidth,h=tp.offsetHeight;
+  let x=Math.min(window.innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2)),y=r.top-h-8;if(y<8)y=r.bottom+8;tp.style.left=x+'px';tp.style.top=y+'px'});
+
+document.addEventListener('focusin',e=>{if(e.target.matches('.ii'))e.target.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))});
+document.addEventListener('focusout',e=>{if(e.target.matches('.ii'))$('#tip').style.display='none'});
+document.addEventListener('click',e=>{const icon=e.target.closest('.ii');if(icon)icon.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}));else $('#tip').style.display='none'});
+document.addEventListener('scroll',()=>$('#tip').style.display='none',true)
+function bindSummarySort(){
+ document.querySelectorAll('table[data-tid]').forEach(table=>{
+  if(table.dataset.tid==='hist')return;
+  [...table.tHead.rows[0].cells].forEach((th,i)=>{
+   if(th.dataset.act||!th.textContent.trim())return;
+   th.addEventListener('click',e=>{
+    if(e.target.closest('.ii'))return;
+    const rows=[...table.tBodies[0].rows];if(!rows.length||rows[0].cells.length<2)return;
+    const dir=th.dataset.dir==='1'?-1:1;
+    table.querySelectorAll('th[data-dir]').forEach(el=>{delete el.dataset.dir;el.querySelector('.sortMark')?.remove()});
+    th.dataset.dir=String(dir);th.insertAdjacentHTML('beforeend',`<span class="sortMark"> ${dir===1?'↑':'↓'}</span>`);
+    const value=tr=>{const c=tr.cells[i];return c.dataset.r??c.textContent.trim()};
+    rows.sort((a,b)=>{
+     const x=value(a),y=value(b);
+     if(x===''||x==='—')return y===''||y==='—'?0:1;if(y===''||y==='—')return -1;
+     if(!i&&(table.dataset.tid==='tday'||table.dataset.tid==='bk-day'))return (Date.parse(x)-Date.parse(y))*dir;
+     const numeric=z=>{const v=z.replaceAll(',','').trim();if(!v||v==='—')return NaN;
+       if(/^[\d.]+%?$/.test(v))return parseFloat(v);
+       const a=[...v.matchAll(/(\d+)\s*(min|sec|h|d|s)\b/g)];return a.length?a.reduce((n,t)=>n+Number(t[1])*({d:86400,h:3600,min:60,s:1,sec:1}[t[2]]),0):NaN};
+     if(Number.isFinite(numeric(x))&&Number.isFinite(numeric(y)))return (numeric(x)-numeric(y))*dir;
+     if(x!==''&&y!==''&&isFinite(x)&&isFinite(y))return (+x-y)*dir;
+     return x.localeCompare(y,'en',{numeric:true})*dir
+    });
+    table.tBodies[0].append(...rows)
+   })
+  })
+ })
+}
+
+render();
+}
+</script>
+</body>
+</html>
