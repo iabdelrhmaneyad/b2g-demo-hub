@@ -64,7 +64,7 @@
       </div>
       <div class="top-r">
         <span class="lvl" title="Your current program level"><b>1</b>${P.level} · ${P.name}</span>
-        ${REVOKED ? '' : `<a class="score-chip" href="#journey" title="Total score">★ ${F.n(sc.total)} pts · ${ST.badges.length} badges</a>`}
+        ${REVOKED ? '' : `<a class="score-chip" href="#journey" title="Total score">★ ${F.score(sc.total)} pts · ${ST.badges.length} badges</a>`}
         <button class="bell" id="bell" aria-label="Notifications">${icon('bell', 24)}${ST.notifications.length ? `<span class="dot">${ST.notifications.length}</span>` : ''}</button>
         <span class="lang">عربي</span>
         <div class="user"><img src="assets/avatar.png" alt=""><div><b>${esc(ST.name)}</b><span>${ST.id}</span></div></div>
@@ -251,7 +251,7 @@ ${bl ? `<div style="font-size:11.5px;color:#C42B2B;margin-top:6px">Locked · fin
       if (held) fillIdx = Math.max(fillIdx, idx);
       return `<div class="step ev exam ${held ? (ok ? 'done' : 'miss') : ''}"><div class="node">${held ? (ok ? '✓' : '✕') : '📝'}</div>
 <h5>${x.title}</h5><p>${x.cover}</p>
-<span class="cls">📝 ${x.tbc ? 'Date to be confirmed' : F.wd(x.at) + ' · ' + F.t(x.at)}</span>
+<span class="cls">📝 ${F.wd(x.at) + ' · ' + F.t(x.at)}</span>
 <div style="font-size:11.5px;margin-top:6px;color:${held ? (ok ? '#12804A' : '#C42B2B') : '#5B6789'}">${held ? (ok ? 'Score ' + v + '%' : 'Absent') : 'Coming up'}</div></div>`;
     }).join('');
     const lockIn = ms ? parts(ms.lock - t) : null;
@@ -262,6 +262,13 @@ ${bl ? `<div style="font-size:11.5px;color:#C42B2B;margin-top:6px">Locked · fin
     else if (ms && ms.status === 'great') call = `<div class="callout good"><span class="ci">🎉</span><div><b>Great performance in Month ${m}</b>Keep the weekly rhythm going.</div></div>`;
     else if (ms && ms.done && ms.status === 'risk') call = `<div class="callout risk"><span class="ci">📉</span><div><b>Month ${m} closed at ${Math.round(ms.score)}%</b>${ms.locked ? 'Points closed on ' + F.dy(ms.lock) + '. Unfinished items scored 0, but you can still review all the content.' : 'You can still earn points until ' + F.dy(ms.lock) + ' — finish what you can before then.'}</div></div>`;
 
+    // Future months have a schedule but no progress or released points yet.
+    const examsThisMonth = ms ? ms.exs : evs.filter(e => e.k === 'exam').map(e => e.x);
+    const examProgress = examsThisMonth.map(e => `<div class="mp ev">
+      <div class="h"><span class="icw" style="background:#EFEAFF">📝</span>${e.title}<small>${F.wd(e.at)}</small></div>
+      ${e.held ? `<div class="bar ${cls(e.pct)}"><i style="width:${e.pct}%"></i></div><div class="f"><span class="pill ${cls(e.pct)}" style="padding:0;background:none">${e.status === 'missed' ? 'Absent' : S.STATUS_TXT[cls(e.pct)]}</span><b>${e.pct}%</b></div>`
+        : `<div class="bar"><i style="width:0"></i></div><div class="f"><span class="pill grey" style="padding:0;background:none">Coming up · ${F.t(e.at)}</span><b>—</b></div>`}
+    </div>`).join('');
     const ringPct = sc.total / 70, R = 92, Cc = 2 * Math.PI * R;
     const catIco = { videos: ['▶️', '#E8F3FC'], reading: ['📖', '#EAF7F0'], quizzes: ['✅', '#FFF4DC'], webinars: ['🎥', '#FFF1E0'], exams: ['📝', '#EFEAFF'], project: ['🧩', '#FDEAF3'] };
     const badgeList = S.BADGES.filter(b => state.badgeFilter === 'all' || (state.badgeFilter === 'earned') === bp[b.id].earned);
@@ -284,11 +291,12 @@ ${ms ? `${call}
   <div class="mprog">
    ${[['Watched videos', 'videos', '▶️'], ['Completed reading', 'reading', '📖'], ['Quiz average', 'quizzes', '✅']].map(([l, k, e]) => `<div class="mp"><div class="h"><span class="icw">${e}</span>${l}</div>${ms.empty ? `<div class="bar"><i style="width:0"></i></div><div class="f"><span class="pill grey" style="padding:0;background:none">Not due yet</span><b>—</b></div>` : `<div class="bar ${cls(ms[k])}"><i style="width:${ms[k]}%"></i></div><div class="f"><span class="pill ${cls(ms[k])}" style="padding:0;background:none">${S.STATUS_TXT[cls(ms[k])]}</span><b>${Math.round(ms[k])}%</b></div>`}</div>`).join('')}
    ${ms.webs.map(w => { const t = { live: 'Attended live', rec: 'Recording ≤ 7 days', late: 'Recording (late)', missed: 'Missed', upcoming: 'Coming up' }[w.status]; return `<div class="mp ev"><div class="h"><span class="icw" style="background:#FFF1E0">🎥</span>Webinar ${w.n}<small>${F.wd(w.at)}</small></div>${w.held ? `<div class="bar ${cls(w.pct)}"><i style="width:${w.pct}%"></i></div><div class="f"><span class="pill ${cls(w.pct)}" style="padding:0;background:none">${t}</span><b>${w.pct}%</b></div>` : `<div class="bar"><i style="width:0"></i></div><div class="f"><span class="pill grey" style="padding:0;background:none">${t} · ${F.t(w.at)}</span><b>—</b></div>`}</div>`; }).join('')}
-   ${ms.exs.map(e => `<div class="mp ev"><div class="h"><span class="icw" style="background:#EFEAFF">📝</span>${e.title}<small>${e.tbc ? 'Date TBC' : F.wd(e.at)}</small></div>${e.held ? `<div class="bar ${cls(e.pct)}"><i style="width:${e.pct}%"></i></div><div class="f"><span class="pill ${cls(e.pct)}" style="padding:0;background:none">${e.status === 'missed' ? 'Absent' : S.STATUS_TXT[cls(e.pct)]}</span><b>${e.pct}%</b></div>` : `<div class="bar"><i style="width:0"></i></div><div class="f"><span class="pill grey" style="padding:0;background:none">Coming up</span><b>—</b></div>`}</div>`).join('')}
+   ${examProgress}
   </div>
   <p class="muted" style="font-size:12px;margin:8px 2px 0">Monthly % = average of videos, reading, quizzes${ms.webs.length ? ', the webinar' : ''}${ms.exs.length ? ' and the exam' : ''} of this month (only what is already due counts).</p>
   <div class="legend"><div><span class="great">● Great performance</span><small>90%+ this month</small></div><div><span class="improve">● Needs improvement</span><small>70% – 89% this month</small></div><div><span class="risk">● At risk</span><small>Below 70% this month · warning sent</small></div></div>`
-        : `<div class="empty">Month ${m} starts on ${F.wdy(S.monthStart(m))}.</div>`}
+        : `<div class="empty">Month ${m} starts on ${F.wdy(S.monthStart(m))}.</div>
+           ${examProgress ? `<div class="mprog">${examProgress}</div>` : ''}`}
 </div>
 
 <div class="card"><h3>My score <span class="r">Criteria are a draft and may change</span></h3>
@@ -296,13 +304,13 @@ ${ms ? `${call}
     <div class="ring"><svg viewBox="0 0 220 220" width="220" height="220"><circle cx="110" cy="110" r="${R}" fill="none" stroke="#E8EEF7" stroke-width="18"/>
       <circle cx="110" cy="110" r="${R}" fill="none" stroke="url(#rg)" stroke-width="18" stroke-linecap="round" stroke-dasharray="${Cc}" stroke-dashoffset="${Cc * (1 - ringPct)}" transform="rotate(-90 110 110)"/>
       <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2D8CFF"/><stop offset="1" stop-color="#FFBB1C"/></linearGradient></defs></svg>
-      <div class="c"><div><b>${F.n(sc.total)}</b><span>of 70 points</span><br><em class="pill ${cls(sc.pace * 100)} nodot">${Math.round(sc.pace * 100)}% of released points</em></div></div></div>
+      <div class="c"><div><b>${F.score(sc.total)}</b><span>of 70 points</span><br><em class="pill ${cls(sc.pace * 100)} nodot">${Math.round(sc.pace * 100)}% of released points</em></div></div></div>
     <div>
       ${sc.cats.map(c => `<div class="cat"><span class="ci" style="background:${catIco[c.key][1]}">${catIco[c.key][0]}</span><div class="nm"><b>${c.label}</b><small>${c.rule}</small></div>
         <div class="bar ${c.avail ? cls(100 * c.earned / c.avail) : ''}"><i style="width:${c.earned * 10}%"></i>${c.avail ? `<span class="av" style="left:${c.avail * 10}%" title="Available so far"></span>` : ''}</div>
         <div class="v"><b>${F.n(c.earned, 2)}</b> / 10<br><small>${c.avail ? F.n(c.avail, 2) + ' released so far · ' + Math.round(100 * c.earned / c.avail) + '%' : 'not released yet'}</small></div></div>`).join('')}
       <div class="cat"><span class="ci" style="background:#FFF6D6">⭐</span><div class="nm"><b>Bonus</b><small>Up to 2 a month, 10 in total</small></div><div class="bar great"><i style="width:${sc.bonus * 10}%"></i></div><div class="v"><b>${F.n(sc.bonus, 2)}</b> / 10</div></div>
-      <div class="cat tot"><span></span><div class="nm"><b>Total</b><small>Core + bonus</small></div><div class="muted" style="font-size:12.5px">Core ${F.n(sc.core, 2)} of ${F.n(sc.coreAvail, 2)} released (${Math.round(sc.pace * 100)}%) · max 60 core + 10 bonus</div><div class="v"><b>${F.n(sc.total, 2)}</b> / 70</div></div>
+      <div class="cat tot"><span></span><div class="nm"><b>Total</b><small>Core + bonus</small></div><div class="muted" style="font-size:12.5px">Core ${F.n(sc.core, 2)} of ${F.n(sc.coreAvail, 2)} released (${Math.round(sc.pace * 100)}%) · max 60 core + 10 bonus</div><div class="v"><b>${F.score(sc.total)}</b> / 70</div></div>
     </div>
   </div>
   <div class="grid2" style="margin-top:18px">
@@ -437,7 +445,7 @@ ${next ? `<div class="card" style="text-align:center"><span class="muted">Next e
       const done = e.at.getTime() + e.mins * 6e4 < t, val = ST.exams[i], isNext = next && next.n === e.n;
       const res = done ? (typeof val === 'number' ? `<span class="pill ${cls(val)}">Score ${val}% · +${F.n(5 * val / 100, 2)} pts</span>` : '<span class="pill risk">Absent · 0 pts</span>') : isNext ? '<span class="pill improve">Upcoming</span>' : '<span class="pill grey">Scheduled</span>';
       return `<div class="ex ${isNext ? 'next' : ''}"><div class="top"><span class="muted">${e.cover}</span>${res}</div><h4>${e.title}</h4>
-<div class="dl"><span>Date</span><b>${e.tbc ? 'To be confirmed by MCIT' : F.wdy(e.at)}</b><span>Time</span><b>${e.tbc ? 'TBC' : F.t(e.at) + ' (Cairo time)'}</b><span>Duration</span><b>${e.mins} minutes · ${e.questions} questions</b><span>Where</span><b>Virtual exam room (link on this page)</b><span>Points</span><b>Up to 5 · scaled by score</b></div>
+<div class="dl"><span>Date</span><b>${F.wdy(e.at)}</b><span>Time</span><b>${F.t(e.at)} (Cairo time)</b><span>Duration</span><b>${e.mins} minutes · ${e.questions} questions</b><span>Where</span><b>Virtual exam room (link on this page)</b><span>Points</span><b>Up to 5 · scaled by score</b></div>
 ${done && typeof val === 'number' && val >= 85 ? `<div style="display:flex;align-items:center;gap:8px">${S.badgeSVG('bossbreaker', { size: 34 })}<small>Boss Breaker badge earned</small></div>` : ''}
 ${!done ? `<button class="btn ghost sm" onclick="window.__slpToast('Reminder set for ${F.wd(e.at)}')">Remind me</button>` : ''}</div>`;
     }).join('')}</div>`;
@@ -605,7 +613,7 @@ ${x[3] ? `<div class="callout info"><span class="ci">💡</span><div><b>Quick fi
 ${ST.decision.note ? `<p class="muted" style="font-size:13px;margin-top:12px">${esc(ST.decision.note)}</p>` : ''}</div>
 <div class="card"><h3>What you can do now</h3>
 <div class="callout info"><span class="ci">⚖️</span><div><b>Appeal the decision</b>Open a ticket in the Help Desk and choose “Appeal revocation decision”. Attach any evidence (medical note, technical problem, ticket number). We reply within 3 working days.</div></div>
-<div class="callout good"><span class="ci">📄</span><div><b>Your record is kept</b>Your score (${F.n(S.computeScore(ST).total)} points) and activity history stay on file.</div></div>
+<div class="callout good"><span class="ci">📄</span><div><b>Your record is kept</b>Your score (${F.score(S.computeScore(ST).total)} points) and activity history stay on file.</div></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#help">Go to Help Desk</a><button class="btn sec" id="rpt">View full report</button><button class="btn ghost" id="rptp">Download PDF</button></div></div></div>
 <div class="sec-title">Your progress report <small>Also sent to your email on ${F.wd(REV_DATE)}</small></div>
 <div id="rptbox">${S.renderReport(ST, 'assets/')}</div>`;

@@ -116,7 +116,7 @@
     { k: 'quiz', l: 'Quiz avg', t: 'num', g: s => Math.round(s.d.quiz), r: s => pct(s.d.quiz), grp: 'Progress criteria' },
     { k: 'exam', l: 'Exam 1', t: 'num', g: s => s.d.exam == null ? -1 : s.d.exam, r: s => s.d.exam == null ? '<span class="tag risk nodot">Absent</span>' : pct(s.d.exam), grp: 'Progress criteria' },
     { k: 'project', l: 'Final project', t: 'cat', g: s => s.d.project == null ? 'Not submitted' : 'Submitted', r: s => s.d.project == null ? '<span style="color:#9AA6C2">Due 19 Feb</span>' : s.d.project + '/10', grp: 'Progress criteria' },
-    { k: 'total', l: 'Total score', t: 'num', g: s => +s.d.total.toFixed(1), r: s => `<b style="color:#16215B">${F.n(s.d.total)}</b><small style="color:#7A86A8"> / 70</small>`, grp: 'Score', cls: 'n' },
+    { k: 'total', l: 'Total score', t: 'num', g: s => F.score(s.d.total), r: s => `<b style="color:#16215B">${F.score(s.d.total)}</b><small style="color:#7A86A8"> / 70</small>`, grp: 'Score', cls: 'n' },
     { k: 'pace', l: 'Pace', t: 'num', g: s => Math.round(s.d.pace), r: s => pct(s.d.pace), grp: 'Score' },
     { k: 'badges', l: 'Badges', t: 'badge', g: s => s.d.badges, r: s => s.badges.length ? `<span class="bdgs">${s.badges.slice(0, 4).map(b => S.badgeSVG(b.id, { size: 20 })).join('')}<em>${s.badges.length}</em></span>` : '<span style="color:#9AA6C2">—</span>', grp: 'Score' },
     { k: 'warnings', l: 'Warnings', t: 'num', g: s => s.d.warnings, r: s => s.d.warnings ? `<span class="tag warning nodot">${s.d.warnings}</span>` : '0', cls: 'c' },
@@ -311,7 +311,7 @@ ${S.BADGES.map(b => `<label data-v="${b.name}"><input type="checkbox" value="${b
     const title = { continue: '✓ Continue', warning: '⚠ Send warning', revoked: '⛔ Revoke access' }[type];
     const byStatus = {}; list.forEach(s => byStatus[s.d.month.status] = (byStatus[s.d.month.status] || 0) + 1);
     const m = modal(`<h3>${title} — ${one ? esc(one.name) : list.length + ' students'}</h3>
-<div class="sumrow">${Object.entries(byStatus).map(([k, v]) => `<span class="tag ${k}">${v} ${ST_TXT[k]}</span>`).join('')}${one ? `<span class="tag nodot pending">Score ${F.n(one.d.total)}/70</span><span class="tag nodot pending">${one.d.warnings} warning(s)</span>` : ''}</div>
+<div class="sumrow">${Object.entries(byStatus).map(([k, v]) => `<span class="tag ${k}">${v} ${ST_TXT[k]}</span>`).join('')}${one ? `<span class="tag nodot pending">Score ${F.score(one.d.total)}/70</span><span class="tag nodot pending">${one.d.warnings} warning(s)</span>` : ''}</div>
 ${type === 'continue' ? '<p style="margin:0 0 12px;color:#3B4775">The student(s) stay active. Any open warning is cleared and a short “keep going” notification is sent.</p>' : `
 <b style="font-size:13px;color:#16215B">Reasons ${type === 'revoked' ? '(shown to the student)' : ''}</b>
 <div style="margin:8px 0 12px">${Object.values(reasonsPool).map((r, i) => `<label class="chk"><input type="checkbox" checked data-r="${esc(r.text)}"><span>${esc(r.text)}${!one ? `<small>applies to ${r.n} of ${list.length}</small>` : ''}</span></label>`).join('')}</div>
@@ -362,7 +362,7 @@ ${type === 'revoked' ? `<div style="background:#FFF6F6;border:1px solid #F5C2C2;
 <div class="kpi"><span>Average per student</span><b>${F.n(total / N, 1)}</b><small>${F.n(total / Math.max(1, withB.length), 1)} among badge holders</small></div>
 <div class="kpi"><span>Most earned</span><b style="font-size:18px;margin-top:6px">${ranked[0].b.name}</b><small>${ranked[0].n} students · least: ${ranked[ranked.length - 1].b.name} (${ranked[ranked.length - 1].n})</small></div></div>
 <div class="two"><div class="panel p"><h3>Students by number of badges</h3><div class="dist">${buckets.map(([l, n]) => `<div><b>${n}</b><i style="height:${120 * n / maxB}px"></i>${l} badges</div>`).join('')}</div></div>
-<div class="panel p"><h3>Top badge collectors</h3><ul class="lb">${top.map((s, i) => `<li><span style="width:18px;color:#7A86A8">${i + 1}</span><b>${esc(s.name)}</b><span class="bdgs">${s.badges.slice(0, 6).map(b => S.badgeSVG(b.id, { size: 22 })).join('')}</span><span class="r"><b>${s.badges.length}</b> badges · ${F.n(s.d.total)} pts</span></li>`).join('')}</ul></div></div>
+<div class="panel p"><h3>Top badge collectors</h3><ul class="lb">${top.map((s, i) => `<li><span style="width:18px;color:#7A86A8">${i + 1}</span><b>${esc(s.name)}</b><span class="bdgs">${s.badges.slice(0, 6).map(b => S.badgeSVG(b.id, { size: 22 })).join('')}</span><span class="r"><b>${s.badges.length}</b> badges · ${F.score(s.d.total)} pts</span></li>`).join('')}</ul></div></div>
 <div class="panel p"><h3>All badges <span style="font-weight:400;color:#7A86A8;font-size:12.5px">— click a badge to see who has it</span></h3><div class="bgrid">${S.BADGES.map(b => { const n = holders(b.id).length; return `<div class="bcard" data-b="${b.id}">${S.badgeSVG(b.id, { size: 50, locked: !n })}<div><div style="display:flex;justify-content:space-between;align-items:baseline"><b>${b.name}</b><span class="cnt">${n}</span></div><small>${b.desc}</small><div class="bar"><i style="width:${100 * n / N}%"></i></div><small>${Math.round(100 * n / N)}% of students</small></div></div>`; }).join('')}</div></div>`;
     $$('.bcard').forEach(c => c.onclick = () => {
       const b = S.BADGE[c.dataset.b], hs = holders(b.id);

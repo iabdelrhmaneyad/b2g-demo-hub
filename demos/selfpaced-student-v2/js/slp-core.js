@@ -83,7 +83,7 @@
     const a = monthStart(m), b = m < 5 ? monthStart(m + 1) : D(2027, 9, 1);
     const ev = [];
     PROGRAM.webinars.forEach(w => { if (w.at >= a && w.at < b) ev.push({ at: w.at, kind: 'web', label: 'Webinar ' + w.n }); });
-    PROGRAM.exams.forEach(e => { if (e.at >= a && e.at < b) ev.push({ at: e.at, kind: 'exam', label: e.title + (e.tbc ? ' (date TBC)' : '') }); });
+    PROGRAM.exams.forEach(e => { if (e.at >= a && e.at < b) ev.push({ at: e.at, kind: 'exam', label: e.title }); });
     ev.push({ at: PROGRAM.freezes[m - 1], kind: 'freeze', label: m < 5 ? 'Platform freeze & progress validation' : 'Platform freeze & graduation validation' });
     if (m < 5) ev.push({ at: PROGRAM.revokes[m - 1], kind: 'revoke', label: 'Revoke #' + m + ' decisions' });
     PROGRAM.events.forEach(e => { if ((m === 1 && e.kind === 'info') || (e.at >= a && e.at < b)) ev.push(e); });
@@ -98,6 +98,8 @@
     wd: d => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }),
     wdy: d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
     t: d => d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase(),
+    // Keep three significant digits for totals across the student and management views.
+    score: x => Number(x.toPrecision(3)),
     n: (x, p = 1) => (Math.round(x * Math.pow(10, p)) / Math.pow(10, p)).toFixed(p).replace(/\.0+$/, '')
   };
   function monthLabel(m) { return 'Month ' + m; }
@@ -255,7 +257,7 @@
     });
     const exs = PROGRAM.exams.map((e, i) => ({ ...e, i })).filter(e => e.at >= a && e.at < b).map(e => {
       const held = e.at.getTime() + e.mins * 6e4 < at.getTime(), v = raw.exams[e.i];
-      return { n: e.n, title: e.title, at: e.at, tbc: e.tbc, held, status: held ? (typeof v === 'number' ? 'done' : 'missed') : 'upcoming', pct: held ? (typeof v === 'number' ? v : 0) : null };
+      return { n: e.n, title: e.title, at: e.at, held, status: held ? (typeof v === 'number' ? 'done' : 'missed') : 'upcoming', pct: held ? (typeof v === 'number' ? v : 0) : null };
     });
     // only weeks whose deadline has passed count
     const counted = weeks.filter(n => n < cw);
@@ -349,7 +351,7 @@ ${dec.note ? `<p class="rp-note"><b>Note from the program team:</b> ${esc(dec.no
 <span class="rp-status ${dec.type}">${decTxt}</span></header>
 <section class="rp-sec rp-info"><div><span>Email</span><b>${esc(st.email)}</b></div><div><span>Phone</span><b>${esc(st.phone || '—')}</b></div><div><span>Governorate</span><b>${esc(st.gov || '—')}</b></div><div><span>Joined</span><b>${fmt.dy(PROGRAM.start)}</b></div></section>
 <section class="rp-kpis">
-<div><span>Total score</span><b>${fmt.n(sc.total)}<small> / 70</small></b><em>${fmt.n(sc.core)} core + ${fmt.n(sc.bonus)} bonus</em></div>
+<div><span>Total score</span><b>${fmt.score(sc.total)}<small> / 70</small></b><em>${fmt.score(sc.core)} core + ${fmt.n(sc.bonus)} bonus</em></div>
 <div><span>Pace</span><b class="${statusCls(sc.pace * 100)}">${Math.round(sc.pace * 100)}%</b><em>of ${fmt.n(sc.coreAvail)} points released so far</em></div>
 <div><span>Badges</span><b>${earned.length}<small> / 16</small></b><em>${earned.slice(0, 3).map(b => b.name).join(', ') || 'None yet'}</em></div>
 <div><span>Warnings</span><b class="${(st.warnings || []).length ? 'risk' : 'great'}">${(st.warnings || []).length}</b><em>${missed.length} week(s) with no activity</em></div>
