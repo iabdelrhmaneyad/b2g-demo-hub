@@ -495,7 +495,45 @@ ${!done ? `<button class="btn ghost sm" onclick="window.__slpToast('Reminder set
     ['🔑', 'Login & password', 'Forgot password or change username', 'You can now log in with your email — set it up in Profile.'],
     ['💬', 'Something else', 'Any other question', '']
   ];
+  /* Help desk for active students: same as the current platform (only the revoked student gets the new appeal view) */
+  function helpOriginal(v) {
+    if (state.help === 'new') return addTicketView(v);
+    const tab = state.help === 'faq' ? 'faq' : 'tickets';
+    const empty = `<div class="hd-empty">${icon('empty-projects', 110)}<p>No Items Found</p></div>`;
+    v.innerHTML = `<div class="hd-head"><h1 class="pg">Help desk</h1><button class="btn pri hd-add" id="newt">${icon('add', 20)} Add Support Ticket</button></div>
+${REVOKED ? `<div class="callout risk hd-rev"><span class="ci">⚖️</span><div><b>Your access was revoked on ${F.wdy(REV_DATE)} — you can appeal until ${F.wdy(REV_END)}, 11:59 PM</b>
+<ol>${ST.decision.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ol>
+<div class="hd-rev-acts"><button class="btn red sm" id="appeal">Appeal revocation decision</button><a class="btn ghost sm" href="#revoked">View full report</a><span class="muted" style="font-size:12px">After this date your account closes.</span></div></div></div>` : ''}
+<div class="chips hd-chips"><button class="chip ${tab === 'tickets' ? 'on' : ''}" data-t="tickets">Support Tickets</button><button class="chip ${tab === 'faq' ? 'on' : ''}" data-t="faq">FAQ</button></div>
+<div class="card hd-card">${tab === 'tickets'
+      ? (ST.tickets.length ? `<table class="tbl"><thead><tr><th>Ticket</th><th>Subject</th><th>Category</th><th>Created</th><th>Status</th></tr></thead><tbody>${ST.tickets.map(k => `<tr><td><b>${k.no}</b></td><td>${esc(k.subject)}</td><td>${esc(k.cat)}</td><td>${F.dy(new Date(k.date))}</td><td><span class="pill ${k.status === 'Resolved' ? 'great' : k.status === 'Open' ? 'info' : 'improve'}">${k.status}</span></td></tr>`).join('')}</tbody></table>` : empty)
+      : empty}</div>`;
+    $$('[data-t]', v).forEach(b => b.onclick = () => { state.help = b.dataset.t; helpOriginal(v); });
+    $('#newt').onclick = () => { state.help = 'new'; helpOriginal(v); };
+    const ap = $('#appeal'); if (ap) ap.onclick = () => { state.help = 'new'; state.helpCat = 'Appeal revocation decision'; helpOriginal(v); };
+  }
+  function addTicketView(v) {
+    v.innerHTML = `<h1 class="pg"><button class="hd-back" id="hdback" aria-label="Back">${icon('arrow-back', 24)}</button>Add Support Ticket</h1>
+<div class="card hd-new"><div class="hd-form">
+  <div class="form-row"><label>Select</label><select class="inp" id="tcat"><option value="" ${state.helpCat ? '' : 'selected'} disabled>Select</option>${[...(REVOKED ? ['Appeal revocation decision'] : []), ...ISSUES.map(i => i[1])].map(c => `<option ${c === state.helpCat ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+  <div id="tmore" hidden>
+    <div class="form-row"><label>Subject</label><input class="inp" id="tsub"></div>
+    <div class="form-row"><label>Description</label><textarea class="inp" rows="5" id="tdesc" placeholder="Describe your problem"></textarea></div>
+    <div class="form-row"><label>Attachment (optional)</label><input class="inp" type="file"></div>
+    <button class="btn pri" id="tsend">Submit</button>
+  </div>
+</div><img src="assets/contact-us.png" alt="" class="hd-img"></div>`;
+    $('#hdback').onclick = () => { state.help = 'tickets'; helpOriginal(v); };
+    $('#tcat').onchange = e => { $('#tmore').hidden = false; $('#tsub').value = e.target.value === 'Something else' ? '' : e.target.value; $('#tdesc').placeholder = e.target.value.startsWith('Appeal') ? 'Explain why the decision should be reviewed and attach any evidence' : 'Describe your problem'; };
+    if (state.helpCat) { $('#tcat').onchange({ target: $('#tcat') }); state.helpCat = null; }
+    $('#tsend').onclick = () => {
+      ST.tickets.unshift({ no: 'T-' + (22000 + Math.floor(Math.random() * 900)), subject: $('#tsub').value || $('#tcat').value, cat: $('#tcat').value, status: 'Open', date: S.now().toISOString() });
+      state.help = 'tickets'; helpOriginal(v); toast('Ticket sent — we usually reply within 24 hours.');
+    };
+  }
+
   function help(v) {
+    return helpOriginal(v); // old card-style help desk kept below, unused
     const tab = state.help;
     const issues = REVOKED ? [['⚖️', 'Appeal revocation decision', 'Ask the team to review your case', 'Explain what happened and attach any evidence. Reply within 3 working days.', true], ...ISSUES] : ISSUES;
     v.innerHTML = `<div style="display:flex;align-items:center"><h1 class="pg">Help desk</h1><button class="btn pri" id="newt" style="margin-left:auto">＋ Add Support Ticket</button></div>

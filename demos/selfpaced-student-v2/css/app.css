@@ -389,3 +389,16 @@ h1.pg { font-size: 26px; font-weight: 600; margin: 6px 0 16px; display: flex; al
 .step.exam .node { border-color: #C9BCFF; background: #F5F2FF; } .step.exam.done .node { background: #6C4CF0; border-color: #6C4CF0; color: #fff; }
 .step.ev.miss .node { background: #FDE8E8; border-color: #F3A7A7; color: var(--risk); font-size: 16px; }
 .step.web .cls { background: #FFF4E8; color: #C25E00; } .step.exam .cls { background: #F3F0FF; color: #5B3FD6; }
+.hd-head { display: flex; align-items: center; }
+.hd-head .hd-add { margin-left: auto; border-radius: 14px; padding: 10px 18px; }
+.hd-chips .chip { font-size: 14px; }
+.hd-card { min-height: 160px; }
+.hd-empty { text-align: center; padding: 30px 0 18px; color: #5B6789; }
+.hd-empty svg { width: 110px; height: auto; }
+.hd-empty p { margin: 12px 0 0; font-size: 14px; }
+.hd-back { border: 0; background: none; padding: 0; color: var(--navy); display: inline-flex; }
+.hd-new { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; min-height: 380px; }
+.hd-img { max-width: 100%; max-height: 360px; object-fit: contain; }
+@media (max-width: 1000px) { .hd-new { grid-template-columns: 1fr; } }
+.hd-rev ol { margin: 6px 0 10px; padding-left: 18px; line-height: 1.6; }
+.hd-rev-acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
