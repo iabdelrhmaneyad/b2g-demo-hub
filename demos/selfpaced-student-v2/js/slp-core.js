@@ -50,11 +50,10 @@
       { n: 4, title: 'AI around us: live Q&A', at: D(2027, 6, 26, 19), host: 'Dr. Hany Mostafa', mins: 60 },
       { n: 5, title: 'Final project clinic', at: D(2027, 7, 31, 19), host: 'Eng. Salma Fathy', mins: 75 }
     ],
-    // Exam #1 and #2 are in the plan; the third exam has no date in the plan yet (TBC)
+    // 2 exams from the MCIT plan, 5 points each
     exams: [
       { n: 1, title: 'Exam 1', cover: 'Weeks 1 – 8', at: D(2027, 3, 15, 11), mins: 45, questions: 30 },
-      { n: 2, title: 'Exam 2', cover: 'Weeks 9 – 16', at: D(2027, 6, 28, 11), mins: 45, questions: 30 },
-      { n: 3, title: 'Final Exam', cover: 'Weeks 1 – 20', at: D(2027, 8, 7, 11), mins: 60, questions: 40, tbc: true }
+      { n: 2, title: 'Exam 2', cover: 'Weeks 9 – 16', at: D(2027, 6, 28, 11), mins: 45, questions: 30 }
     ],
     // "Platform Freeze & Progress Validation" — a month's points close here (content stays available)
     freezes: [D(2027, 2, 7), D(2027, 3, 16), D(2027, 4, 18), D(2027, 6, 29), D(2027, 8, 15)],
@@ -115,7 +114,7 @@
     { id: 'unstoppable', name: 'Unstoppable', desc: '8 weeks in a row, all on time.', color: 'red', icon: 'flame', goal: 8 },
     { id: 'cleansweep', name: 'Clean Sweep', desc: 'A full month done on time.', color: 'green', icon: 'calendar', goal: 1 },
     { id: 'bullseye', name: 'Bullseye', desc: '100% first try on 3 quizzes.', color: 'blue', icon: 'target', goal: 3 },
-    { id: 'bossbreaker', name: 'Boss Breaker', desc: '85%+ in any of the 3 exams.', color: 'navy', icon: 'sword', goal: 1 },
+    { id: 'bossbreaker', name: 'Boss Breaker', desc: '85%+ in either of the 2 exams.', color: 'navy', icon: 'sword', goal: 1 },
     { id: 'rewind', name: 'Rewind', desc: 'Rewatch 10 lessons on a later day.', color: 'sky', icon: 'rewind', goal: 10 },
     { id: 'deepdiver', name: 'Deep Diver', desc: 'Reading on 3 days, in 6 weeks.', color: 'blue', icon: 'doc', goal: 6 },
     { id: 'micdrop', name: 'Mic Drop', desc: 'Speak or answer polls in 3 webinars.', color: 'orange', icon: 'mic', goal: 3 },
@@ -196,7 +195,7 @@
     { key: 'reading', label: 'Reading content', short: 'Reading', rule: '½ point per week when the reading is finished' },
     { key: 'quizzes', label: 'Quizzes', short: 'Quizzes', rule: '½ point per lesson quiz, scaled by score' },
     { key: 'webinars', label: 'Live webinars', short: 'Webinars', rule: '2 live · 1.5 recording ≤7 days · 1 later' },
-    { key: 'exams', label: 'Exams', short: 'Exams', rule: '3.33 points per exam, scaled by score' },
+    { key: 'exams', label: 'Exams', short: 'Exams', rule: '5 points per exam (2 exams), scaled by score' },
     { key: 'project', label: 'Final project', short: 'Project', rule: 'Project rubric score out of 10' }
   ];
   const WEB_PTS = { live: 2, rec: 1.5, late: 1, missed: 0 };
@@ -220,8 +219,8 @@
     });
     PROGRAM.exams.forEach((ex, i) => {
       const v = raw.exams[i];
-      if (ex.at < at) avail.exams += 10 / 3;
-      if (typeof v === 'number') s.exams += (10 / 3) * v / 100;
+      if (ex.at < at) avail.exams += 5;
+      if (typeof v === 'number') s.exams += 5 * v / 100;
     });
     if (raw.project != null) s.project = raw.project;
     if (PROGRAM.projectDue < at) avail.project = 10;
@@ -282,7 +281,7 @@
       earned += (w.v || 0) * .5 + (w.r || 0) * .5 + (w.q == null ? 0 : .5 * w.q / 100); avail += 1.5;
     }
     PROGRAM.webinars.forEach((wb, i) => { if (wb.at >= ms && wb.at < me && wb.at < at) { avail += 2; earned += WEB_PTS[raw.webinars[i]] || 0; } });
-    PROGRAM.exams.forEach((ex, i) => { if (ex.at >= ms && ex.at < me && ex.at < at) { avail += 10 / 3; const v = raw.exams[i]; if (typeof v === 'number') earned += (10 / 3) * v / 100; } });
+    PROGRAM.exams.forEach((ex, i) => { if (ex.at >= ms && ex.at < me && ex.at < at) { avail += 5; const v = raw.exams[i]; if (typeof v === 'number') earned += 5 * v / 100; } });
     const bonus = Math.min(2, (raw.bonus || []).filter(b => b.month === m).reduce((a, b) => a + b.pts, 0));
     return { earned, avail, bonus };
   }
@@ -329,7 +328,7 @@
     }).join('') || '<tr><td colspan="4" class="muted">No webinars held yet</td></tr>';
     const erows = PROGRAM.exams.filter(e => e.at < at).map((e, i) => {
       const v = st.exams[i];
-      return `<tr><td>${e.title} · ${e.cover}</td><td>${fmt.dy(e.at)}</td><td>${typeof v === 'number' ? `<span class="rp-pill ${statusCls(v)}">${v}%</span>` : '<span class="rp-pill risk">Missed / absent</span>'}</td><td class="num">${typeof v === 'number' ? fmt.n(10 / 3 * v / 100, 2) : 0}</td></tr>`;
+      return `<tr><td>${e.title} · ${e.cover}</td><td>${fmt.dy(e.at)}</td><td>${typeof v === 'number' ? `<span class="rp-pill ${statusCls(v)}">${v}%</span>` : '<span class="rp-pill risk">Missed / absent</span>'}</td><td class="num">${typeof v === 'number' ? fmt.n(5 * v / 100, 2) : 0}</td></tr>`;
     }).join('') || '<tr><td colspan="4" class="muted">No exams held yet</td></tr>';
     const warns = (st.warnings || []).map(w => `<li><b>${fmt.dy(new Date(w.date))}</b> — ${esc(w.title)}<small>${esc(w.detail || '')}</small></li>`).join('');
     const missed = st.weeks.slice(0, cw - 1).map((w, i) => (!w || (!w.v && !w.r)) ? i + 1 : null).filter(Boolean);

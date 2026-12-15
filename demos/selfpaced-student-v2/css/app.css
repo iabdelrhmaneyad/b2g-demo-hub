@@ -260,7 +260,7 @@ h1.pg { font-size: 26px; font-weight: 600; margin: 6px 0 16px; display: flex; al
 .upl-bar i { display: block; height: 100%; width: 0; background: var(--great); transition: width .2s; }
 
 /* ---------- exams ---------- */
-.exam-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.exam-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .ex { background: #fff; border-radius: 16px; padding: 18px; border: 1px solid transparent; }
 .ex.next { border-color: #CDBEFF; box-shadow: 0 8px 22px rgba(91, 63, 214, .1); }
 .ex .top { display: flex; justify-content: space-between; align-items: center; }

@@ -307,7 +307,7 @@ ${ms ? `${call}
   </div>
   <div class="grid2" style="margin-top:18px">
     <div><b style="font-size:14px">Bonus points earned</b>${ST.bonus.length ? `<ul class="bonuslog">${ST.bonus.slice().reverse().map(b => `<li><span>${esc(b.label)}<time>${F.d(new Date(b.date))}</time></span><b>+${b.pts}</b></li>`).join('')}</ul>` : '<p class="muted">No bonus points yet — finish a week within 48 hours of release to earn your first one.</p>'}</div>
-    <div><b style="font-size:14px">How you earn points</b><ul class="bonuslog"><li><span>Every week: lesson ½ + reading ½ + quiz ½</span><b>1.5</b></li><li><span>Webinar weeks: attend live</span><b>+2</b></li><li><span>Exam weeks: each exam at 100%</span><b>+3.33</b></li><li><span>End of program: final project rubric</span><b>+10</b></li><li><span>Missed quiz or exam</span><b style="color:var(--risk)">0</b></li></ul></div>
+    <div><b style="font-size:14px">How you earn points</b><ul class="bonuslog"><li><span>Every week: lesson ½ + reading ½ + quiz ½</span><b>1.5</b></li><li><span>Webinar weeks: attend live</span><b>+2</b></li><li><span>Exam weeks: each exam at 100%</span><b>+5</b></li><li><span>End of program: final project rubric</span><b>+10</b></li><li><span>Missed quiz or exam</span><b style="color:var(--risk)">0</b></li></ul></div>
   </div>
 </div>
 
@@ -435,9 +435,9 @@ ${next ? `<div class="card" style="text-align:center"><span class="muted">Next e
 <div class="presenter" style="margin-top:14px">🎬 Presenter: <button id="simexam">Jump to exam day (10 min before)</button><button id="simreset" style="background:#fff;border:1px solid #F2C14E">Reset clock</button></div></div>` : ''}
 <div class="exam-list">${P.exams.map((e, i) => {
       const done = e.at.getTime() + e.mins * 6e4 < t, val = ST.exams[i], isNext = next && next.n === e.n;
-      const res = done ? (typeof val === 'number' ? `<span class="pill ${cls(val)}">Score ${val}% · +${F.n(10 / 3 * val / 100, 2)} pts</span>` : '<span class="pill risk">Absent · 0 pts</span>') : isNext ? '<span class="pill improve">Upcoming</span>' : '<span class="pill grey">Scheduled</span>';
+      const res = done ? (typeof val === 'number' ? `<span class="pill ${cls(val)}">Score ${val}% · +${F.n(5 * val / 100, 2)} pts</span>` : '<span class="pill risk">Absent · 0 pts</span>') : isNext ? '<span class="pill improve">Upcoming</span>' : '<span class="pill grey">Scheduled</span>';
       return `<div class="ex ${isNext ? 'next' : ''}"><div class="top"><span class="muted">${e.cover}</span>${res}</div><h4>${e.title}</h4>
-<div class="dl"><span>Date</span><b>${e.tbc ? 'To be confirmed by MCIT' : F.wdy(e.at)}</b><span>Time</span><b>${e.tbc ? 'TBC' : F.t(e.at) + ' (Cairo time)'}</b><span>Duration</span><b>${e.mins} minutes · ${e.questions} questions</b><span>Where</span><b>Virtual exam room (link on this page)</b><span>Points</span><b>Up to 3.33 · scaled by score</b></div>
+<div class="dl"><span>Date</span><b>${e.tbc ? 'To be confirmed by MCIT' : F.wdy(e.at)}</b><span>Time</span><b>${e.tbc ? 'TBC' : F.t(e.at) + ' (Cairo time)'}</b><span>Duration</span><b>${e.mins} minutes · ${e.questions} questions</b><span>Where</span><b>Virtual exam room (link on this page)</b><span>Points</span><b>Up to 5 · scaled by score</b></div>
 ${done && typeof val === 'number' && val >= 85 ? `<div style="display:flex;align-items:center;gap:8px">${S.badgeSVG('bossbreaker', { size: 34 })}<small>Boss Breaker badge earned</small></div>` : ''}
 ${!done ? `<button class="btn ghost sm" onclick="window.__slpToast('Reminder set for ${F.wd(e.at)}')">Remind me</button>` : ''}</div>`;
     }).join('')}</div>`;
@@ -469,7 +469,7 @@ ${!done ? `<button class="btn ghost sm" onclick="window.__slpToast('Reminder set
     }
     if (state.exam.phase === 'done') {
       const n = Object.keys(state.exam.answers || {}).length;
-      v.innerHTML = `<div class="card exam-room"><div style="font-size:54px">✅</div><h2>${state.exam.auto ? 'Time is up — your exam was submitted automatically' : 'Exam submitted'}</h2><p class="muted">You answered ${n} of 5 demo questions. Results are published after the tutor’s review, usually within 48 hours, and added to your score (up to 3.33 points).</p><button class="btn sec" id="eback">Back to exams</button></div>`;
+      v.innerHTML = `<div class="card exam-room"><div style="font-size:54px">✅</div><h2>${state.exam.auto ? 'Time is up — your exam was submitted automatically' : 'Exam submitted'}</h2><p class="muted">You answered ${n} of 5 demo questions. Results are published after the tutor’s review, usually within 48 hours, and added to your score (up to 5 points).</p><button class="btn sec" id="eback">Back to exams</button></div>`;
       $('#eback').onclick = () => { state.exam = null; exams(v); };
     }
   }
