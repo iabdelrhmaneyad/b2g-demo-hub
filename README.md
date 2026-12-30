@@ -14,7 +14,7 @@ Built with a **100% client-side architecture**, all demos run directly in the br
 
 ---
 
-## 📂 Included Systems & Demos (22 Projects)
+## 📂 Included Systems & Demos (23 Projects)
 
 | # | Project | Directory | Description | Live Demo |
 |---|---------|-----------|-------------|-----------|
@@ -36,6 +36,7 @@ Built with a **100% client-side architecture**, all demos run directly in the br
 | 16 | **Startup Teen – Dubai CommerCity Edition** | `demos/startup-teen-dcc/` | Landing page for the 2026–2027 Dubai Edition with the original animated hero, UAE content, round timeline, competition stages and a 5-step registration form (UAE ID / mobile validation, saved drafts, review step). | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/startup-teen-dcc/index.html) |
 | 17 | **CS iSchool Connect** | `demos/cs-ischool-connect/` | Customer support insights dashboard for chats and tickets, department filters, response and resolution metrics, and CSV exports. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/cs-ischool-connect/index.html) |
 | 18 | **iSchool CS Management** | `demos/cs-management/` | Customer support management demo covering schedules, quality, and tardiness. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/cs-management/index.html) |
+| 19 | **ToT Algeria** | `demos/tot algeria/` | Interactive train the trainer prototype with trainee, trainer, admin, and client views. | [Launch Demo](https://iabdelrhmaneyad.github.io/b2g-demo-hub/demos/tot%20algeria/index.html) |
 
 ---
 

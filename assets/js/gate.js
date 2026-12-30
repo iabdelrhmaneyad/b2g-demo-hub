@@ -8,6 +8,8 @@
   var NAMES = {"reports-gen": "Student Reports Generator", "sessions-groups": "Sessions Bulk Actions \u2013 Groups", "sessions-conclusion": "Sessions Conclusion Report", "ischool-pedia": "iSchool-Pedia Prototype V2", "session-cover-bot": "Session Cover Bot", "hr-policy-engine": "B2G HR Policy Engine", "cs-ticketing-dashboard": "iSchool CS Ticketing Dashboard", "live-monitoring": "iSchool Live Monitoring", "student-profile-contact": "Student Profile \u2013 Contact Change Request", "student-profile-v2": "Student Profile \u2013 Redesigned V2", "ischool-pedia-v5": "iSchool-Pedia Prototype V5", "manage-groups": "Manage Groups", "ticket-labels": "Support Ticket Labels", "b2g-ai-bot": "iSchool B2G AI Bot", "ai-bot-student": "iSchool AI Bot - Student Demo", "selfpaced-student": "DECI Self-paced \u2013 Student Account", "selfpaced-student-v2": "DECI Self-Learning \u2013 Student V2", "selfpaced-admin": "DECI Self-Learning \u2013 Admin", "selfpaced-deci-dashboard": "DECI Self-Learning \u2013 DECI Dashboard", "startup-teen-dcc": "Startup Teen \u2013 Dubai CommerCity Edition", "cs-ischool-connect": "CS iSchool Connect"};
   HASHES['cs-management'] = 'ff65c5c2aa524764bbefb1a4a5bd1aca9d56a4614286b8f234aad4580bd1320e';
   NAMES['cs-management'] = 'iSchool CS Management';
+  HASHES['tot algeria'] = '7bc83c10c9520b49004410434bb29fa12607c04cc3024d00cdc72fed1ecc7ce3';
+  NAMES['tot algeria'] = 'ToT Algeria';
   var KEY_PREFIX = 'b2g-gate:';
   var memory = {};
   var activeGate = null;
@@ -18,7 +20,7 @@
       return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
     });
   }
-  function demoFromUrl(url) { var m = String(url).match(/\/demos\/([^\/?#]+)/) || String(url).match(/^\.?\/?demos\/([^\/?#]+)/); return m ? m[1] : null; }
+  function demoFromUrl(url) { var m = String(url).match(/\/demos\/([^\/?#]+)/) || String(url).match(/^\.?\/?demos\/([^\/?#]+)/); return m ? decodeURIComponent(m[1]) : null; }
   function unlocked(demo) { if (!HASHES[demo] || memory[demo]) return true; try { return localStorage.getItem(KEY_PREFIX + demo) === HASHES[demo]; } catch (e) { return false; } }
   function remember(demo) { memory[demo] = true; try { localStorage.setItem(KEY_PREFIX + demo, HASHES[demo]); } catch (e) { } }
 
